@@ -472,6 +472,19 @@ def export_map_dataframe(conn) -> pd.DataFrame:
             row["Link to Storm Water bylaw"]              = d["bylaw_link"]
             row["Date Bylaw Enacted2 (Regional)"]         = d["date_enacted"]
             row["Expiry date2"]                           = d["expiry_date"]
+            row["SWM Charge Type"]                        = d.get("charge_type", "")
+            row["SWM Fee Calculation"]                    = d.get("fee_calculation", "")
+            row["SWM Fee Verification Status"]            = d.get("fee_verification_status", "")
+            row["SWM Fee Year"]                           = d.get("fee_year", "")
+            row["SWM Farm Status"]                        = d.get("farm_swm_status", "")
+            row["SWM Urban Only Billing"]                 = d.get("urban_only_billing", "")
+            row["SWM Billing Basis"]                      = d.get("billing_basis", "")
+            row["SWM Credit Max Pct"]                     = d.get("credit_program_max_pct", "")
+            row["SWM Credit Notes"]                       = d.get("credit_program_notes", "")
+            row["SWM Calc Spec JSON"]                     = d.get("swm_calc_spec_json", "")
+            row["SWM Est Annual 100ac Farm"]              = d.get("est_annual_100ac_farm", "")
+            row["SWM Est Annual 1ac Greenhouse"]          = d.get("est_annual_1ac_greenhouse", "")
+            row["SWM Formula Notes"]                      = d.get("swm_formula_notes", "")
 
         # ── SITE_ALT ──
         if mid in sa_map:

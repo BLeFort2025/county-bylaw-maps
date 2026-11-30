@@ -23,6 +23,7 @@ from letter_engine import (
 from db_utils import get_connection
 from bldg_fees_calc import evaluate_bldg_fee, fee_cost_tier_rgba
 from site_alt_fees_calc import evaluate_site_alt_fee, site_alt_fee_tier_rgba
+from stormwater_fees_calc import evaluate_stormwater_fee, stormwater_fee_tier_rgba, STANDARD_SWM_BENCHMARKS
 
 st.set_page_config(page_title="Lower Tier Bylaw Exemptions Map", layout="wide")
 
@@ -464,6 +465,75 @@ selected_label = st.sidebar.selectbox("Bylaw", list(display_labels.values()), in
 selected_col = label_to_col[selected_label]
 is_bldg_fees = (selected_label == "Farm Building Permit Fees")
 is_site_alt = (selected_label == "Farm Exemption for SA")
+is_stormwater = (selected_label == "Farm Exemption for Stormwater Charges")
+
+# Stormwater Charges: Opt-in Annual Fee Tier View & Farm Benchmark Estimator
+swm_map_mode = "Policy Exemption (Default)"
+swm_fee_mode = False
+swm_fee_tier_filter = "All"
+swm_bkey = "typical_farm"
+swm_assumed_cva = None
+swm_apply_credit = False
+if is_stormwater:
+    st.sidebar.markdown("---")
+    st.sidebar.subheader("🌧️ Annual Stormwater Fee Estimator")
+    swm_map_mode = st.sidebar.radio(
+        "Map Colouring Mode",
+        ["Policy Exemption (Default)", "Annual Stormwater Fee Tier ($/yr)"],
+        index=0,
+        key="lt_swm_map_mode",
+        help="Default preserves standard YES / NO exemption colours. Switch to 'Annual Stormwater Fee Tier ($/yr)' to shade municipalities by enacted 2026 annual municipal stormwater fee.",
+    )
+    swm_fee_mode = (swm_map_mode == "Annual Stormwater Fee Tier ($/yr)")
+    _swm_bm_lbl = st.sidebar.radio(
+        "Farm Benchmark",
+        ["Typical 100-Ac Farm (15k ft²)", "1-Ac Commercial Greenhouse (5 ac)"],
+        index=0,
+        key="lt_swm_bm",
+    )
+    swm_bkey = "typical_farm" if _swm_bm_lbl.startswith("Typical") else "greenhouse"
+    _swm_cva_on = st.sidebar.checkbox(
+        "Estimate Assessment-Based (CVA) schedules",
+        value=False,
+        key="lt_swm_cva_on",
+        help="Applies an assumed CVA strictly to assessment-based stormwater bylaws (Markham, Peterborough interim fee).",
+    )
+    if _swm_cva_on:
+        swm_assumed_cva = float(
+            st.sidebar.number_input(
+                "Assumed Property CVA ($)",
+                min_value=100_000,
+                max_value=20_000_000,
+                value=int(STANDARD_SWM_BENCHMARKS[swm_bkey]["default_cva"]),
+                step=100_000,
+                key="lt_swm_cva_val",
+            )
+        )
+    swm_apply_credit = st.sidebar.checkbox(
+        "Apply max stormwater credit (where offered)",
+        value=False,
+        key="lt_swm_credit_on",
+    )
+    st.sidebar.caption(
+        "ℹ️ **O. Reg. 102/26** (eff. Jul 16, 2026) bars municipal stormwater billing on unconnected MPAC `FT` farmland; "
+        "enacted 2026 rates still govern `CT`/`IT` greenhouses, `RT` farmhouses & storm-sewer-connected sites."
+    )
+    if swm_fee_mode:
+        swm_fee_tier_filter = st.sidebar.selectbox(
+            "Stormwater Fee Tier Filter",
+            [
+                "All",
+                "Farm Exempt ($0)",
+                "Exempt — Urban-Only ($0 Rural)",
+                "100% Farm Subsidy ($0 Net)",
+                "Low (< $500/yr)",
+                "Moderate ($500–$1,999/yr)",
+                "High (≥ $2,000/yr)",
+                "Assessment-Based (CVA)",
+                "No Stormwater By-law",
+            ],
+            index=0,
+        )
 
 # Site Alteration & Excess Soil: Opt-in Fee Tier View & Interactive Topsoil Import Estimator
 sa_map_mode = "Policy Exemption (Default)"
@@ -594,7 +664,7 @@ if is_bldg_fees:
     bf_audited_only = st.sidebar.checkbox("Show audited municipalities only", value=False)
     status_filter = "All"
     signal_filter = "All"
-elif sa_fee_mode:
+elif sa_fee_mode or swm_fee_mode:
     status_filter = "All"
     signal_filter = "All"
 else:
@@ -779,6 +849,58 @@ if is_site_alt:
     if sa_fee_mode:
         gdf_all["__COLOR__"] = _sa_colors
 
+if is_stormwater:
+    _swm_bm = STANDARD_SWM_BENCHMARKS[swm_bkey]
+    _swm_nums, _swm_disp, _swm_fstat, _swm_tiers, _swm_colors = [], [], [], [], []
+    for _, _row in gdf_all.iterrows():
+        _swm_pay = {
+            "fee_verification_status": _row.get("SWM Fee Verification Status", ""),
+            "farm_swm_status": _row.get("SWM Farm Status", ""),
+            "billing_basis": _row.get("SWM Billing Basis", ""),
+            "credit_program_max_pct": _row.get("SWM Credit Max Pct", ""),
+            "swm_calc_spec_json": _row.get("SWM Calc Spec JSON", ""),
+        }
+        _v = evaluate_stormwater_fee(
+            _swm_pay,
+            acres=_swm_bm["acres"],
+            impervious_sqft=_swm_bm["impervious_sqft"],
+            benchmark_key=swm_bkey,
+            assumed_cva=swm_assumed_cva,
+            apply_max_credit=swm_apply_credit,
+        )
+        _v_base = evaluate_stormwater_fee(
+            _swm_pay,
+            acres=_swm_bm["acres"],
+            impervious_sqft=_swm_bm["impervious_sqft"],
+            benchmark_key=swm_bkey,
+            assumed_cva=None,
+            apply_max_credit=swm_apply_credit,
+        )
+        _is_cva_est = (_v is not None and _v_base is None and swm_assumed_cva is not None)
+        _fvs = str(_row.get("SWM Fee Verification Status", "") or "").strip()
+        _fst = str(_row.get("SWM Farm Status", "") or "").strip()
+        _bb = str(_row.get("SWM Billing Basis", "") or "").strip()
+        _rgba, _tier = stormwater_fee_tier_rgba(_v, _fst, _bb, _fvs)
+        _swm_nums.append(_v)
+        _swm_tiers.append(_tier)
+        _swm_colors.append(_rgba)
+        if _v is not None:
+            if _v <= 0:
+                _swm_disp.append("$0/yr (Exempt)")
+            else:
+                _swm_disp.append(f"${_v:,.0f}/yr{' (CVA Est.)' if _is_cva_est else ''}")
+        elif "cva" in _bb.lower() or "assessment" in _bb.lower():
+            _swm_disp.append("Assessment-Based (CVA)")
+        else:
+            _swm_disp.append("No Stormwater By-law")
+        _swm_fstat.append(_fst or "No Bylaw")
+    gdf_all["__SWM_FEE_NUM__"] = _swm_nums
+    gdf_all["__SWM_FEE_DISPLAY__"] = _swm_disp
+    gdf_all["__SWM_FARM_STATUS__"] = _swm_fstat
+    gdf_all["__SWM_FEE_TIER__"] = _swm_tiers
+    if swm_fee_mode:
+        gdf_all["__COLOR__"] = _swm_colors
+
 # Add expiry + signal columns for the current selection (outlines + tooltip/sidebar metadata)
 gdf_all = add_expiry_signal_columns(gdf_all, selected_label)
 
@@ -801,6 +923,9 @@ if is_bldg_fees:
 elif sa_fee_mode:
     if sa_fee_tier_filter != "All":
         match_mask &= gdf_all["__SA_FEE_TIER__"].eq(sa_fee_tier_filter)
+elif swm_fee_mode:
+    if swm_fee_tier_filter != "All":
+        match_mask &= gdf_all["__SWM_FEE_TIER__"].eq(swm_fee_tier_filter)
 else:
     if status_filter != "All":
         match_mask &= gdf_all["__STATUS__"].eq(status_filter)
@@ -987,6 +1112,23 @@ elif sa_fee_mode:
         r"Fee tier legend: 🟩 Farm Exempt (\$0) / Waiver • 🟦 Low (< \$1/m³) • 🟨 Moderate (\$1–\$1.99/m³) • "
         r"🟥 High (≥ \$2/m³) • ⬛ Area-Based (\$/ha) / Cost Recovery • 🟫 Not Published • ⬜ No SA By-law"
     )
+elif swm_fee_mode:
+    _swm_active = int(gdf_match["__SWM_FEE_TIER__"].ne("No Stormwater By-law").sum())
+    _swm_exempt = int(gdf_match["__SWM_FEE_TIER__"].isin(["Farm Exempt ($0)", "Exempt — Urban-Only ($0 Rural)", "100% Farm Subsidy ($0 Net)"]).sum())
+    _swm_paid = gdf_match.loc[gdf_match["__SWM_FEE_NUM__"].notna() & (gdf_match["__SWM_FEE_NUM__"] > 0), "__SWM_FEE_NUM__"]
+    _swm_cva_ct = int(gdf_match["__SWM_FEE_TIER__"].eq("Assessment-Based (CVA)").sum())
+    _swm_med = float(_swm_paid.median()) if len(_swm_paid) else None
+    c1, c2, c3, c4, c5 = st.columns(5)
+    c1.metric("Active SWM By-laws", f"{_swm_active}")
+    c2.metric("Farm Exempt ($0)", f"{_swm_exempt}")
+    c3.metric("Paid By-law Schedules", f"{len(_swm_paid)}")
+    c4.metric("Median Paid Fee", f"${_swm_med:,.0f}/yr" if _swm_med is not None else "—")
+    c5.metric("CVA-Based", f"{_swm_cva_ct}")
+    st.caption(
+        f"Showing **{STANDARD_SWM_BENCHMARKS[swm_bkey]['label']}** annual municipal stormwater tiers ({len(gdf_match)} of {len(gdf_all)} municipalities).  "
+        r"Fee tier legend: 🟩 Exempt / Urban-Only / 100% Subsidy (\$0) • 🟦 Low (< \$500/yr) • 🟨 Moderate (\$500–\$1,999/yr) • "
+        r"🟥 High (≥ \$2,000/yr) • ⬛ Assessment-Based (CVA) • ⬜ No SWM By-law"
+    )
 else:
     counts = gdf_match["__STATUS__"].value_counts()
     yes = int(counts.get("YES", 0))
@@ -1047,7 +1189,7 @@ def get_border_color(row):
     if sig == "Expiring soon":
         return [255, 165, 0, 255]     # Orange
     # Suppress noisy neon-yellow "Expiry unknown" outlines on quantitative Fee Tier maps
-    if sig == "Expiry unknown" and not (is_bldg_fees or sa_fee_mode):
+    if sig == "Expiry unknown" and not (is_bldg_fees or sa_fee_mode or swm_fee_mode):
         return [255, 255, 0, 255]     # Yellow
         
     # 2. Scanner "Minutes/Agendas" Signals (Priority Medium)
@@ -1127,7 +1269,7 @@ layer = pdk.Layer(
     "GeoJsonLayer",
     geojson,
     pickable=True,
-    opacity=0.65 if (is_bldg_fees or sa_fee_mode) else 0.5,
+    opacity=0.65 if (is_bldg_fees or sa_fee_mode or swm_fee_mode) else 0.5,
     stroked=True,
     filled=True,
     extruded=False,
@@ -1146,15 +1288,16 @@ _MAP_REGIONS = {
     "Northern ON": (47.3, -81.8, 5.3),
 }
 _map_region = "All Ontario"
-if is_bldg_fees or sa_fee_mode:
-    _reg_def = "GTA & Golden Horseshoe" if sa_fee_mode else "All Ontario"
+if is_bldg_fees or sa_fee_mode or swm_fee_mode:
+    _reg_def = "GTA & Golden Horseshoe" if (sa_fee_mode or swm_fee_mode) else "All Ontario"
+    _reg_key = "lt_region_swm" if swm_fee_mode else f"lt_region_{'sa' if sa_fee_mode else 'bf'}"
     if hasattr(st, "segmented_control"):
         _map_region = st.segmented_control(
             "Quick Map Focus",
             list(_MAP_REGIONS.keys()),
             default=_reg_def,
             selection_mode="single",
-            key=f"lt_region_{'sa' if sa_fee_mode else 'bf'}",
+            key=_reg_key,
         ) or _reg_def
     else:
         _map_region = st.radio(
@@ -1162,7 +1305,7 @@ if is_bldg_fees or sa_fee_mode:
             list(_MAP_REGIONS.keys()),
             index=list(_MAP_REGIONS.keys()).index(_reg_def),
             horizontal=True,
-            key=f"lt_region_{'sa' if sa_fee_mode else 'bf'}",
+            key=_reg_key,
         )
 _lat, _lon, _zoom = _MAP_REGIONS[_map_region]
 view_state = pdk.ViewState(latitude=_lat, longitude=_lon, zoom=_zoom)
@@ -1187,6 +1330,15 @@ _tooltip_text = (
         "Bylaw: {__BYLAW_NAME__}"
     )
     if is_site_alt
+    else (
+        f"{{{name_field}}}\n"
+        "Farm Exemption: {__STATUS__}\n"
+        "Farm SWM Status: {__SWM_FARM_STATUS__}\n"
+        f"Annual Fee ({STANDARD_SWM_BENCHMARKS[swm_bkey]['short_label']}): {{__SWM_FEE_DISPLAY__}}\n"
+        "Fee Tier: {__SWM_FEE_TIER__}\n"
+        "Bylaw: {__BYLAW_NAME__}"
+    )
+    if is_stormwater
     else (
         f"{{{name_field}}}\n"
         "Status: {__STATUS__}\n"
@@ -1341,6 +1493,35 @@ if len(detail_row) == 1:
                     st.sidebar.info(_md_safe(_sa_fn))
                 if st.sidebar.button("📊 Open in Fee Explorer →", key="lt_sa_jump_fe", use_container_width=True):
                     st.session_state["fe_jump_view"] = "🚧 Site Alteration & Excess Soil Fees"
+                    st.session_state["fe_jump_muni"] = str(selected_muni)
+                    st.switch_page("pages/7_🧮_Fee_Explorer.py")
+        elif is_stormwater:
+            _swm_fvs = str(r.get("SWM Fee Verification Status", "") or "").strip()
+            _swm_fy = str(r.get("SWM Fee Year", "") or "").strip().split(".")[0]
+            _swm_fst = str(r.get("SWM Farm Status", "") or "").strip()
+            _swm_bb = str(r.get("SWM Billing Basis", "") or "").strip()
+            _swm_uob = str(r.get("SWM Urban Only Billing", "") or "").strip()
+            _swm_cr = str(r.get("SWM Credit Max Pct", "") or "").strip()
+            _swm_crn = str(r.get("SWM Credit Notes", "") or "").strip()
+            _swm_fn = str(r.get("SWM Formula Notes", "") or "").strip()
+            if _swm_fvs and _swm_fvs != "N/A (No Bylaw)":
+                st.sidebar.markdown("---")
+                st.sidebar.markdown(f"**🌧️ Annual Stormwater Fees** ({_swm_fvs}{f' · {_swm_fy}' if _swm_fy and _swm_fy.lower() != 'nan' else ''})")
+                if _swm_fst:
+                    st.sidebar.markdown(f"**Farm SWM Status:** {_md_safe(_swm_fst)}")
+                st.sidebar.metric(f"Annual Fee ({STANDARD_SWM_BENCHMARKS[swm_bkey]['short_label']})", str(r.get("__SWM_FEE_DISPLAY__", "—")))
+                if _swm_bb:
+                    st.sidebar.markdown(f"**Billing Basis:** {_md_safe(_swm_bb)}")
+                if _swm_uob:
+                    st.sidebar.markdown(f"**Urban-Only Billing:** {_md_safe(_swm_uob)}")
+                if _swm_cr and _swm_cr.lower() not in ("", "nan", "none"):
+                    st.sidebar.markdown(f"**Max Stormwater Credit:** {float(_swm_cr):.0f}%")
+                if _swm_crn:
+                    st.sidebar.markdown(f"**Credit / Subsidy Notes:** {_md_safe(_swm_crn)}")
+                if _swm_fn:
+                    st.sidebar.info(_md_safe(_swm_fn))
+                if st.sidebar.button("📊 Open in Fee Explorer →", key="lt_swm_jump_fe", use_container_width=True):
+                    st.session_state["fe_jump_view"] = "Annual Stormwater Fees"
                     st.session_state["fe_jump_muni"] = str(selected_muni)
                     st.switch_page("pages/7_🧮_Fee_Explorer.py")
 

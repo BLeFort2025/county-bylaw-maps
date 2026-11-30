@@ -1634,13 +1634,16 @@ def generate_fee_comparison_brief(
     dc_stacked: bool = True,
     dc_sqft: float | None = None,
     dc_beds: int = 10,
+    swm_benchmark: str = "typical_farm",
+    swm_assumed_cva: float | None = None,
+    swm_apply_credit: bool = False,
 ) -> io.BytesIO:
     """Generate a concise 1–2 page OFA-branded Council Delegation Fee Comparison Brief (.docx).
 
     Args:
         focus_muni: Primary municipality being spotlighted (highlighted in OFA Crimson tint).
         peer_munis: Ordered list of comparator municipalities (including or excluding focus_muni).
-        topic: 'bldg_fees', 'dc', 'site_alt', 'combined' (bldg+sa), or 'all' (bldg+dc+sa).
+        topic: 'bldg_fees', 'dc', 'site_alt', 'stormwater', 'combined' (bldg+sa), or 'all' (all four).
         bldg_sqft: Reference farm building footprint in sq. ft.
         is_livestock: True for Livestock Barn, False for Equipment / Drive Shed.
         assumed_cost_per_sqft: Optional $/ft² assumption applied ONLY to valuation-based BLDG_FEES rows.
@@ -1650,17 +1653,22 @@ def generate_fee_comparison_brief(
         dc_stacked: Include parent Upper-Tier DC stacking when True.
         dc_sqft: Custom sq.ft. for DC evaluation (defaults to standard benchmark).
         dc_beds: Custom worker bed count for bunkhouse DC evaluation (default 10).
+        swm_benchmark: 'typical_farm' (100 ac / 15k ft²) or 'greenhouse' (1-ac GH / 5-ac lot).
+        swm_assumed_cva: Optional CVA ($) assumption applied strictly to CVA-based stormwater bylaws.
+        swm_apply_credit: Apply maximum municipal stormwater credit (%) where offered.
     """
     from db_utils import get_category_summary
     from bldg_fees_calc import evaluate_bldg_fee
     from site_alt_fees_calc import evaluate_site_alt_fee
     from dc_fees_calc import compute_stacked_dc, STANDARD_DC_BENCHMARKS
+    from stormwater_fees_calc import evaluate_stormwater_fee, STANDARD_SWM_BENCHMARKS
 
     target_munis = [focus_muni] + [m for m in peer_munis if m != focus_muni]
     conn = get_connection()
     bf_all = get_category_summary(conn, "BLDG_FEES") if topic in ("bldg_fees", "combined", "all") else pd.DataFrame()
     dc_all = get_category_summary(conn, "DC") if topic in ("dc", "all") else pd.DataFrame()
     sa_all = get_category_summary(conn, "SITE_ALT") if topic in ("site_alt", "combined", "all") else pd.DataFrame()
+    swm_all = get_category_summary(conn, "STORMWATER") if topic in ("stormwater", "all") else pd.DataFrame()
     conn.close()
 
     doc = Document()
@@ -1687,8 +1695,9 @@ def generate_fee_comparison_brief(
         "bldg_fees": "Municipal Farm Building Permit Fee Comparison Brief",
         "dc": "Municipal Agricultural Development Charges Comparison Brief",
         "site_alt": "Municipal Site Alteration & Excess Soil Fee Comparison Brief",
+        "stormwater": "Municipal Annual Stormwater Fee Comparison Brief",
         "combined": "Municipal Farm Permit & Excess Soil Fee Comparison Brief",
-        "all": "Municipal Farm Permit, Development Charge & Soil Fee Brief",
+        "all": "Municipal Farm Fee Comparison Brief (Permits, DCs, Soil & Stormwater)",
     }
     p_t = c_title.paragraphs[0]
     p_t.paragraph_format.space_after = Pt(2)
@@ -2138,6 +2147,128 @@ def generate_fee_comparison_brief(
             "Policy Context (Normal Farm Practice & O. Reg. 406/19)",
             "OFA advocates for clear agricultural exemptions for normal farm practices under the FFPPA and provincial excess soil rules "
             "(O. Reg. 406/19) that place soil-quality testing responsibility on the generator rather than imposing punitive volumetric fees or retainers on receiving farms.",
+            border_hex=HEADER_BG,
+        )
+
+    # ── Section 4: Annual Stormwater Fees (Recurring — Separate from One-Time Construction Fees) ──
+    if topic in ("stormwater", "all") and not swm_all.empty:
+        bm_swm = STANDARD_SWM_BENCHMARKS.get(swm_benchmark, STANDARD_SWM_BENCHMARKS["typical_farm"])
+        p_h = doc.add_paragraph()
+        p_h.paragraph_format.space_before = Pt(8 if topic == "all" else 2)
+        p_h.paragraph_format.space_after = Pt(4)
+        rh = p_h.add_run(
+            f"Annual Stormwater Management Fees (Recurring) — {bm_swm['label']}"
+            + (" (Net After Max Credit)" if swm_apply_credit else " (Enacted 2026 By-law Rate)")
+        )
+        rh.font.name = FONT_NAME
+        rh.font.size = Pt(11.5)
+        rh.bold = True
+        rh.font.color.rgb = OFA_CRIMSON
+
+        sub_swm = swm_all[swm_all["name"].isin(target_munis)].copy()
+        swm_rows = []
+        swm_focus = None
+        for nm in target_munis:
+            m_df = sub_swm[sub_swm["name"] == nm]
+            if m_df.empty:
+                continue
+            r = m_df.iloc[0]
+            est = evaluate_stormwater_fee(
+                r,
+                acres=bm_swm["acres"],
+                impervious_sqft=bm_swm["impervious_sqft"],
+                benchmark_key=swm_benchmark,
+                assumed_cva=swm_assumed_cva,
+                apply_max_credit=swm_apply_credit,
+            )
+            est_base = evaluate_stormwater_fee(
+                r,
+                acres=bm_swm["acres"],
+                impervious_sqft=bm_swm["impervious_sqft"],
+                benchmark_key=swm_benchmark,
+                assumed_cva=None,
+                apply_max_credit=swm_apply_credit,
+            )
+            is_cva = (est is not None and est_base is None and swm_assumed_cva is not None)
+            fst = _clean(r.get("farm_swm_status"), max_len=28, single_line=True)
+            bb = _clean(r.get("billing_basis"), max_len=24, single_line=True)
+            cr = r.get("credit_program_max_pct")
+            cr_disp = f"Up to {float(cr):.0f}%" if (pd.notna(cr) and str(cr).strip() and float(cr) > 0) else "None"
+            if est is not None:
+                est_disp = "$0/yr (Exempt)" if est <= 0 else (f"{_fmt_d(est)}/yr (CVA Est.)" if is_cva else f"{_fmt_d(est)}/yr")
+            elif "cva" in bb.lower() or "assessment" in bb.lower():
+                est_disp = "CVA-Based"
+            else:
+                est_disp = "No SWM By-law"
+            item = {
+                "name": nm,
+                "exempt": _resolve(r.get("exemption_status")),
+                "status": fst,
+                "basis": bb,
+                "est": est,
+                "est_disp": est_disp,
+                "credit": cr_disp,
+                "bylaw": _clean(r.get("bylaw_name"), max_len=42, single_line=True),
+                "url": _valid_url(r.get("bylaw_link")),
+                "formula": _clean(r.get("swm_formula_notes"), single_line=True),
+            }
+            swm_rows.append(item)
+            if nm == focus_muni:
+                swm_focus = item
+
+        swm_rows.sort(key=lambda x: (x["est"] is None, -(x["est"] or -1.0), x["name"]))
+
+        if swm_focus:
+            _add_callout(
+                f"{focus_muni} Stormwater Snapshot",
+                f"Farm SWM Status: {swm_focus['status']} · Billing Basis: {swm_focus['basis']} · "
+                f"Est. Annual Fee ({bm_swm['short_label']}): {swm_focus['est_disp']} · Max Credit: {swm_focus['credit']}. "
+                f"Verified Notes: {swm_focus['formula']}",
+                border_hex=VALENCIA_HEX,
+            )
+
+        widths = [1.25, 1.35, 1.05, 0.95, 0.80, 1.60]
+        tbl = doc.add_table(rows=1 + len(swm_rows), cols=6)
+        tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+        _set_table_fixed_width(tbl, widths)
+        _set_table_borders(tbl)
+        hdrs = ["Municipality", "Farm SWM Status", "Billing Basis", "Est. Annual Fee", "Max Credit", "Source By-law"]
+        _set_row_header(tbl.rows[0])
+        _set_row_cant_split(tbl.rows[0])
+        for ci, htxt in enumerate(hdrs):
+            cell = tbl.rows[0].cells[ci]
+            _set_cell_shading(cell, HEADER_BG)
+            _set_cell_margins(cell, top=55, bottom=55, left=55, right=55)
+            _set_cell(cell, htxt, bold=True, size=Pt(8.2), color=WHITE)
+
+        for ri, it in enumerate(swm_rows, start=1):
+            row = tbl.rows[ri]
+            _set_row_cant_split(row)
+            is_f = (it["name"] == focus_muni)
+            bg = "FDECEC" if is_f else (WARM_TINT_BG if ri % 2 == 0 else None)
+            bylaw_val = {"text": it["bylaw"], "url": it["url"]} if it["url"] else it["bylaw"]
+            vals = [it["name"], it["status"], it["basis"], it["est_disp"], it["credit"], bylaw_val]
+            for ci, v in enumerate(vals):
+                cell = row.cells[ci]
+                if bg:
+                    _set_cell_shading(cell, bg)
+                _set_cell_margins(cell, top=45, bottom=45, left=55, right=55)
+                _set_cell(
+                    cell,
+                    v,
+                    bold=(is_f and ci in (0, 3)),
+                    size=Pt(8.0),
+                    color=(OFA_CRIMSON if (is_f and ci in (0, 3)) else DARK_TEXT),
+                    align=(WD_ALIGN_PARAGRAPH.RIGHT if ci == 3 else None),
+                )
+
+        _add_callout(
+            "Provincial Regulatory Note (O. Reg. 102/26 — Effective July 16, 2026)",
+            "Ontario Regulation 102/26 (amending O. Reg. 584/06 under the Municipal Act, 2001) prohibits municipalities from "
+            "imposing stormwater charges on MPAC Farm (FT) and Managed Forests (TT) property-class portions unless stormwater "
+            "discharges directly via a private storm sewer into a municipal storm sewer (ditches, culverts, and Drainage Act works "
+            "are excluded). Enacted 2026 municipal rates above continue to govern Commercial/Industrial (CT/IT) greenhouses, "
+            "split-assessed farm residences (RT), directly storm-sewer-connected sites, and local by-law compliance tracking.",
             border_hex=HEADER_BG,
         )
 

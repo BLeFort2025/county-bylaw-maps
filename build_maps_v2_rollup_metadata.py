@@ -243,6 +243,18 @@ META_SITE_ALT_TEXT_COLS = [
 
 META_SITE_ALT_COLS = META_SITE_ALT_TEXT_COLS + META_SITE_ALT_NUM_COLS
 
+META_SWM_NUM_COLS = [
+    "SWM Credit Max Pct", "SWM Est Annual 100ac Farm", "SWM Est Annual 1ac Greenhouse",
+]
+
+META_SWM_TEXT_COLS = [
+    "SWM Charge Type", "SWM Fee Calculation", "SWM Fee Verification Status",
+    "SWM Fee Year", "SWM Farm Status", "SWM Urban Only Billing", "SWM Billing Basis",
+    "SWM Credit Notes", "SWM Calc Spec JSON", "SWM Formula Notes",
+]
+
+META_SWM_COLS = META_SWM_TEXT_COLS + META_SWM_NUM_COLS
+
 def agg_sa_fee_status(values: pd.Series) -> str:
     vals = [strip_nbsp_and_space(v) for v in values if strip_nbsp_and_space(v)]
     if any(v.startswith("Verified") for v in vals):
@@ -290,7 +302,7 @@ def overlay_live_lower(gdf: gpd.GeoDataFrame, conn=None) -> gpd.GeoDataFrame:
     else:
         gdf = gdf.copy()
 
-    overlay_cols = [c for c in (status_cols + META_TEXT_COLS + META_EXPIRY_COLS + META_BLDG_FEE_COLS + META_SITE_ALT_COLS + ["Municipality Has Fence Bylaw"]) if c in df_dedup.columns]
+    overlay_cols = [c for c in (status_cols + META_TEXT_COLS + META_EXPIRY_COLS + META_BLDG_FEE_COLS + META_SITE_ALT_COLS + META_SWM_COLS + ["Municipality Has Fence Bylaw"]) if c in df_dedup.columns]
     for col in overlay_cols:
         gdf[col] = gdf["_MUNI_NAME"].map(df_dedup[col])
     return gdf
@@ -316,12 +328,18 @@ def _build_upper_agg_dict(tmp: pd.DataFrame, status_cols: list[str]) -> dict:
     for c in META_SITE_ALT_TEXT_COLS:
         if c in tmp.columns:
             agg_dict[c] = agg_sa_fee_status if c == "SA Fee Verification Status" else agg_first_non_empty
+    for c in META_SWM_NUM_COLS:
+        if c in tmp.columns:
+            agg_dict[c] = agg_bf_median
+    for c in META_SWM_TEXT_COLS:
+        if c in tmp.columns:
+            agg_dict[c] = agg_sa_fee_status if c == "SWM Fee Verification Status" else agg_first_non_empty
     return agg_dict
 
 
 def _apply_upper_direct_and_combined(upper_agg: pd.DataFrame, df: pd.DataFrame, status_cols: list[str]) -> pd.DataFrame:
     """Populate __DIRECT columns for Upper-Tier / Single-Tier view and include Upper-Tier direct status in Combined rollup."""
-    all_meta_cols = [c for c in (META_TEXT_COLS + META_EXPIRY_COLS + META_BLDG_FEE_COLS + META_SITE_ALT_COLS) if c in upper_agg.columns]
+    all_meta_cols = [c for c in (META_TEXT_COLS + META_EXPIRY_COLS + META_BLDG_FEE_COLS + META_SITE_ALT_COLS + META_SWM_COLS) if c in upper_agg.columns]
 
     # Default __DIRECT columns to the rollup values (which for Single-Tier municipalities are their own values)
     for sc in status_cols:
@@ -361,6 +379,11 @@ def _apply_upper_direct_and_combined(upper_agg: pd.DataFrame, df: pd.DataFrame, 
                             upper_agg.at[idx, f"{mc}__DIRECT"] = val
                             if val and strip_nbsp_and_space(up_row.get("Bylaw Name Site Alteration", "")):
                                 if mc not in META_SITE_ALT_NUM_COLS or not strip_nbsp_and_space(r.get(mc, "")):
+                                    upper_agg.at[idx, mc] = val
+                        elif mc.startswith("SWM "):
+                            upper_agg.at[idx, f"{mc}__DIRECT"] = val
+                            if val and strip_nbsp_and_space(up_row.get("Bylaw Name Stormwater", "")):
+                                if mc not in META_SWM_NUM_COLS or not strip_nbsp_and_space(r.get(mc, "")):
                                     upper_agg.at[idx, mc] = val
                         elif val and val.lower() not in ("see local municipalities", "(no bylaw)", "(no fence bylaw)"):
                             upper_agg.at[idx, f"{mc}__DIRECT"] = val
@@ -485,7 +508,7 @@ def main():
             if c in upper.columns: upper[c] = upper[c].fillna("NOT KNOWN")
             direct_c = f"{c}__DIRECT"
             if direct_c in upper.columns: upper[direct_c] = upper[direct_c].fillna("NOT KNOWN")
-        for c in (META_TEXT_COLS + META_EXPIRY_COLS + META_BLDG_FEE_COLS + META_SITE_ALT_COLS):
+        for c in (META_TEXT_COLS + META_EXPIRY_COLS + META_BLDG_FEE_COLS + META_SITE_ALT_COLS + META_SWM_COLS):
             if c in upper.columns: upper[c] = upper[c].fillna("")
             direct_c = f"{c}__DIRECT"
             if direct_c in upper.columns: upper[direct_c] = upper[direct_c].fillna("")

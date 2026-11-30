@@ -138,10 +138,21 @@ CREATE TABLE IF NOT EXISTS details_dc (
 
 -- Stormwater extras
 CREATE TABLE IF NOT EXISTS details_stormwater (
-    id              INTEGER PRIMARY KEY AUTOINCREMENT,
-    bylaw_id        INTEGER NOT NULL REFERENCES bylaws(id) UNIQUE,
-    charge_type     TEXT,                    -- from lookup
-    fee_calculation TEXT
+    id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+    bylaw_id                    INTEGER NOT NULL REFERENCES bylaws(id) UNIQUE,
+    charge_type                 TEXT,        -- from lookup / legacy display
+    fee_calculation             TEXT,        -- concise plain-English 2026 rate summary
+    fee_verification_status     TEXT,        -- Verified (2026) | Verified (Pre-2026 Active) | Verified (Exempt) | N/A (No Bylaw)
+    fee_year                    INTEGER,     -- Effective fee schedule year (e.g. 2026)
+    farm_swm_status             TEXT,        -- Exempt ($0) | Exempt (Urban-Only Billing) | Working Farm Credit / Subsidy | Reduced Farm Tier | Residential Tier Only | Standard Non-Residential Rate | No Bylaw
+    urban_only_billing          TEXT,        -- Yes | No | Partial
+    billing_basis               TEXT,        -- Impervious Area / ERU | Parcel Area / Acreage | Runoff Coefficient × Area | Flat / Property Tier | Assessment (CVA) | Water Meter / Flat | Exempt ($0)
+    credit_program_max_pct      REAL,        -- Max BMP/stormwater credit % (e.g. 45.0, 50.0)
+    credit_program_notes        TEXT,        -- Verified credit / working-farm subsidy rules
+    swm_calc_spec_json          TEXT,        -- Structured deterministic JSON formula for annual stormwater fee ($/yr)
+    est_annual_100ac_farm       REAL,        -- Standardized benchmark: est. annual fee ($/yr) for 100-acre farm (15,000 ft² impervious)
+    est_annual_1ac_greenhouse   REAL,        -- Standardized benchmark: est. annual fee ($/yr) for 1-acre commercial greenhouse (5-ac lot)
+    swm_formula_notes           TEXT         -- Primary-source citations, O. Reg. 102/26 status, farmhouse RT & CT/IT greenhouse caveats
 );
 
 -- Site Alteration extras
