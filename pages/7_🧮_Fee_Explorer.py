@@ -203,41 +203,77 @@ if _jump_view:
 
 if _jump_muni:
     _jm = str(_jump_muni).strip()
-    st.session_state["fe_bf_area"] = "All Counties / Districts"
-    st.session_state["fe_dc_area"] = "All Counties / Districts"
-    st.session_state["fe_sa_area"] = "All Counties / Districts"
-    if _jm in bf_local["name"].astype(str).values:
-        st.session_state["fe_bf_muni"] = _jm
-        st.session_state["fe_cmp_home"] = _jm
-    if _jm in swm_local["name"].astype(str).values:
-        _swm_active_names = set(
-            swm_local.loc[
-                swm_local["farm_swm_status"].fillna("").astype(str).ne("No Bylaw")
-                & swm_local["farm_swm_status"].fillna("").astype(str).ne(""),
-                "name",
-            ].astype(str)
-        )
-        if _jm not in _swm_active_names:
-            st.session_state["fe_swm_active_only"] = False
-        st.session_state["fe_swm_muni"] = _jm
     if _jm in dc_all["name"].astype(str).values:
-        _dc_active_names = set(
-            dc_all.loc[dc_all["has_dc"].fillna("").astype(str).str.strip().str.lower().isin(["yes", "1"]), "name"].astype(str)
-        )
-        if _jm not in _dc_active_names:
-            st.session_state["fe_dc_active_only"] = False
-        st.session_state["fe_dc_muni"] = _jm
-    if _jm in sa_local["name"].astype(str).values:
-        _sa_active_names = set(
-            sa_local.loc[
-                ~sa_local["fee_verification_status"].fillna("").astype(str).str.contains("No Bylaw", case=False, na=False)
-                & sa_local["fee_verification_status"].fillna("").astype(str).ne(""),
-                "name",
-            ].astype(str)
-        )
-        if _jm not in _sa_active_names:
-            st.session_state["fe_sa_active_only"] = False
-        st.session_state["fe_sa_muni"] = _jm
+        st.session_state["fe_pinned_muni"] = _jm
+        st.session_state["fe_pinned_area"] = "All Counties / Districts"
+
+if "fe_pinned_muni" not in st.session_state or not st.session_state["fe_pinned_muni"]:
+    _default_muni = "Perth East" if "Perth East" in bf_local["name"].astype(str).values else str(bf_local["name"].iloc[0])
+    st.session_state["fe_pinned_muni"] = _default_muni
+if "fe_pinned_area" not in st.session_state:
+    st.session_state["fe_pinned_area"] = "All Counties / Districts"
+
+
+_MUNI_AREA_LOOKUP = {
+    str(r["name"]): _clean_str(r.get("geographic_area"), "")
+    for _, r in dc_all.iterrows()
+    if pd.notna(r.get("name"))
+}
+
+
+def _on_muni_change(widget_key: str) -> None:
+    """Keep selected municipality sticky across all 5 Fee Explorer tabs & URL query params."""
+    val = st.session_state.get(widget_key)
+    if val:
+        m = str(val)
+        st.session_state["fe_pinned_muni"] = m
+        cur_area = st.session_state.get("fe_pinned_area", "All Counties / Districts")
+        m_area = _MUNI_AREA_LOOKUP.get(m, "")
+        if cur_area != "All Counties / Districts" and m_area and m_area != cur_area:
+            st.session_state["fe_pinned_area"] = "All Counties / Districts"
+        try:
+            st.query_params["muni"] = m
+        except Exception:
+            pass
+
+
+def _on_area_change(widget_key: str) -> None:
+    """Keep selected County/District filter sticky across Fee Explorer tabs."""
+    val = st.session_state.get(widget_key)
+    if val:
+        st.session_state["fe_pinned_area"] = str(val)
+
+
+def _prepare_sticky_selector(
+    muni_widget_key: str,
+    muni_options: list[str],
+    all_domain_df: pd.DataFrame,
+    selected_area: str,
+    fallback_muni: str,
+) -> list[str]:
+    """Ensure the user's pinned municipality stays selected when switching tabs.
+
+    If 'Active Bylaws Only' filtered out the pinned municipality (because that municipality
+    has no bylaw in the newly opened domain), keep it selectable so switching tabs never
+    jumps unexpectedly to another municipality.
+    """
+    pinned = str(st.session_state.get("fe_pinned_muni") or "").strip()
+    opts = list(muni_options)
+    if pinned and pinned not in opts:
+        match_df = all_domain_df[all_domain_df["name"].astype(str) == pinned]
+        if not match_df.empty:
+            m_area = _clean_str(match_df.iloc[0].get("geographic_area"), "")
+            if selected_area == "All Counties / Districts" or m_area == selected_area:
+                opts = sorted(set(opts) | {pinned})
+
+    if pinned and pinned in opts:
+        st.session_state[muni_widget_key] = pinned
+    elif st.session_state.get(muni_widget_key) not in opts:
+        chosen = fallback_muni if fallback_muni in opts else (opts[0] if opts else "")
+        st.session_state[muni_widget_key] = chosen
+        if chosen and selected_area != "All Counties / Districts":
+            st.session_state["fe_pinned_muni"] = chosen
+    return opts
 
 if "fe_active_view" not in st.session_state or st.session_state["fe_active_view"] not in VIEW_OPTIONS:
     st.session_state["fe_active_view"] = VIEW_OPTIONS[0]
@@ -357,20 +393,24 @@ def _dc_effective_total(ev: dict) -> tuple[float | None, bool]:
 if active_view == VIEW_OPTIONS[0]:
     bf_areas = ["All Counties / Districts"] + sorted(bf_local["geographic_area"].dropna().astype(str).unique().tolist())
 
-    if "fe_bf_area" not in st.session_state or st.session_state["fe_bf_area"] not in bf_areas:
-        st.session_state["fe_bf_area"] = bf_areas[0]
+    _pa = st.session_state.get("fe_pinned_area", bf_areas[0])
+    st.session_state["fe_bf_area"] = _pa if _pa in bf_areas else bf_areas[0]
 
     c_sel1, c_sel2, c_sel3 = st.columns([1.2, 1.5, 1.3])
     with c_sel1:
-        fe_bf_area = st.selectbox("Filter by County / District", bf_areas, key="fe_bf_area")
+        fe_bf_area = st.selectbox(
+            "Filter by County / District", bf_areas, key="fe_bf_area",
+            on_change=_on_area_change, args=("fe_bf_area",),
+        )
     bf_pool = bf_local if fe_bf_area == "All Counties / Districts" else bf_local[bf_local["geographic_area"] == fe_bf_area]
     bf_muni_names = sorted(bf_pool["name"].dropna().astype(str).unique().tolist())
-
-    if "fe_bf_muni" not in st.session_state or st.session_state["fe_bf_muni"] not in bf_muni_names:
-        st.session_state["fe_bf_muni"] = "Perth East" if "Perth East" in bf_muni_names else (bf_muni_names[0] if bf_muni_names else "")
+    bf_muni_names = _prepare_sticky_selector("fe_bf_muni", bf_muni_names, bf_local, fe_bf_area, "Perth East")
 
     with c_sel2:
-        fe_bf_muni = st.selectbox("Select Municipality", bf_muni_names, key="fe_bf_muni")
+        fe_bf_muni = st.selectbox(
+            "Select Municipality", bf_muni_names, key="fe_bf_muni",
+            on_change=_on_muni_change, args=("fe_bf_muni",),
+        )
     with c_sel3:
         fe_bf_struct = st.radio(
             "Structure Type",
@@ -651,18 +691,23 @@ elif active_view == VIEW_OPTIONS[1]:
         dc_pool = dc_pool[dc_pool["has_dc"].fillna("").astype(str).str.strip().str.lower().isin(["yes", "1"])]
 
     dc_areas = ["All Counties / Districts"] + sorted(dc_pool["geographic_area"].dropna().astype(str).unique().tolist())
-    if "fe_dc_area" not in st.session_state or st.session_state["fe_dc_area"] not in dc_areas:
-        st.session_state["fe_dc_area"] = dc_areas[0]
+    _pa = st.session_state.get("fe_pinned_area", dc_areas[0])
+    st.session_state["fe_dc_area"] = _pa if _pa in dc_areas else dc_areas[0]
     with dc_s2:
-        fe_dc_area = st.selectbox("Filter by County / District", dc_areas, key="fe_dc_area")
+        fe_dc_area = st.selectbox(
+            "Filter by County / District", dc_areas, key="fe_dc_area",
+            on_change=_on_area_change, args=("fe_dc_area",),
+        )
     if fe_dc_area != "All Counties / Districts":
         dc_pool = dc_pool[dc_pool["geographic_area"] == fe_dc_area]
 
     dc_muni_names = sorted(dc_pool["name"].dropna().astype(str).unique().tolist())
-    if "fe_dc_muni" not in st.session_state or st.session_state["fe_dc_muni"] not in dc_muni_names:
-        st.session_state["fe_dc_muni"] = "Leamington" if "Leamington" in dc_muni_names else (dc_muni_names[0] if dc_muni_names else "")
+    dc_muni_names = _prepare_sticky_selector("fe_dc_muni", dc_muni_names, dc_all, fe_dc_area, "Leamington")
     with dc_s3:
-        fe_dc_muni = st.selectbox("Select Municipality (Local, Single, or Upper Tier)", dc_muni_names, key="fe_dc_muni")
+        fe_dc_muni = st.selectbox(
+            "Select Municipality (Local, Single, or Upper Tier)", dc_muni_names, key="fe_dc_muni",
+            on_change=_on_muni_change, args=("fe_dc_muni",),
+        )
 
     # Controls Row 2: Building sub-type, Rural/Urban servicing, Upper-Tier stacking
     dc_c1, dc_c2, dc_c3 = st.columns([2.1, 1.15, 1.05])
@@ -1163,19 +1208,24 @@ elif active_view == VIEW_OPTIONS[2]:
         ]
 
     sa_areas = ["All Counties / Districts"] + sorted(sa_pool["geographic_area"].dropna().astype(str).unique().tolist())
-    if "fe_sa_area" not in st.session_state or st.session_state["fe_sa_area"] not in sa_areas:
-        st.session_state["fe_sa_area"] = sa_areas[0]
+    _pa = st.session_state.get("fe_pinned_area", sa_areas[0])
+    st.session_state["fe_sa_area"] = _pa if _pa in sa_areas else sa_areas[0]
     with sa_s2:
-        fe_sa_area = st.selectbox("Filter by County / District", sa_areas, key="fe_sa_area")
+        fe_sa_area = st.selectbox(
+            "Filter by County / District", sa_areas, key="fe_sa_area",
+            on_change=_on_area_change, args=("fe_sa_area",),
+        )
     if fe_sa_area != "All Counties / Districts":
         sa_pool = sa_pool[sa_pool["geographic_area"] == fe_sa_area]
 
     sa_muni_names = sorted(sa_pool["name"].dropna().astype(str).unique().tolist())
-    if "fe_sa_muni" not in st.session_state or st.session_state["fe_sa_muni"] not in sa_muni_names:
-        st.session_state["fe_sa_muni"] = "Clarington" if "Clarington" in sa_muni_names else (sa_muni_names[0] if sa_muni_names else "")
+    sa_muni_names = _prepare_sticky_selector("fe_sa_muni", sa_muni_names, sa_local, fe_sa_area, "Clarington")
 
     with sa_s3:
-        fe_sa_muni = st.selectbox("Select Municipality", sa_muni_names, key="fe_sa_muni")
+        fe_sa_muni = st.selectbox(
+            "Select Municipality", sa_muni_names, key="fe_sa_muni",
+            on_change=_on_muni_change, args=("fe_sa_muni",),
+        )
 
     sv_c1, sv_c2 = st.columns([2.2, 1.2])
     with sv_c1:
@@ -1428,13 +1478,14 @@ elif active_view == VIEW_OPTIONS[3]:
     )
     swm_pool = swm_local[swm_active_mask].copy() if swm_active_only else swm_local.copy()
     swm_names = sorted(swm_pool["name"].dropna().astype(str).unique().tolist())
-
-    if "fe_swm_muni" not in st.session_state or st.session_state["fe_swm_muni"] not in swm_names:
-        st.session_state["fe_swm_muni"] = "Guelph" if "Guelph" in swm_names else (swm_names[0] if swm_names else "")
+    swm_names = _prepare_sticky_selector("fe_swm_muni", swm_names, swm_local, "All Counties / Districts", "Guelph")
 
     sc1, sc2, sc3 = st.columns([1.2, 1.4, 1.4])
     with sc1:
-        fe_swm_muni = st.selectbox("Municipality", swm_names, key="fe_swm_muni")
+        fe_swm_muni = st.selectbox(
+            "Municipality", swm_names, key="fe_swm_muni",
+            on_change=_on_muni_change, args=("fe_swm_muni",),
+        )
         fe_swm_apply_cr = st.checkbox(
             "Apply max stormwater credit (where offered)",
             value=False,
@@ -1658,11 +1709,13 @@ else:
     )
 
     all_local_names = sorted(bf_local["name"].dropna().astype(str).unique().tolist())
-    if "fe_cmp_home" not in st.session_state or st.session_state["fe_cmp_home"] not in all_local_names:
-        st.session_state["fe_cmp_home"] = "Perth East" if "Perth East" in all_local_names else all_local_names[0]
+    all_local_names = _prepare_sticky_selector("fe_cmp_home", all_local_names, bf_local, "All Counties / Districts", "Perth East")
     cmp_c1, cmp_c2 = st.columns([1.2, 1.8])
     with cmp_c1:
-        cmp_home = st.selectbox("Home Municipality (Spotlighted in OFA Crimson)", all_local_names, key="fe_cmp_home")
+        cmp_home = st.selectbox(
+            "Home Municipality (Spotlighted in OFA Crimson)", all_local_names, key="fe_cmp_home",
+            on_change=_on_muni_change, args=("fe_cmp_home",),
+        )
         _home_county = _clean_str(bf_local.loc[bf_local["name"] == cmp_home, "geographic_area"].iloc[0], "")
         _county_peers = sorted(
             bf_local.loc[(bf_local["geographic_area"] == _home_county) & (bf_local["name"] != cmp_home), "name"].astype(str).tolist()
