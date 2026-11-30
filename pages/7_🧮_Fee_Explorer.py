@@ -1986,7 +1986,7 @@ elif active_view == VIEW_OPTIONS[3]:
 
     with sw_r:
         with st.container(border=True):
-            st.markdown('<div class="ofa-card-hdr">Ontario Active Stormwater Fee Comparison (28 Verified By-laws)</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="ofa-card-hdr">Ontario Active Stormwater Fee Comparison ({len(df_swm_ev)} Verified By-laws)</div>', unsafe_allow_html=True)
             _chart_df = df_swm_ev[df_swm_ev["Fee"].notna()].copy()
             st.altair_chart(
                 build_peer_bar_chart(
@@ -2002,7 +2002,7 @@ elif active_view == VIEW_OPTIONS[3]:
                 use_container_width=True,
             )
 
-    st.markdown("#### All 28 Verified Ontario Stormwater Fee Schedules (2026)")
+    st.markdown(f"#### All {len(df_swm_ev)} Verified Ontario Stormwater Fee Schedules (2026)")
     _swm_tbl = df_swm_ev.sort_values(
         by=["Fee", "Municipality"], ascending=[False, True], na_position="last"
     )[["Municipality", "County", "Exemption", "Farm SWM Status", "Billing Basis", "Annual Fee", "Specific Charge & How Calculated", "Max Credit", "Year", "Link"]]
