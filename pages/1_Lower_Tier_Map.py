@@ -851,7 +851,7 @@ if is_site_alt:
 
 if is_stormwater:
     _swm_bm = STANDARD_SWM_BENCHMARKS[swm_bkey]
-    _swm_nums, _swm_disp, _swm_fstat, _swm_tiers, _swm_colors = [], [], [], [], []
+    _swm_nums, _swm_disp, _swm_fstat, _swm_tiers, _swm_colors, _swm_calcs = [], [], [], [], [], []
     for _, _row in gdf_all.iterrows():
         _swm_pay = {
             "fee_verification_status": _row.get("SWM Fee Verification Status", ""),
@@ -880,10 +880,13 @@ if is_stormwater:
         _fvs = str(_row.get("SWM Fee Verification Status", "") or "").strip()
         _fst = str(_row.get("SWM Farm Status", "") or "").strip()
         _bb = str(_row.get("SWM Billing Basis", "") or "").strip()
+        _fc_raw = str(_row.get("SWM Fee Calculation", "") or "").strip()
+        _fc_short = (_fc_raw[:150] + "…") if len(_fc_raw) > 150 else (_fc_raw or "—")
         _rgba, _tier = stormwater_fee_tier_rgba(_v, _fst, _bb, _fvs)
         _swm_nums.append(_v)
         _swm_tiers.append(_tier)
         _swm_colors.append(_rgba)
+        _swm_calcs.append(_fc_short)
         if _v is not None:
             if _v <= 0:
                 _swm_disp.append("$0/yr (Exempt)")
@@ -898,6 +901,7 @@ if is_stormwater:
     gdf_all["__SWM_FEE_DISPLAY__"] = _swm_disp
     gdf_all["__SWM_FARM_STATUS__"] = _swm_fstat
     gdf_all["__SWM_FEE_TIER__"] = _swm_tiers
+    gdf_all["__SWM_RATE_CALC__"] = _swm_calcs
     if swm_fee_mode:
         gdf_all["__COLOR__"] = _swm_colors
 
@@ -1336,6 +1340,7 @@ _tooltip_text = (
         "Farm SWM Status: {__SWM_FARM_STATUS__}\n"
         f"Annual Fee ({STANDARD_SWM_BENCHMARKS[swm_bkey]['short_label']}): {{__SWM_FEE_DISPLAY__}}\n"
         "Fee Tier: {__SWM_FEE_TIER__}\n"
+        "Rate & Calculation: {__SWM_RATE_CALC__}\n"
         "Bylaw: {__BYLAW_NAME__}"
     )
     if is_stormwater
@@ -1503,6 +1508,7 @@ if len(detail_row) == 1:
             _swm_uob = str(r.get("SWM Urban Only Billing", "") or "").strip()
             _swm_cr = str(r.get("SWM Credit Max Pct", "") or "").strip()
             _swm_crn = str(r.get("SWM Credit Notes", "") or "").strip()
+            _swm_fc = str(r.get("SWM Fee Calculation", "") or "").strip()
             _swm_fn = str(r.get("SWM Formula Notes", "") or "").strip()
             if _swm_fvs and _swm_fvs != "N/A (No Bylaw)":
                 st.sidebar.markdown("---")
@@ -1514,6 +1520,8 @@ if len(detail_row) == 1:
                     st.sidebar.markdown(f"**Billing Basis:** {_md_safe(_swm_bb)}")
                 if _swm_uob:
                     st.sidebar.markdown(f"**Urban-Only Billing:** {_md_safe(_swm_uob)}")
+                if _swm_fc:
+                    st.sidebar.markdown(f"**Specific Charge & Calculation:** {_md_safe(_swm_fc)}")
                 if _swm_cr and _swm_cr.lower() not in ("", "nan", "none"):
                     st.sidebar.markdown(f"**Max Stormwater Credit:** {float(_swm_cr):.0f}%")
                 if _swm_crn:

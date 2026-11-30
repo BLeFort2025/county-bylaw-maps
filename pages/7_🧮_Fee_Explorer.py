@@ -1517,10 +1517,11 @@ elif active_view == VIEW_OPTIONS[3]:
                 "$0/yr (Exempt)" if (_net is not None and _net <= 0)
                 else (f"{_fmt_dollars(_net)}/yr{' (CVA Est.)' if _is_cva else ''}" if _net is not None else "CVA-Based")
             ),
+            "Specific Charge & How Calculated": _clean_str(_r.get("fee_calculation")),
             "Year": _fmt_year(_r.get("fee_year")),
             "Bylaw": _clean_str(_r.get("bylaw_name")),
             "Link": _valid_url(_r.get("bylaw_link")) or "",
-            "Detail": f"{_fst} · {_bb}",
+            "Detail": f"{_fst} · {_bb} · {_clean_str(_r.get('fee_calculation'))[:140]}",
         })
     df_swm_ev = pd.DataFrame(_swm_eval_rows)
     _swm_paid_vals = df_swm_ev.loc[df_swm_ev["Fee"].notna() & (df_swm_ev["Fee"] > 0) & (~df_swm_ev["IsEstimate"]), "Fee"]
@@ -1583,6 +1584,9 @@ elif active_view == VIEW_OPTIONS[3]:
                     f"**Fee Year:** {_fev['Year']} · **Source By-law:** "
                     + (f"[{_md_safe(_fev['Bylaw'])}]({_fev['Link']})" if _fev["Link"] else _md_safe(_fev["Bylaw"]))
                 )
+                _fc = _clean_str(swm_focus_raw.get("fee_calculation"), "")
+                if _fc:
+                    st.markdown(f"**Specific Stormwater Charge & Calculation:**  \n{_md_safe(_fc)}")
                 _crn = _clean_str(swm_focus_raw.get("credit_program_notes"), "")
                 if _crn:
                     st.caption(f"**Credit / Subsidy Program:** {_md_safe(_crn)}")
@@ -1613,12 +1617,15 @@ elif active_view == VIEW_OPTIONS[3]:
     st.markdown("#### All 28 Verified Ontario Stormwater Fee Schedules (2026)")
     _swm_tbl = df_swm_ev.sort_values(
         by=["Fee", "Municipality"], ascending=[False, True], na_position="last"
-    )[["Municipality", "County", "Exemption", "Farm SWM Status", "Urban Only", "Billing Basis", "Annual Fee", "Max Credit", "Year", "Link"]]
+    )[["Municipality", "County", "Exemption", "Farm SWM Status", "Billing Basis", "Annual Fee", "Specific Charge & How Calculated", "Max Credit", "Year", "Link"]]
     st.dataframe(
         _swm_tbl,
         use_container_width=True,
         hide_index=True,
-        column_config={"Link": st.column_config.LinkColumn("Source PDF / Page", display_text="Open ↗")},
+        column_config={
+            "Specific Charge & How Calculated": st.column_config.TextColumn("Specific Charge & How Calculated", width="large"),
+            "Link": st.column_config.LinkColumn("Source PDF / Page", display_text="Open ↗"),
+        },
     )
 
     with st.expander("📋 Proposed / Deferred Stormwater Fee Watchlist (2027–2028+)", expanded=False):
@@ -2001,9 +2008,10 @@ else:
                 "Farm SWM Status": _fst,
                 "Billing Basis": _bb,
                 f"Annual ({_bm_swm_c['short_label']})": _disp,
+                "Specific Charge & How Calculated": _clean_str(r.get("fee_calculation")),
                 "Max Credit": f"Up to {float(_cr):.0f}%" if pd.notna(_cr) and float(_cr) > 0 else "None",
                 "Bylaw Link": _valid_url(r.get("bylaw_link")) or "",
-                "Detail": f"{_fst} · {_bb}",
+                "Detail": f"{_fst} · {_bb} · {_clean_str(r.get('fee_calculation'))[:140]}",
             })
         df_cmp_w = pd.DataFrame(_rows_w)
         st.altair_chart(
@@ -2019,10 +2027,13 @@ else:
             use_container_width=True,
         )
         st.dataframe(
-            df_cmp_w[["Municipality", "County", "Farm SWM Status", "Billing Basis", f"Annual ({_bm_swm_c['short_label']})", "Max Credit", "Bylaw Link"]],
+            df_cmp_w[["Municipality", "County", "Farm SWM Status", "Billing Basis", f"Annual ({_bm_swm_c['short_label']})", "Specific Charge & How Calculated", "Max Credit", "Bylaw Link"]],
             use_container_width=True,
             hide_index=True,
-            column_config={"Bylaw Link": st.column_config.LinkColumn("Source PDF / Page", display_text="Open ↗")},
+            column_config={
+                "Specific Charge & How Calculated": st.column_config.TextColumn("Specific Charge & How Calculated", width="large"),
+                "Bylaw Link": st.column_config.LinkColumn("Source PDF / Page", display_text="Open ↗"),
+            },
         )
         export_frames.append(df_cmp_w.drop(columns=["Fee", "IsEstimate", "Detail"]))
 

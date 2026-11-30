@@ -141,7 +141,8 @@ LONG_WORDING_FIELDS = {
         ("other_notes", "Additional Notes"),
     ],
     "STORMWATER": [
-        ("fee_calculation", "Fee Calculation & Schedule"),
+        ("fee_calculation", "Specific Stormwater Charge & How Calculated"),
+        ("swm_formula_notes", "Verified 2026 Formula, Credits & O. Reg. 102/26 Notes"),
         ("exemption_wording", "Exemption / Charge Wording"),
         ("expiry_notes", "Expiry Notes"),
         ("other_notes", "Additional Notes"),
@@ -2207,8 +2208,10 @@ def generate_fee_comparison_brief(
                 "basis": bb,
                 "est": est,
                 "est_disp": est_disp,
+                "rate_calc": _clean(r.get("fee_calculation"), max_len=140, single_line=True),
+                "rate_calc_full": _clean(r.get("fee_calculation"), single_line=True),
                 "credit": cr_disp,
-                "bylaw": _clean(r.get("bylaw_name"), max_len=42, single_line=True),
+                "bylaw": _clean(r.get("bylaw_name"), max_len=36, single_line=True),
                 "url": _valid_url(r.get("bylaw_link")),
                 "formula": _clean(r.get("swm_formula_notes"), single_line=True),
             }
@@ -2223,16 +2226,16 @@ def generate_fee_comparison_brief(
                 f"{focus_muni} Stormwater Snapshot",
                 f"Farm SWM Status: {swm_focus['status']} · Billing Basis: {swm_focus['basis']} · "
                 f"Est. Annual Fee ({bm_swm['short_label']}): {swm_focus['est_disp']} · Max Credit: {swm_focus['credit']}. "
-                f"Verified Notes: {swm_focus['formula']}",
+                f"Specific Charge & Calculation: {swm_focus['rate_calc_full']} | Notes: {swm_focus['formula']}",
                 border_hex=VALENCIA_HEX,
             )
 
-        widths = [1.25, 1.35, 1.05, 0.95, 0.80, 1.60]
+        widths = [1.05, 1.05, 0.80, 2.15, 0.65, 1.30]
         tbl = doc.add_table(rows=1 + len(swm_rows), cols=6)
         tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
         _set_table_fixed_width(tbl, widths)
         _set_table_borders(tbl)
-        hdrs = ["Municipality", "Farm SWM Status", "Billing Basis", "Est. Annual Fee", "Max Credit", "Source By-law"]
+        hdrs = ["Municipality", "Farm SWM Status", "Est. Annual Fee", "Specific Charge & How Calculated", "Max Credit", "Source By-law"]
         _set_row_header(tbl.rows[0])
         _set_row_cant_split(tbl.rows[0])
         for ci, htxt in enumerate(hdrs):
@@ -2247,7 +2250,7 @@ def generate_fee_comparison_brief(
             is_f = (it["name"] == focus_muni)
             bg = "FDECEC" if is_f else (WARM_TINT_BG if ri % 2 == 0 else None)
             bylaw_val = {"text": it["bylaw"], "url": it["url"]} if it["url"] else it["bylaw"]
-            vals = [it["name"], it["status"], it["basis"], it["est_disp"], it["credit"], bylaw_val]
+            vals = [it["name"], it["status"], it["est_disp"], it["rate_calc"], it["credit"], bylaw_val]
             for ci, v in enumerate(vals):
                 cell = row.cells[ci]
                 if bg:
@@ -2256,10 +2259,10 @@ def generate_fee_comparison_brief(
                 _set_cell(
                     cell,
                     v,
-                    bold=(is_f and ci in (0, 3)),
-                    size=Pt(8.0),
-                    color=(OFA_CRIMSON if (is_f and ci in (0, 3)) else DARK_TEXT),
-                    align=(WD_ALIGN_PARAGRAPH.RIGHT if ci == 3 else None),
+                    bold=(is_f and ci in (0, 2)),
+                    size=Pt(7.8 if ci == 3 else 8.0),
+                    color=(OFA_CRIMSON if (is_f and ci in (0, 2)) else DARK_TEXT),
+                    align=(WD_ALIGN_PARAGRAPH.RIGHT if ci == 2 else None),
                 )
 
         _add_callout(

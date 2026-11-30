@@ -394,8 +394,17 @@ CATEGORY_DETAIL_COLS = {
         "fees_expiry":      "Fees Expiry",
     },
     "STORMWATER": {
-        "charge_type":      "Charge Type",
-        "fee_calculation":  "Fee Calculation",
+        "fee_year":                  "Fee Year",
+        "farm_swm_status":           "Farm SWM Status",
+        "billing_basis":             "Billing Basis",
+        "urban_only_billing":        "Urban-Only",
+        "est_annual_100ac_farm":     "Est. 100-Ac Farm ($/yr)",
+        "est_annual_1ac_greenhouse": "Est. 1-Ac Greenhouse ($/yr)",
+        "credit_program_max_pct":    "Max Credit (%)",
+        "fee_calculation":           "Specific Charge & How Calculated",
+        "charge_type":               "Charge Type",
+        "credit_program_notes":      "Credit / Subsidy Rules",
+        "swm_formula_notes":         "Verified 2026 Formula & Caveats",
     },
     "SITE_ALT": {
         "farm_exemption":             "Farm Exempt. (Detail)",
@@ -715,7 +724,7 @@ if muni_names:
                     detail_row = detail_df.iloc[0]
                     extra_fields = []
                     for col_name in detail_df.columns:
-                        if col_name in ("id", "bylaw_id", "calc_spec_json", "fee_calc_spec_json"):
+                        if col_name in ("id", "bylaw_id", "calc_spec_json", "fee_calc_spec_json", "dc_calc_spec_json", "swm_calc_spec_json"):
                             continue
                         val = detail_row[col_name]
                         if val and str(val).strip():
@@ -726,11 +735,12 @@ if muni_names:
                                 resolved = resolve_yes_no(val)
                             else:
                                 resolved = val
-                            extra_fields.append((nice_name, resolved))
+                            extra_fields.append((col_name, nice_name, resolved))
                     if extra_fields:
                         st.markdown("**Category Details:**")
-                        for fn, fv in extra_fields:
-                            fv_display = str(fv)[:200] if fv else "—"
+                        for cn, fn, fv in extra_fields:
+                            lim = 1200 if cn in ("fee_calculation", "swm_formula_notes", "formula_notes", "fee_formula_notes", "dc_rate_formula_notes") else 240
+                            fv_display = str(fv)[:lim].replace("$", r"\$") if fv else "—"
                             st.markdown(f"- **{fn}:** {fv_display}")
 
         # ── Contacts ──

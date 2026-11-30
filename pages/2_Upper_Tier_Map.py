@@ -901,6 +901,40 @@ if len(detail_row) == 1:
                         pass
                 if _sa_fbn:
                     st.sidebar.markdown(f"**Fees By-law:** [{_sa_fbn}]({_sa_fbl})" if _sa_fbl else f"**Fees By-law:** {_sa_fbn}")
+        elif selected_label == "Farm Exemption for Stormwater Charges":
+            _sfx = "__DIRECT" if direct_only else ""
+            _swm_fvs = str(r.get(f"SWM Fee Verification Status{_sfx}", "") or "").strip()
+            _swm_fst = str(r.get(f"SWM Farm Status{_sfx}", "") or "").strip()
+            _swm_bb = str(r.get(f"SWM Billing Basis{_sfx}", "") or "").strip()
+            _swm_fc = str(r.get(f"SWM Fee Calculation{_sfx}", "") or "").strip()
+            _swm_fn = str(r.get(f"SWM Formula Notes{_sfx}", "") or "").strip()
+            _swm_100 = str(r.get(f"SWM Est Annual 100ac Farm{_sfx}", "") or "").strip()
+            _swm_gh = str(r.get(f"SWM Est Annual 1ac Greenhouse{_sfx}", "") or "").strip()
+            if _swm_fvs and _swm_fvs != "N/A (No Bylaw)":
+                st.sidebar.markdown("---")
+                st.sidebar.markdown(f"**🌧️ Annual Stormwater Fees** ({_swm_fvs})")
+                if _swm_fst:
+                    st.sidebar.markdown(f"**Farm SWM Status:** {_swm_fst.replace('$', chr(92) + '$')}")
+                if _swm_bb:
+                    st.sidebar.markdown(f"**Billing Basis:** {_swm_bb.replace('$', chr(92) + '$')}")
+                if _swm_100 and _swm_100.lower() not in ("", "nan", "none"):
+                    try:
+                        st.sidebar.markdown(f"**Est. 100-Ac Farm:** \\${float(_swm_100):,.0f}/yr")
+                    except Exception:
+                        pass
+                if _swm_gh and _swm_gh.lower() not in ("", "nan", "none"):
+                    try:
+                        st.sidebar.markdown(f"**Est. 1-Ac Greenhouse:** \\${float(_swm_gh):,.0f}/yr")
+                    except Exception:
+                        pass
+                if _swm_fc:
+                    st.sidebar.markdown(f"**Specific Charge & Calculation:** {_swm_fc.replace('$', chr(92) + '$')}")
+                if _swm_fn:
+                    st.sidebar.info(_swm_fn.replace("$", r"\$"))
+                if st.sidebar.button("📊 Open in Fee Explorer →", key="ut_swm_jump_fe", use_container_width=True):
+                    st.session_state["fe_jump_view"] = "Annual Stormwater Fees"
+                    st.session_state["fe_jump_muni"] = str(selected_muni)
+                    st.switch_page("pages/7_🧮_Fee_Explorer.py")
 
     bylaw_name = str(r.get("__BYLAW_NAME__", "") or "").strip()
     enacted = str(r.get("__ENACTED__", "") or "").strip()
