@@ -1,8 +1,9 @@
 """
-7_🧮_Fee_Explorer.py — Standalone OFA Farm Permit, Development Charge & Excess Soil Fee Explorer.
+7_🧮_Fee_Explorer.py — Standalone OFA Farm Permit, Development Charge, Excess Soil & Stormwater Fee Explorer.
 
 Provides a clean, farmer- & council-ready workspace for quantitative municipal fees
 WITHOUT modifying the binary bylaw exemption map layers or existing exemption workflows:
+  - Unified Top Municipality Selector + 4-Tile "All-In Farm Fee Profile" Snapshot Ribbon
   - View 1: Farm Building Permit Fees (BLDG_FEES) — scenarios, Bottom Line banner, cost receipt,
             county peer bars, size curve
   - View 2: Agricultural Development Charges (DC) — 4 farm building sub-types (Typical Farm,
@@ -10,7 +11,9 @@ WITHOUT modifying the binary bylaw exemption map layers or existing exemption wo
             Upper-Tier County/Region stacking, 4-tile snapshot, stacked peer chart & scaling curve
   - View 3: Site Alteration & Excess Soil Fees (SITE_ALT) — truckload presets, Bottom Line banner,
             rule vs cost split, separate refundable security box, volumetric median, volume-cliff curve
-  - View 4: Side-by-Side Peer Comparator & 1-Page OFA Council Delegation Brief (.docx)
+  - View 4: Annual Stormwater Management Fees (STORMWATER) — recurring 2026 utility fees, O. Reg. 102/26
+            override rules, credit & CVA modeling, explicit specific-charge formula display
+  - View 5: Side-by-Side Peer Comparator & 1-Page OFA Council Delegation Brief (.docx)
 """
 
 from __future__ import annotations
@@ -46,39 +49,112 @@ st.set_page_config(
     layout="wide",
 )
 
-# Subtle OFA Brand Guide 2025-26 CSS polish (Champagne Bottom-Line banner + Crimson accent bar)
+# Subtle OFA Brand Guide 2025-26 CSS polish (Champagne Bottom-Line banner, Crimson accent bar & 4-tile snapshot ribbon)
 st.markdown(
     """
     <style>
+    .block-container {
+        padding-top: 1.4rem !important;
+        padding-bottom: 2rem !important;
+    }
     .ofa-bottom-line {
         background-color: #EDE6DE;
         border-left: 4px solid #D7182A;
         border-radius: 4px;
-        padding: 12px 16px;
-        margin: 8px 0 16px 0;
+        padding: 10px 14px;
+        margin: 6px 0 12px 0;
         color: #1E293B;
         font-family: Arial, sans-serif;
-        font-size: 0.96rem;
-        line-height: 1.45;
+        font-size: 0.94rem;
+        line-height: 1.42;
     }
     .ofa-bottom-line strong.ofa-bl-tag {
         color: #334B58;
         text-transform: uppercase;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         letter-spacing: 0.05em;
         margin-right: 6px;
     }
     .ofa-card-hdr {
         color: #334B58;
         font-family: Arial, sans-serif;
-        font-size: 1.05rem;
+        font-size: 1.03rem;
         font-weight: 700;
         border-bottom: 2px solid #EDE6DE;
-        padding-bottom: 6px;
-        margin-bottom: 10px;
+        padding-bottom: 5px;
+        margin-bottom: 8px;
+    }
+    .ofa-snap-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 4px 0 10px 0;
+    }
+    @media (max-width: 900px) {
+        .ofa-snap-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    .ofa-snap-tile {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-top: 3px solid #334B58;
+        border-radius: 6px;
+        padding: 8px 12px;
+        font-family: Arial, sans-serif;
+        min-width: 0;
+    }
+    .ofa-snap-tile.active {
+        border-top: 3px solid #D7182A;
+        border-color: #E5C5C8;
+        background-color: #FDF9F7;
+    }
+    .ofa-snap-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px;
+    }
+    .ofa-snap-lbl {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #334B58;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .ofa-snap-tile.active .ofa-snap-lbl {
+        color: #D7182A;
+    }
+    .ofa-snap-bm {
+        font-size: 0.70rem;
+        color: #64748B;
+        white-space: nowrap;
+    }
+    .ofa-snap-val {
+        font-size: 1.24rem;
+        font-weight: 700;
+        color: #0F172A;
+        margin: 2px 0 1px 0;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .ofa-snap-val.exempt {
+        color: #2E8B57;
+    }
+    .ofa-snap-sub {
+        font-size: 0.73rem;
+        color: #475569;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     [data-testid="stMetricValue"] {
-        font-size: 1.6rem !important;
+        font-size: 1.55rem !important;
     }
     </style>
     """,
@@ -142,15 +218,66 @@ def _render_bottom_line(body_html: str) -> None:
     )
 
 
-# ── Header ──
+def _options_box(label: str):
+    """Return a compact st.popover when available, falling back to a collapsed st.expander."""
+    if hasattr(st, "popover"):
+        return st.popover(label, use_container_width=True)
+    return st.expander(label, expanded=False)
+
+
+def _dc_short_status(val: float | None, raw_status: str, no_dc: bool = False) -> str:
+    if no_dc:
+        return "No DC By-law"
+    if val is not None:
+        if val <= 0:
+            return "Exempt ($0)"
+        s = _clean_str(raw_status, "Charged")
+        return s[:38] + ("…" if len(s) > 38 else "")
+    s = _clean_str(raw_status, "Silent / Confirm")
+    if "defer" in s.lower():
+        return "Deferred"
+    if "silent" in s.lower():
+        return "Silent / Confirm"
+    return s[:38] + ("…" if len(s) > 38 else "")
+
+
+def _pretty_upper_name(val) -> str:
+    s = _clean_str(val, "")
+    if not s:
+        return ""
+    if s.endswith(", Co"):
+        return s[:-4] + " County"
+    if s.endswith(", R"):
+        return s[:-3] + " Region"
+    return s
+
+
+def _dc_effective_total(ev: dict) -> tuple[float | None, bool]:
+    """Return (display_total, is_partial_silent).
+
+    Preserves empirical rigor: if both tiers are verified, returns exact sum (is_partial=False).
+    If one tier is verified > $0 and the other tier is Silent, returns the verified minimum floor
+    with is_partial=True (displayed with '+' and explicit silent-tier warning).
+    If the only known tier is $0 while the other tier is Silent, returns (None, False) so a
+    silent tier is NEVER disguised as $0 Exempt.
+    """
+    if ev["stacked_total"] is not None:
+        return float(ev["stacked_total"]), False
+    kf = ev.get("known_floor_total")
+    if kf is not None and float(kf) > 0.0:
+        return float(kf), True
+    return None, False
+
+
+# ── Compact Header ──
 st.markdown(
-    "<h1 style='color:#334B58; font-family:Arial, sans-serif; margin-bottom:0.15rem;'>"
+    "<h1 style='color:#334B58; font-family:Arial, sans-serif; font-size:1.72rem; margin:0 0 0.1rem 0;'>"
     "Farm Permit, Development Charge, Excess Soil &amp; Stormwater Fee Explorer</h1>",
     unsafe_allow_html=True,
 )
 st.caption(
     "Estimate one-time municipal farm building permits, stacked agricultural development charges, and excess soil fees — "
-    "plus recurring annual stormwater utility fees — compare neighbours against provincial medians and export OFA council delegation briefs."
+    "plus recurring annual stormwater fees — compare neighbours against provincial medians and export OFA council briefs."
 )
 
 bf_all, dc_all, sa_all, swm_all = load_fee_datasets()
@@ -158,6 +285,23 @@ bf_local = bf_all[bf_all["municipal_status"].fillna("") != "Upper Tier"].copy()
 dc_local = dc_all[dc_all["municipal_status"].fillna("") != "Upper Tier"].copy()
 sa_local = sa_all[sa_all["municipal_status"].fillna("") != "Upper Tier"].copy()
 swm_local = swm_all[swm_all["municipal_status"].fillna("") != "Upper Tier"].copy()
+
+# Fast O(1) lookup maps for unified snapshot ribbon & cross-tab selection
+_BF_LOCAL_BY_NAME: dict[str, pd.Series] = {
+    str(r["name"]): r for _, r in bf_local.iterrows() if pd.notna(r.get("name"))
+}
+_DC_ALL_BY_NAME: dict[str, pd.Series] = {
+    str(r["name"]): r for _, r in dc_all.iterrows() if pd.notna(r.get("name"))
+}
+_SA_LOCAL_BY_NAME: dict[str, pd.Series] = {
+    str(r["name"]): r for _, r in sa_local.iterrows() if pd.notna(r.get("name"))
+}
+_SWM_LOCAL_BY_NAME: dict[str, pd.Series] = {
+    str(r["name"]): r for _, r in swm_local.iterrows() if pd.notna(r.get("name"))
+}
+_UPPER_TIER_NAMES: set[str] = set(
+    dc_all.loc[dc_all["municipal_status"].fillna("") == "Upper Tier", "name"].astype(str)
+)
 
 # Lookup map for parent Upper-Tier County / Region DC schedules (matched ONLY for Lower-Tier rows)
 dc_upper_by_area: dict[str, pd.Series] = {
@@ -184,9 +328,11 @@ VIEW_OPTIONS = [
     "Peer Comparator & Council Brief",
 ]
 
-# ── Seamless deep-linking from Home Snapshot or Lower Tier Map ──
-_jump_view = st.session_state.pop("fe_jump_view", None) or st.query_params.get("view", None)
-_jump_muni = st.session_state.pop("fe_jump_muni", None) or st.query_params.get("muni", None)
+# ── Seamless deep-linking from Home Snapshot, Lower Tier Map, or initial URL query params ──
+_init_qp = not st.session_state.get("_fe_qp_consumed", False)
+_jump_view = st.session_state.pop("fe_jump_view", None) or (st.query_params.get("view", None) if _init_qp else None)
+_jump_muni = st.session_state.pop("fe_jump_muni", None) or (st.query_params.get("muni", None) if _init_qp else None)
+st.session_state["_fe_qp_consumed"] = True
 
 if _jump_view:
     _jv = str(_jump_view).strip().lower()
@@ -203,16 +349,19 @@ if _jump_view:
 
 if _jump_muni:
     _jm = str(_jump_muni).strip()
-    if _jm in dc_all["name"].astype(str).values:
+    if _jm in _DC_ALL_BY_NAME:
         st.session_state["fe_pinned_muni"] = _jm
         st.session_state["fe_pinned_area"] = "All Counties / Districts"
+        st.session_state["fe_global_area"] = "All Counties / Districts"
+
+if "fe_active_view" not in st.session_state or st.session_state["fe_active_view"] not in VIEW_OPTIONS:
+    st.session_state["fe_active_view"] = VIEW_OPTIONS[0]
 
 if "fe_pinned_muni" not in st.session_state or not st.session_state["fe_pinned_muni"]:
-    _default_muni = "Perth East" if "Perth East" in bf_local["name"].astype(str).values else str(bf_local["name"].iloc[0])
+    _default_muni = "Perth East" if "Perth East" in _BF_LOCAL_BY_NAME else str(bf_local["name"].iloc[0])
     st.session_state["fe_pinned_muni"] = _default_muni
 if "fe_pinned_area" not in st.session_state:
     st.session_state["fe_pinned_area"] = "All Counties / Districts"
-
 
 _MUNI_AREA_LOOKUP = {
     str(r["name"]): _clean_str(r.get("geographic_area"), "")
@@ -231,6 +380,7 @@ def _on_muni_change(widget_key: str) -> None:
         m_area = _MUNI_AREA_LOOKUP.get(m, "")
         if cur_area != "All Counties / Districts" and m_area and m_area != cur_area:
             st.session_state["fe_pinned_area"] = "All Counties / Districts"
+            st.session_state["fe_global_area"] = "All Counties / Districts"
         try:
             st.query_params["muni"] = m
         except Exception:
@@ -253,7 +403,7 @@ def _prepare_sticky_selector(
 ) -> list[str]:
     """Ensure the user's pinned municipality stays selected when switching tabs.
 
-    If 'Active Bylaws Only' filtered out the pinned municipality (because that municipality
+    If 'Active in tab only' filtered out the pinned municipality (because that municipality
     has no bylaw in the newly opened domain), keep it selectable so switching tabs never
     jumps unexpectedly to another municipality.
     """
@@ -273,11 +423,333 @@ def _prepare_sticky_selector(
         st.session_state[muni_widget_key] = chosen
         if chosen and selected_area != "All Counties / Districts":
             st.session_state["fe_pinned_muni"] = chosen
+            try:
+                st.query_params["muni"] = chosen
+            except Exception:
+                pass
     return opts
 
-if "fe_active_view" not in st.session_state or st.session_state["fe_active_view"] not in VIEW_OPTIONS:
-    st.session_state["fe_active_view"] = VIEW_OPTIONS[0]
 
+def _fmt_muni_option(name: str) -> str:
+    if name in _UPPER_TIER_NAMES:
+        return f"{_pretty_upper_name(name)} (Upper-Tier)"
+    return name
+
+
+def _build_snapshot_profile(muni_name: str) -> list[dict]:
+    """Compute the 4 standard OFA benchmark fee tiles for the selected municipality."""
+    is_upper = muni_name in _UPPER_TIER_NAMES
+    area_lbl = _MUNI_AREA_LOOKUP.get(muni_name, "")
+    tiles: list[dict] = []
+
+    # 1) Building Permit (10,000 ft² Livestock Barn)
+    if is_upper:
+        tiles.append({
+            "label": "Building Permit",
+            "bm": "10k ft² Barn",
+            "val": "Local Tier",
+            "sub": f"Issued by {area_lbl} local munis",
+            "exempt": False,
+        })
+    else:
+        bf_row = _BF_LOCAL_BY_NAME.get(muni_name)
+        if bf_row is None:
+            tiles.append({"label": "Building Permit", "bm": "10k ft² Barn", "val": "—", "sub": "No record", "exempt": False})
+        else:
+            bf_v = evaluate_bldg_fee(bf_row, 10000.0, is_livestock=True, assumed_cost_per_sqft=None)
+            bf_mod = _clean_str(bf_row.get("pricing_model"), "")
+            bf_st = _clean_str(bf_row.get("verification_status"), "")
+            if bf_v is not None:
+                tiles.append({
+                    "label": "Building Permit",
+                    "bm": "10k ft² Barn",
+                    "val": f"${round(bf_v):,}",
+                    "sub": f"${bf_v / 10000.0:.2f}/ft² · {bf_mod or 'Verified'}",
+                    "exempt": bf_v <= 0,
+                })
+            elif "not published" in bf_st.lower():
+                tiles.append({
+                    "label": "Building Permit",
+                    "bm": "10k ft² Barn",
+                    "val": "Not Published",
+                    "sub": "Schedule not posted online",
+                    "exempt": False,
+                })
+            elif "valuation" in bf_mod.lower() or "higher" in bf_mod.lower():
+                tiles.append({
+                    "label": "Building Permit",
+                    "bm": "10k ft² Barn",
+                    "val": "Valuation-Based",
+                    "sub": "Enable cost est. in tab",
+                    "exempt": False,
+                })
+            else:
+                tiles.append({
+                    "label": "Building Permit",
+                    "bm": "10k ft² Barn",
+                    "val": (bf_mod[:20] + "…") if len(bf_mod) > 20 else (bf_mod or "See Schedule"),
+                    "sub": bf_st or "Check Building tab",
+                    "exempt": False,
+                })
+
+    # 2) Agricultural Development Charge (10,000 ft² Typical Farm, Rural, Stacked)
+    dc_row = _DC_ALL_BY_NAME.get(muni_name)
+    if dc_row is None:
+        tiles.append({"label": "Dev. Charge", "bm": "10k Farm · Rural", "val": "—", "sub": "No record", "exempt": False})
+    else:
+        no_dc = str(dc_row.get("has_dc", "") or "").strip().lower() in ("no", "2")
+        ut_row = _parent_upper_dc_row(dc_row, stack_enabled=True)
+        ut_no_dc = ut_row is None or str(ut_row.get("has_dc", "") or "").strip().lower() in ("no", "2")
+        ev = compute_stacked_dc(dc_row, ut_row, "typical_farm", "rural", sqft=10000.0, beds=0)
+        tot, partial = _dc_effective_total(ev)
+        if tot is not None:
+            if tot <= 0:
+                sub_txt = "No DC By-law" if (no_dc and ut_no_dc) else ("Farm Exempt (Stacked)" if ut_row is not None else "Farm Exempt")
+                tiles.append({"label": "Dev. Charge", "bm": "10k Farm · Rural", "val": "$0", "sub": sub_txt, "exempt": True})
+            else:
+                if partial:
+                    sub_txt = "Verified floor · 1 tier Silent"
+                elif ut_row is not None and ev.get("upper_tier") is not None and float(ev["upper_tier"]) > 0:
+                    sub_txt = f"Stacked incl. {_pretty_upper_name(ut_row.get('name'))}"
+                else:
+                    sub_txt = _dc_short_status(tot, _clean_str(dc_row.get("farm_bldg_dc_status"), ""), no_dc)
+                tiles.append({
+                    "label": "Dev. Charge",
+                    "bm": "10k Farm · Rural",
+                    "val": f"${round(tot):,}{'+' if partial else ''}",
+                    "sub": sub_txt,
+                    "exempt": False,
+                })
+        else:
+            tiles.append({
+                "label": "Dev. Charge",
+                "bm": "10k Farm · Rural",
+                "val": "Silent / Confirm",
+                "sub": _dc_short_status(None, _clean_str(dc_row.get("farm_bldg_dc_status"), ""), no_dc),
+                "exempt": False,
+            })
+
+    # 3) Site Alteration & Excess Soil (15,000 m³ Fill Import)
+    if is_upper:
+        tiles.append({
+            "label": "Site Alteration",
+            "bm": "15k m³ Fill",
+            "val": "Local Tier",
+            "sub": f"Regulated by {area_lbl} local munis",
+            "exempt": False,
+        })
+    else:
+        sa_row = _SA_LOCAL_BY_NAME.get(muni_name)
+        if sa_row is None:
+            tiles.append({"label": "Site Alteration", "bm": "15k m³ Fill", "val": "—", "sub": "No record", "exempt": False})
+        else:
+            fvs = _clean_str(sa_row.get("fee_verification_status"), "")
+            if not fvs or "no bylaw" in fvs.lower():
+                tiles.append({"label": "Site Alteration", "bm": "15k m³ Fill", "val": "$0", "sub": "No Site Alt. By-law", "exempt": True})
+            else:
+                sa_v = evaluate_site_alt_fee(sa_row, 15000.0)
+                ex_st = _clean_str(sa_row.get("exemption_status"), "")
+                if sa_v is not None:
+                    if sa_v <= 0:
+                        tiles.append({
+                            "label": "Site Alteration",
+                            "bm": "15k m³ Fill",
+                            "val": "$0",
+                            "sub": f"Farm Exempt · {ex_st}" if ex_st else "Farm Exempt",
+                            "exempt": True,
+                        })
+                    else:
+                        tiles.append({
+                            "label": "Site Alteration",
+                            "bm": "15k m³ Fill",
+                            "val": f"${round(sa_v):,}",
+                            "sub": f"${sa_v / 15000.0:.2f}/m³ · {ex_st or 'Permit Fee'}",
+                            "exempt": False,
+                        })
+                else:
+                    pm = _clean_str(sa_row.get("fee_pricing_model"), "See Schedule")
+                    tiles.append({
+                        "label": "Site Alteration",
+                        "bm": "15k m³ Fill",
+                        "val": (pm[:20] + "…") if len(pm) > 20 else pm,
+                        "sub": _clean_str(sa_row.get("ag_import_fee_status"), "Check Site Alt. tab"),
+                        "exempt": False,
+                    })
+
+    # 4) Annual Stormwater Fee (100-Ac Farm, 15,000 ft² Impervious)
+    if is_upper:
+        tiles.append({
+            "label": "Annual Stormwater",
+            "bm": "100-Ac Farm",
+            "val": "Local Tier",
+            "sub": f"Billed by {area_lbl} local munis",
+            "exempt": False,
+        })
+    else:
+        swm_row = _SWM_LOCAL_BY_NAME.get(muni_name)
+        if swm_row is None:
+            tiles.append({"label": "Annual Stormwater", "bm": "100-Ac Farm", "val": "—", "sub": "No record", "exempt": False})
+        else:
+            fst = _clean_str(swm_row.get("farm_swm_status"), "")
+            if not fst or fst.lower() == "no bylaw":
+                tiles.append({"label": "Annual Stormwater", "bm": "100-Ac Farm", "val": "$0/yr", "sub": "No Stormwater By-law", "exempt": True})
+            else:
+                sw_v = evaluate_stormwater_fee(
+                    swm_row, acres=100.0, impervious_sqft=15000.0,
+                    benchmark_key="typical_farm", assumed_cva=None, apply_max_credit=False,
+                )
+                if sw_v is not None:
+                    if sw_v <= 0:
+                        tiles.append({"label": "Annual Stormwater", "bm": "100-Ac Farm", "val": "$0/yr", "sub": fst, "exempt": True})
+                    else:
+                        tiles.append({
+                            "label": "Annual Stormwater",
+                            "bm": "100-Ac Farm",
+                            "val": f"${round(sw_v):,}/yr",
+                            "sub": "Enacted '26 · O. Reg. 102/26 applies",
+                            "exempt": False,
+                        })
+                else:
+                    bb = _clean_str(swm_row.get("billing_basis"), "CVA")
+                    tiles.append({
+                        "label": "Annual Stormwater",
+                        "bm": "100-Ac Farm",
+                        "val": "CVA-Based",
+                        "sub": f"{bb} · Enable CVA est. in tab",
+                        "exempt": False,
+                    })
+
+    return tiles
+
+
+# ── Active-bylaw masks for unified tab filter ──
+_BF_ONLINE_NAMES = set(
+    bf_local.loc[
+        ~bf_local["verification_status"].fillna("").astype(str).str.contains("Not Published", case=False, na=False),
+        "name",
+    ].astype(str)
+)
+_DC_ACTIVE_NAMES = set(
+    dc_all.loc[
+        dc_all["has_dc"].fillna("").astype(str).str.strip().str.lower().isin(["yes", "1"]),
+        "name",
+    ].astype(str)
+)
+_SA_ACTIVE_NAMES = set(
+    sa_local.loc[
+        ~sa_local["fee_verification_status"].fillna("").astype(str).str.contains("No Bylaw", case=False, na=False)
+        & sa_local["fee_verification_status"].fillna("").astype(str).ne(""),
+        "name",
+    ].astype(str)
+)
+_SWM_ACTIVE_MASK = (
+    swm_local["farm_swm_status"].fillna("").astype(str).ne("No Bylaw")
+    & swm_local["farm_swm_status"].fillna("").astype(str).ne("")
+)
+_SWM_ACTIVE_NAMES = set(swm_local.loc[_SWM_ACTIVE_MASK, "name"].astype(str))
+
+# ── Unified Top Municipality Bar (shared across all 5 tabs) ──
+_cur_view = st.session_state.get("fe_active_view", VIEW_OPTIONS[0])
+if _cur_view not in VIEW_OPTIONS:
+    _cur_view = VIEW_OPTIONS[0]
+
+_tab_active_meta = {
+    VIEW_OPTIONS[0]: (_BF_ONLINE_NAMES, f"Online Permit Schedules only ({len(_BF_ONLINE_NAMES)})"),
+    VIEW_OPTIONS[1]: (_DC_ACTIVE_NAMES, f"Active DC By-laws only ({len(_DC_ACTIVE_NAMES)})"),
+    VIEW_OPTIONS[2]: (_SA_ACTIVE_NAMES, f"Active Site Alt. By-laws only ({len(_SA_ACTIVE_NAMES)})"),
+    VIEW_OPTIONS[3]: (_SWM_ACTIVE_NAMES, f"Active Stormwater By-laws only ({len(_SWM_ACTIVE_NAMES)})"),
+    VIEW_OPTIONS[4]: (set(bf_local["name"].astype(str)), f"Local / Single-Tier only ({len(bf_local)})"),
+}
+_active_name_set, _active_cb_label = _tab_active_meta[_cur_view]
+
+_all_uni_areas = ["All Counties / Districts"] + sorted(dc_all["geographic_area"].dropna().astype(str).unique().tolist())
+if "fe_global_area" not in st.session_state or st.session_state["fe_global_area"] not in _all_uni_areas:
+    _pa = st.session_state.get("fe_pinned_area", _all_uni_areas[0])
+    st.session_state["fe_global_area"] = _pa if _pa in _all_uni_areas else _all_uni_areas[0]
+
+u_c1, u_c2, u_c3 = st.columns([1.15, 1.55, 1.15])
+with u_c1:
+    fe_global_area = st.selectbox(
+        "Filter by County / District",
+        _all_uni_areas,
+        key="fe_global_area",
+        on_change=_on_area_change,
+        args=("fe_global_area",),
+    )
+with u_c3:
+    st.markdown("<div style='height:26px;'></div>", unsafe_allow_html=True)
+    fe_active_tab_only = st.checkbox(
+        _active_cb_label,
+        value=False,
+        key="fe_active_tab_only",
+        help="Narrows the municipality dropdown to schedules active in the current tab while keeping your currently selected municipality pinned.",
+    )
+
+_uni_pool = dc_all.copy()
+if fe_active_tab_only:
+    _uni_pool = _uni_pool[_uni_pool["name"].astype(str).isin(_active_name_set)]
+_county_fallback_note = ""
+if fe_global_area != "All Counties / Districts":
+    _uni_in_area = _uni_pool[_uni_pool["geographic_area"] == fe_global_area]
+    if _uni_in_area.empty:
+        _uni_pool = dc_all[dc_all["geographic_area"] == fe_global_area]
+        _county_fallback_note = f"No active schedules in {fe_global_area} for this tab — showing all {fe_global_area} municipalities."
+    else:
+        _uni_pool = _uni_in_area
+
+_uni_muni_names = sorted(_uni_pool["name"].dropna().astype(str).unique().tolist())
+_uni_muni_names = _prepare_sticky_selector("fe_global_muni", _uni_muni_names, dc_all, fe_global_area, "Perth East")
+
+with u_c2:
+    selected_muni = st.selectbox(
+        "Select Municipality (Pinned Across All Tabs)",
+        _uni_muni_names,
+        key="fe_global_muni",
+        format_func=_fmt_muni_option,
+        on_change=_on_muni_change,
+        args=("fe_global_muni",),
+    )
+if _county_fallback_note:
+    st.caption(f"ℹ️ {_county_fallback_note}")
+
+# Resolve local_muni for local-only tabs when an Upper-Tier County/Region is selected
+_selected_is_upper = selected_muni in _UPPER_TIER_NAMES
+if _selected_is_upper:
+    _ut_area = _MUNI_AREA_LOOKUP.get(selected_muni, "")
+    _area_locals = sorted(bf_local.loc[bf_local["geographic_area"] == _ut_area, "name"].astype(str).tolist())
+    local_muni = _area_locals[0] if _area_locals else str(bf_local["name"].iloc[0])
+else:
+    local_muni = selected_muni
+
+
+def _maybe_upper_tier_notice(domain_label: str) -> None:
+    if _selected_is_upper:
+        st.info(
+            f"**{_pretty_upper_name(selected_muni)}** is an Upper-Tier municipality — {domain_label} are administered by lower-tier municipalities. "
+            f"Showing local sample **{local_muni}** below; switch to *Agricultural Development Charges* to view {_pretty_upper_name(selected_muni)}'s Upper-Tier DC, or select a local municipality above."
+        )
+
+
+# ── 4-Tile "All-In Farm Fee Profile" Snapshot Ribbon ──
+_snap_tiles = _build_snapshot_profile(selected_muni)
+_active_tile_idx = VIEW_OPTIONS.index(_cur_view) if _cur_view in VIEW_OPTIONS[:4] else -1
+_tile_html_parts = []
+for _idx, _t in enumerate(_snap_tiles):
+    _cls = "ofa-snap-tile active" if _idx == _active_tile_idx else "ofa-snap-tile"
+    _vcls = "ofa-snap-val exempt" if _t["exempt"] else "ofa-snap-val"
+    _tile_html_parts.append(
+        f'<div class="{_cls}">'
+        f'<div class="ofa-snap-hdr">'
+        f'<span class="ofa-snap-lbl">{html.escape(_t["label"])}</span>'
+        f'<span class="ofa-snap-bm">{html.escape(_t["bm"])}</span>'
+        f'</div>'
+        f'<div class="{_vcls}">{html.escape(_t["val"])}</div>'
+        f'<div class="ofa-snap-sub" title="{html.escape(_t["sub"])}">{html.escape(_t["sub"])}</div>'
+        f'</div>'
+    )
+st.markdown(f'<div class="ofa-snap-grid">{"".join(_tile_html_parts)}</div>', unsafe_allow_html=True)
+
+# ── 5-Tab Workspace Switcher ──
 if hasattr(st, "segmented_control"):
     active_view = st.segmented_control(
         "Fee Workspace",
@@ -294,8 +766,6 @@ else:
         key="fe_active_view",
         label_visibility="collapsed",
     )
-
-st.markdown("")
 
 
 def _compute_ont_med_bf(sqft: int, is_livestock: bool) -> float | None:
@@ -343,75 +813,15 @@ def _compute_dc_charged_median(
     return float(pd.Series(charged).median()) if charged else None
 
 
-def _dc_short_status(val: float | None, raw_status: str, no_dc: bool = False) -> str:
-    if no_dc:
-        return "No DC By-law"
-    if val is not None:
-        if val <= 0:
-            return "Exempt ($0)"
-        s = _clean_str(raw_status, "Charged")
-        return s[:38] + ("…" if len(s) > 38 else "")
-    s = _clean_str(raw_status, "Silent / Confirm")
-    if "defer" in s.lower():
-        return "Deferred"
-    if "silent" in s.lower():
-        return "Silent / Confirm"
-    return s[:38] + ("…" if len(s) > 38 else "")
-
-
-def _pretty_upper_name(val) -> str:
-    s = _clean_str(val, "")
-    if not s:
-        return ""
-    if s.endswith(", Co"):
-        return s[:-4] + " County"
-    if s.endswith(", R"):
-        return s[:-3] + " Region"
-    return s
-
-
-def _dc_effective_total(ev: dict) -> tuple[float | None, bool]:
-    """Return (display_total, is_partial_silent).
-
-    Preserves empirical rigor: if both tiers are verified, returns exact sum (is_partial=False).
-    If one tier is verified > $0 and the other tier is Silent, returns the verified minimum floor
-    with is_partial=True (displayed with '+' and explicit silent-tier warning).
-    If the only known tier is $0 while the other tier is Silent, returns (None, False) so a
-    silent tier is NEVER disguised as $0 Exempt.
-    """
-    if ev["stacked_total"] is not None:
-        return float(ev["stacked_total"]), False
-    kf = ev.get("known_floor_total")
-    if kf is not None and float(kf) > 0.0:
-        return float(kf), True
-    return None, False
-
-
 # ═══════════════════════════════════════════════════════════════════════════
 # VIEW 1: FARM BUILDING PERMIT FEES (BLDG_FEES)
 # ═══════════════════════════════════════════════════════════════════════════
 if active_view == VIEW_OPTIONS[0]:
-    bf_areas = ["All Counties / Districts"] + sorted(bf_local["geographic_area"].dropna().astype(str).unique().tolist())
+    fe_bf_muni = local_muni
+    _maybe_upper_tier_notice("building permit fees")
 
-    _pa = st.session_state.get("fe_pinned_area", bf_areas[0])
-    st.session_state["fe_bf_area"] = _pa if _pa in bf_areas else bf_areas[0]
-
-    c_sel1, c_sel2, c_sel3 = st.columns([1.2, 1.5, 1.3])
-    with c_sel1:
-        fe_bf_area = st.selectbox(
-            "Filter by County / District", bf_areas, key="fe_bf_area",
-            on_change=_on_area_change, args=("fe_bf_area",),
-        )
-    bf_pool = bf_local if fe_bf_area == "All Counties / Districts" else bf_local[bf_local["geographic_area"] == fe_bf_area]
-    bf_muni_names = sorted(bf_pool["name"].dropna().astype(str).unique().tolist())
-    bf_muni_names = _prepare_sticky_selector("fe_bf_muni", bf_muni_names, bf_local, fe_bf_area, "Perth East")
-
-    with c_sel2:
-        fe_bf_muni = st.selectbox(
-            "Select Municipality", bf_muni_names, key="fe_bf_muni",
-            on_change=_on_muni_change, args=("fe_bf_muni",),
-        )
-    with c_sel3:
+    bf_c1, bf_c2, bf_c3 = st.columns([1.25, 2.05, 0.95])
+    with bf_c1:
         fe_bf_struct = st.radio(
             "Structure Type",
             ["🐄 Livestock Barn", "🚜 Equipment / Drive Shed"],
@@ -422,8 +832,7 @@ if active_view == VIEW_OPTIONS[0]:
     is_live = (fe_bf_struct == "🐄 Livestock Barn")
     struct_short = "Livestock Barn" if is_live else "Equipment / Drive Shed"
 
-    p_col1, p_col2, p_col3 = st.columns([1.8, 1.4, 1.2])
-    with p_col1:
+    with bf_c2:
         fe_bf_preset = st.radio(
             "Farm Project Size Scenario",
             ["2,500 ft² Shed", "10,000 ft² Barn", "20,000 ft² Barn", "Custom Size"],
@@ -443,32 +852,33 @@ if active_view == VIEW_OPTIONS[0]:
                 step=500,
                 key="fe_bf_sqft_slider",
             )
-    with p_col2:
-        fe_bf_val_on = st.checkbox(
-            "Estimate Valuation-Based (per $1k CV) schedules",
-            value=False,
-            key="fe_bf_val_on",
-            help="Off by default so area-based schedules and construction-value schedules are never silently mixed. Turn on to estimate valuation-based ($/$1,000 CV) and greater-of area/valuation municipalities (e.g., Ottawa, McKellar, St Joseph) using an assumed per-sq.-ft. construction cost.",
-        )
-        fe_bf_assumed = None
-        if fe_bf_val_on:
-            fe_bf_assumed = float(
-                st.number_input(
-                    "Assumed Construction Cost ($/ft²)",
-                    min_value=20,
-                    max_value=400,
-                    value=100 if is_live else 55,
-                    step=5,
-                    key="fe_bf_assumed",
-                )
+    with bf_c3:
+        st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
+        with _options_box("⚙️ Cost & Chart Options"):
+            fe_bf_val_on = st.checkbox(
+                "Estimate Valuation-Based (per $1k CV) schedules",
+                value=False,
+                key="fe_bf_val_on",
+                help="Off by default so area-based schedules and construction-value schedules are never silently mixed. Turn on to estimate valuation-based ($/$1,000 CV) and greater-of area/valuation municipalities (e.g., Ottawa, McKellar, St Joseph) using an assumed per-sq.-ft. construction cost.",
             )
-    with p_col3:
-        fe_bf_chart_scope = st.selectbox(
-            "Peer Chart Scope",
-            ["Same County / District", "Provincial Lowest 15", "Provincial Highest 15 (Ag/Town)"],
-            index=0,
-            key="fe_bf_chart_scope",
-        )
+            fe_bf_assumed = None
+            if fe_bf_val_on:
+                fe_bf_assumed = float(
+                    st.number_input(
+                        "Assumed Construction Cost ($/ft²)",
+                        min_value=20,
+                        max_value=400,
+                        value=100 if is_live else 55,
+                        step=5,
+                        key="fe_bf_assumed",
+                    )
+                )
+            fe_bf_chart_scope = st.selectbox(
+                "Peer Chart Scope",
+                ["Same County / District", "Provincial Lowest 15", "Provincial Highest 15 (Ag/Town)"],
+                index=0,
+                key="fe_bf_chart_scope",
+            )
 
     _bf_eval_rows = []
     for _, _r in bf_local.iterrows():
@@ -562,7 +972,7 @@ if active_view == VIEW_OPTIONS[0]:
                 st.warning(
                     f"**{_md_safe(focus_eval['Tier'])}** — No direct per-sq.-ft. farm permit estimate for {fe_bf_muni}. "
                     + (
-                        f"Charges by construction value (**{_md_safe(focus_eval['Model'])}**). Enable *'Estimate Valuation-Based schedules'* above to model an assumed per-sq.-ft. cost."
+                        f"Charges by construction value (**{_md_safe(focus_eval['Model'])}**). Open **⚙️ Cost & Chart Options** above and enable *'Estimate Valuation-Based schedules'* to model an assumed per-sq.-ft. cost."
                         if "Valuation" in focus_eval["Tier"]
                         else f"Audit status: **{_md_safe(focus_eval['Status'])}** · Pricing model: **{_md_safe(focus_eval['Model'])}**."
                     )
@@ -675,42 +1085,14 @@ if active_view == VIEW_OPTIONS[0]:
 # VIEW 2: AGRICULTURAL DEVELOPMENT CHARGES (DC)
 # ═══════════════════════════════════════════════════════════════════════════
 elif active_view == VIEW_OPTIONS[1]:
-    if "fe_dc_active_only" not in st.session_state:
-        st.session_state["fe_dc_active_only"] = True
+    fe_dc_muni = selected_muni
+    dc_focus_raw = dc_all[dc_all["name"] == fe_dc_muni].iloc[0]
+    dc_focus_status_tier = _clean_str(dc_focus_raw.get("municipal_status"), "Lower Tier")
+    dc_focus_county = _clean_str(dc_focus_raw.get("geographic_area"))
+    dc_is_upper_selected = dc_focus_status_tier == "Upper Tier"
 
-    _active_dc_total = int(dc_all["has_dc"].fillna("").astype(str).str.strip().str.lower().isin(["yes", "1"]).sum())
-    dc_s1, dc_s2, dc_s3 = st.columns([1.15, 1.35, 1.5])
-    with dc_s1:
-        fe_dc_active_only = st.checkbox(
-            f"Active DC By-laws only ({_active_dc_total})",
-            key="fe_dc_active_only",
-            help="Focuses the municipality picker on the 227 Ontario municipalities (209 Local/Single + 18 Upper Tiers) with active Development Charge by-laws. Uncheck to browse all 444 municipalities.",
-        )
-    dc_pool = dc_all.copy()
-    if fe_dc_active_only:
-        dc_pool = dc_pool[dc_pool["has_dc"].fillna("").astype(str).str.strip().str.lower().isin(["yes", "1"])]
-
-    dc_areas = ["All Counties / Districts"] + sorted(dc_pool["geographic_area"].dropna().astype(str).unique().tolist())
-    _pa = st.session_state.get("fe_pinned_area", dc_areas[0])
-    st.session_state["fe_dc_area"] = _pa if _pa in dc_areas else dc_areas[0]
-    with dc_s2:
-        fe_dc_area = st.selectbox(
-            "Filter by County / District", dc_areas, key="fe_dc_area",
-            on_change=_on_area_change, args=("fe_dc_area",),
-        )
-    if fe_dc_area != "All Counties / Districts":
-        dc_pool = dc_pool[dc_pool["geographic_area"] == fe_dc_area]
-
-    dc_muni_names = sorted(dc_pool["name"].dropna().astype(str).unique().tolist())
-    dc_muni_names = _prepare_sticky_selector("fe_dc_muni", dc_muni_names, dc_all, fe_dc_area, "Leamington")
-    with dc_s3:
-        fe_dc_muni = st.selectbox(
-            "Select Municipality (Local, Single, or Upper Tier)", dc_muni_names, key="fe_dc_muni",
-            on_change=_on_muni_change, args=("fe_dc_muni",),
-        )
-
-    # Controls Row 2: Building sub-type, Rural/Urban servicing, Upper-Tier stacking
-    dc_c1, dc_c2, dc_c3 = st.columns([2.1, 1.15, 1.05])
+    # Single compact scenario toolbar (secondary size, stacking & scope tucked into Options popover)
+    dc_c1, dc_c2, dc_c3 = st.columns([2.05, 1.15, 1.0])
     _DC_BTYPE_OPTS = {
         "🐄 Typical Farm": "typical_farm",
         "🌿 Greenhouse": "greenhouse",
@@ -736,102 +1118,94 @@ elif active_view == VIEW_OPTIONS[1]:
         )
         fe_dc_sarea = "rural" if fe_dc_sa_lbl.startswith("Rural") else "urban"
     with dc_c3:
-        st.markdown("<div style='height:22px;'></div>", unsafe_allow_html=True)
-        fe_dc_stack = st.checkbox(
-            "Stack Upper-Tier County / Region DC",
-            value=True,
-            key="fe_dc_stack",
-            help="Adds the parent Upper-Tier County/Region DC on top of Lower-Tier municipal DCs (automatically skipped for Single-Tier cities and Upper-Tier standalone rows so nothing is double-counted).",
-        )
+        st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
+        with _options_box("⚙️ Size, Stacking & Chart"):
+            fe_dc_stack = st.checkbox(
+                "Stack Upper-Tier County / Region DC",
+                value=True,
+                key="fe_dc_stack",
+                help="Adds the parent Upper-Tier County/Region DC on top of Lower-Tier municipal DCs (automatically skipped for Single-Tier cities and Upper-Tier standalone rows so nothing is double-counted).",
+            )
+            if fe_dc_btype == "greenhouse":
+                _gh_pre = st.radio(
+                    "Greenhouse Size Scenario",
+                    ["0.5 Acre", "1 Acre (43,560 ft²)", "2 Acres", "5 Acres", "Custom"],
+                    index=1,
+                    horizontal=True,
+                    key="fe_dc_gh_pre",
+                )
+                _gh_map = {"0.5 Acre": 0.5, "1 Acre (43,560 ft²)": 1.0, "2 Acres": 2.0, "5 Acres": 5.0}
+                if _gh_pre in _gh_map:
+                    _dc_acres = _gh_map[_gh_pre]
+                else:
+                    _dc_acres = st.slider("Custom Greenhouse Area (acres)", 0.25, 10.0, 1.0, 0.25, key="fe_dc_gh_slider")
+                fe_dc_sqft = _dc_acres * 43560.0
+                fe_dc_beds = 0
+                fe_dc_scen_txt = f"{_dc_acres:g} Acre ({round(fe_dc_sqft):,} ft²) Commercial Greenhouse"
+                fe_dc_hi_val = _dc_acres
+            elif fe_dc_btype == "bunkhouse":
+                _bk_pre = st.radio(
+                    "Seasonal Worker Housing (200 ft²/bed)",
+                    ["6 Beds", "10 Beds (Standard)", "20 Beds", "30 Beds", "Custom"],
+                    index=1,
+                    horizontal=True,
+                    key="fe_dc_bk_pre",
+                )
+                _bk_map = {"6 Beds": 6, "10 Beds (Standard)": 10, "20 Beds": 20, "30 Beds": 30}
+                if _bk_pre in _bk_map:
+                    fe_dc_beds = _bk_map[_bk_pre]
+                else:
+                    fe_dc_beds = st.slider("Custom Worker Capacity (beds)", 4, 40, 10, 2, key="fe_dc_bk_slider")
+                fe_dc_sqft = float(fe_dc_beds * 200)
+                fe_dc_scen_txt = f"{fe_dc_beds}-Bed ({round(fe_dc_sqft):,} ft²) Bunkhouse / SAWP Housing"
+                fe_dc_hi_val = float(fe_dc_beds)
+            elif fe_dc_btype == "cannabis":
+                _cn_pre = st.radio(
+                    "Cannabis Facility Size Scenario",
+                    ["5,000 ft²", "10,000 ft² (Standard)", "25,000 ft²", "Custom"],
+                    index=1,
+                    horizontal=True,
+                    key="fe_dc_cn_pre",
+                )
+                _cn_map = {"5,000 ft²": 5000.0, "10,000 ft² (Standard)": 10000.0, "25,000 ft²": 25000.0}
+                if _cn_pre in _cn_map:
+                    fe_dc_sqft = _cn_map[_cn_pre]
+                else:
+                    fe_dc_sqft = float(st.slider("Custom Facility Area (sq. ft.)", 2000, 30000, 10000, 1000, key="fe_dc_cn_slider"))
+                fe_dc_beds = 0
+                fe_dc_scen_txt = f"{round(fe_dc_sqft):,} ft² Cannabis Production Facility"
+                fe_dc_hi_val = fe_dc_sqft
+            else:
+                _tf_pre = st.radio(
+                    "Typical Farm Building Size Scenario",
+                    ["5,000 ft²", "10,000 ft² (Standard)", "20,000 ft²", "Custom"],
+                    index=1,
+                    horizontal=True,
+                    key="fe_dc_tf_pre",
+                )
+                _tf_map = {"5,000 ft²": 5000.0, "10,000 ft² (Standard)": 10000.0, "20,000 ft²": 20000.0}
+                if _tf_pre in _tf_map:
+                    fe_dc_sqft = _tf_map[_tf_pre]
+                else:
+                    fe_dc_sqft = float(st.slider("Custom Building Area (sq. ft.)", 2000, 30000, 10000, 1000, key="fe_dc_tf_slider"))
+                fe_dc_beds = 0
+                fe_dc_scen_txt = f"{round(fe_dc_sqft):,} ft² Typical Farm Building"
+                fe_dc_hi_val = fe_dc_sqft
 
-    # Controls Row 3: Size presets + Chart Scope
-    dc_p1, dc_p2 = st.columns([2.2, 1.2])
-    with dc_p1:
-        if fe_dc_btype == "greenhouse":
-            _gh_pre = st.radio(
-                "Greenhouse Size Scenario",
-                ["0.5 Acre", "1 Acre (43,560 ft²)", "2 Acres", "5 Acres", "Custom"],
-                index=1,
-                horizontal=True,
-                key="fe_dc_gh_pre",
+            _scope_opts = (
+                ["All 18 Active Upper-Tier Counties / Regions", "Provincial Top 15 Charged (Local/Single)"]
+                if dc_is_upper_selected
+                else [
+                    "Same County / District",
+                    "Provincial Top 15 Charged",
+                    "Ontario Greenhouse Belt",
+                    "Ontario Priced Bunkhouse / SAWP",
+                ]
             )
-            _gh_map = {"0.5 Acre": 0.5, "1 Acre (43,560 ft²)": 1.0, "2 Acres": 2.0, "5 Acres": 5.0}
-            if _gh_pre in _gh_map:
-                _dc_acres = _gh_map[_gh_pre]
-            else:
-                _dc_acres = st.slider("Custom Greenhouse Area (acres)", 0.25, 10.0, 1.0, 0.25, key="fe_dc_gh_slider")
-            fe_dc_sqft = _dc_acres * 43560.0
-            fe_dc_beds = 0
-            fe_dc_scen_txt = f"{_dc_acres:g} Acre ({round(fe_dc_sqft):,} ft²) Commercial Greenhouse"
-            fe_dc_hi_val = _dc_acres
-        elif fe_dc_btype == "bunkhouse":
-            _bk_pre = st.radio(
-                "Seasonal Worker Housing Scenario (scaled at 200 ft²/bed)",
-                ["6 Beds", "10 Beds (Standard)", "20 Beds", "30 Beds", "Custom"],
-                index=1,
-                horizontal=True,
-                key="fe_dc_bk_pre",
-            )
-            _bk_map = {"6 Beds": 6, "10 Beds (Standard)": 10, "20 Beds": 20, "30 Beds": 30}
-            if _bk_pre in _bk_map:
-                fe_dc_beds = _bk_map[_bk_pre]
-            else:
-                fe_dc_beds = st.slider("Custom Worker Capacity (beds)", 4, 40, 10, 2, key="fe_dc_bk_slider")
-            fe_dc_sqft = float(fe_dc_beds * 200)
-            fe_dc_scen_txt = f"{fe_dc_beds}-Bed ({round(fe_dc_sqft):,} ft²) Bunkhouse / SAWP Housing"
-            fe_dc_hi_val = float(fe_dc_beds)
-        elif fe_dc_btype == "cannabis":
-            _cn_pre = st.radio(
-                "Cannabis Facility Size Scenario",
-                ["5,000 ft²", "10,000 ft² (Standard)", "25,000 ft²", "Custom"],
-                index=1,
-                horizontal=True,
-                key="fe_dc_cn_pre",
-            )
-            _cn_map = {"5,000 ft²": 5000.0, "10,000 ft² (Standard)": 10000.0, "25,000 ft²": 25000.0}
-            if _cn_pre in _cn_map:
-                fe_dc_sqft = _cn_map[_cn_pre]
-            else:
-                fe_dc_sqft = float(st.slider("Custom Facility Area (sq. ft.)", 2000, 30000, 10000, 1000, key="fe_dc_cn_slider"))
-            fe_dc_beds = 0
-            fe_dc_scen_txt = f"{round(fe_dc_sqft):,} ft² Cannabis Production Facility"
-            fe_dc_hi_val = fe_dc_sqft
-        else:
-            _tf_pre = st.radio(
-                "Typical Farm Building Size Scenario",
-                ["5,000 ft²", "10,000 ft² (Standard)", "20,000 ft²", "Custom"],
-                index=1,
-                horizontal=True,
-                key="fe_dc_tf_pre",
-            )
-            _tf_map = {"5,000 ft²": 5000.0, "10,000 ft² (Standard)": 10000.0, "20,000 ft²": 20000.0}
-            if _tf_pre in _tf_map:
-                fe_dc_sqft = _tf_map[_tf_pre]
-            else:
-                fe_dc_sqft = float(st.slider("Custom Building Area (sq. ft.)", 2000, 30000, 10000, 1000, key="fe_dc_tf_slider"))
-            fe_dc_beds = 0
-            fe_dc_scen_txt = f"{round(fe_dc_sqft):,} ft² Typical Farm Building"
-            fe_dc_hi_val = fe_dc_sqft
+            fe_dc_scope = st.selectbox("Peer Chart Scope", _scope_opts, index=0, key=f"fe_dc_scope_{dc_is_upper_selected}")
 
-    dc_focus_raw = dc_all[dc_all["name"] == fe_dc_muni].iloc[0]
-    dc_focus_status_tier = _clean_str(dc_focus_raw.get("municipal_status"), "Lower Tier")
-    dc_focus_county = _clean_str(dc_focus_raw.get("geographic_area"))
-    dc_is_upper_selected = dc_focus_status_tier == "Upper Tier"
     dc_ut_row = _parent_upper_dc_row(dc_focus_raw, fe_dc_stack)
     dc_ut_name = _pretty_upper_name(dc_ut_row.get("name")) if dc_ut_row is not None else ""
-
-    with dc_p2:
-        _scope_opts = (
-            ["All 18 Active Upper-Tier Counties / Regions", "Provincial Top 15 Charged (Local/Single)"]
-            if dc_is_upper_selected
-            else [
-                "Same County / District",
-                "Provincial Top 15 Charged",
-                "Ontario Greenhouse Belt",
-                "Ontario Priced Bunkhouse / SAWP",
-            ]
-        )
-        fe_dc_scope = st.selectbox("Peer Chart Scope", _scope_opts, index=0, key=f"fe_dc_scope_{dc_is_upper_selected}")
 
     # Evaluate selected municipality & Ontario Charged Median
     _dc_focus_eval = compute_stacked_dc(
@@ -1190,44 +1564,10 @@ elif active_view == VIEW_OPTIONS[1]:
 # VIEW 3: SITE ALTERATION & EXCESS SOIL FEES (SITE_ALT)
 # ═══════════════════════════════════════════════════════════════════════════
 elif active_view == VIEW_OPTIONS[2]:
-    if "fe_sa_active_only" not in st.session_state:
-        st.session_state["fe_sa_active_only"] = True
+    fe_sa_muni = local_muni
+    _maybe_upper_tier_notice("site alteration & excess soil bylaws")
 
-    sa_s1, sa_s2, sa_s3 = st.columns([1.2, 1.5, 1.3])
-    with sa_s1:
-        fe_sa_active_only = st.checkbox(
-            "Active Site Alteration Bylaws only (132)",
-            key="fe_sa_active_only",
-            help="Focuses the municipality picker on the 132 municipalities that regulate site alteration / fill. Uncheck to browse all 414 local/single-tier municipalities.",
-        )
-    sa_pool = sa_local.copy()
-    if fe_sa_active_only:
-        sa_pool = sa_pool[
-            ~sa_pool["fee_verification_status"].fillna("").astype(str).str.contains("No Bylaw", case=False, na=False)
-            & sa_pool["fee_verification_status"].fillna("").astype(str).ne("")
-        ]
-
-    sa_areas = ["All Counties / Districts"] + sorted(sa_pool["geographic_area"].dropna().astype(str).unique().tolist())
-    _pa = st.session_state.get("fe_pinned_area", sa_areas[0])
-    st.session_state["fe_sa_area"] = _pa if _pa in sa_areas else sa_areas[0]
-    with sa_s2:
-        fe_sa_area = st.selectbox(
-            "Filter by County / District", sa_areas, key="fe_sa_area",
-            on_change=_on_area_change, args=("fe_sa_area",),
-        )
-    if fe_sa_area != "All Counties / Districts":
-        sa_pool = sa_pool[sa_pool["geographic_area"] == fe_sa_area]
-
-    sa_muni_names = sorted(sa_pool["name"].dropna().astype(str).unique().tolist())
-    sa_muni_names = _prepare_sticky_selector("fe_sa_muni", sa_muni_names, sa_local, fe_sa_area, "Clarington")
-
-    with sa_s3:
-        fe_sa_muni = st.selectbox(
-            "Select Municipality", sa_muni_names, key="fe_sa_muni",
-            on_change=_on_muni_change, args=("fe_sa_muni",),
-        )
-
-    sv_c1, sv_c2 = st.columns([2.2, 1.2])
+    sv_c1, sv_c2 = st.columns([2.6, 0.95])
     with sv_c1:
         fe_sa_preset = st.radio(
             "Clean Topsoil / Fill Import Scenario (10 m³ ≈ 1 Tri-Axle Load)",
@@ -1249,12 +1589,14 @@ elif active_view == VIEW_OPTIONS[2]:
                 key="fe_sa_vol_slider",
             )
     with sv_c2:
-        fe_sa_scope = st.selectbox(
-            "Peer Chart Scope",
-            ["Same County / District", "Provincial Top 15 Paid Schedules", "Provincial All Volumetric (Per-m³)"],
-            index=0,
-            key="fe_sa_scope",
-        )
+        st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
+        with _options_box("⚙️ Chart Scope"):
+            fe_sa_scope = st.selectbox(
+                "Peer Chart Scope",
+                ["Same County / District", "Provincial Top 15 Paid Schedules", "Provincial All Volumetric (Per-m³)"],
+                index=0,
+                key="fe_sa_scope",
+            )
 
     _sa_eval_rows = []
     for _, _r in sa_local.iterrows():
@@ -1457,46 +1799,17 @@ elif active_view == VIEW_OPTIONS[2]:
 # VIEW 4: ANNUAL STORMWATER MANAGEMENT FEES (RECURRING)
 # ═══════════════════════════════════════════════════════════════════════════
 elif active_view == VIEW_OPTIONS[3]:
-    st.info(
-        "**Provincial Regulatory Override — O. Reg. 102/26 (Effective July 16, 2026):** "
-        "Ontario amended O. Reg. 584/06 under the *Municipal Act, 2001* (and companion O. Reg. 103/26 for Toronto) to "
-        "prohibit municipalities from imposing stormwater charges on **MPAC Farm (`FT`)** and **Managed Forests (`TT`)** "
-        "property-class portions unless stormwater discharges directly via a private storm sewer into a municipal storm sewer "
-        "(ditches, culverts, and *Drainage Act* works are excluded). **Enacted 2026 municipal by-law rates below remain critical** "
-        "because they still govern **Commercial/Industrial (`CT`/`IT`) greenhouses**, **split-assessed farm residences (`RT`)**, "
-        "**storm-sewer-connected sites**, and compliance tracking for municipalities that have not yet amended their by-laws."
-    )
+    fe_swm_muni = local_muni
+    _maybe_upper_tier_notice("stormwater utility fees")
+    swm_active_mask = _SWM_ACTIVE_MASK
 
-    swm_active_mask = (
-        swm_local["farm_swm_status"].fillna("").astype(str).ne("No Bylaw")
-        & swm_local["farm_swm_status"].fillna("").astype(str).ne("")
-    )
-    swm_active_only = st.checkbox(
-        f"Show active Stormwater Fee municipalities only ({int(swm_active_mask.sum())} verified 2026 by-laws)",
-        value=True,
-        key="fe_swm_active_only",
-    )
-    swm_pool = swm_local[swm_active_mask].copy() if swm_active_only else swm_local.copy()
-    swm_names = sorted(swm_pool["name"].dropna().astype(str).unique().tolist())
-    swm_names = _prepare_sticky_selector("fe_swm_muni", swm_names, swm_local, "All Counties / Districts", "Guelph")
-
-    sc1, sc2, sc3 = st.columns([1.2, 1.4, 1.4])
+    sc1, sc2, sc3 = st.columns([2.15, 0.95, 0.95])
     with sc1:
-        fe_swm_muni = st.selectbox(
-            "Municipality", swm_names, key="fe_swm_muni",
-            on_change=_on_muni_change, args=("fe_swm_muni",),
-        )
-        fe_swm_apply_cr = st.checkbox(
-            "Apply max stormwater credit (where offered)",
-            value=False,
-            key="fe_swm_apply_cr",
-            help="Shows net annual cost after maximum published BMP/stormwater management credit (typically 45%–50%).",
-        )
-    with sc2:
         _swm_bm_choice = st.radio(
             "Farm Benchmark",
-            ["Typical 100-Ac Farm (15k ft² Impervious)", "1-Ac Commercial Greenhouse (5-Ac Lot)", "Custom"],
+            ["Typical 100-Ac Farm (15k ft² Imp.)", "1-Ac Greenhouse (5-Ac Lot)", "Custom"],
             index=0,
+            horizontal=True,
             key="fe_swm_bm_choice",
         )
         if _swm_bm_choice.startswith("Typical"):
@@ -1509,26 +1822,49 @@ elif active_view == VIEW_OPTIONS[3]:
             fe_swm_imp = 43560.0
         else:
             fe_swm_bkey = "typical_farm"
-            fe_swm_acres = float(st.slider("Total Parcel Area (Acres)", 1, 500, 100, step=5, key="fe_swm_custom_ac"))
-            fe_swm_imp = float(st.slider("Impervious Roof / Pad Area (ft²)", 2000, 100000, 15000, step=1000, key="fe_swm_custom_imp"))
-    with sc3:
-        fe_swm_cva_on = st.checkbox(
-            "Estimate Assessment-Based (CVA) schedules",
-            value=False,
-            key="fe_swm_cva_on",
-            help="Off by default so assessment-based fees (Markham, Peterborough interim fee) are never silently mixed with area/ERU schedules.",
-        )
-        fe_swm_cva = None
-        if fe_swm_cva_on:
-            fe_swm_cva = float(
-                st.number_input(
-                    "Assumed Property CVA ($)",
-                    min_value=100_000,
-                    max_value=20_000_000,
-                    value=int(STANDARD_SWM_BENCHMARKS[fe_swm_bkey]["default_cva"]),
-                    step=100_000,
-                    key="fe_swm_cva_val",
+            _sw_sl1, _sw_sl2 = st.columns(2)
+            with _sw_sl1:
+                fe_swm_acres = float(st.slider("Total Parcel Area (Acres)", 1, 500, 100, step=5, key="fe_swm_custom_ac"))
+            with _sw_sl2:
+                fe_swm_imp = float(st.slider("Impervious Area (ft²)", 2000, 100000, 15000, step=1000, key="fe_swm_custom_imp"))
+    with sc2:
+        st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
+        with _options_box("⚙️ Credit & CVA Options"):
+            fe_swm_apply_cr = st.checkbox(
+                "Apply max stormwater credit (where offered)",
+                value=False,
+                key="fe_swm_apply_cr",
+                help="Shows net annual cost after maximum published BMP/stormwater management credit (typically 45%–50%).",
+            )
+            fe_swm_cva_on = st.checkbox(
+                "Estimate Assessment-Based (CVA) schedules",
+                value=False,
+                key="fe_swm_cva_on",
+                help="Off by default so assessment-based fees (Markham, Peterborough interim fee) are never silently mixed with area/ERU schedules.",
+            )
+            fe_swm_cva = None
+            if fe_swm_cva_on:
+                fe_swm_cva = float(
+                    st.number_input(
+                        "Assumed Property CVA ($)",
+                        min_value=100_000,
+                        max_value=20_000_000,
+                        value=int(STANDARD_SWM_BENCHMARKS[fe_swm_bkey]["default_cva"]),
+                        step=100_000,
+                        key="fe_swm_cva_val",
+                    )
                 )
+    with sc3:
+        st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
+        with _options_box("ℹ️ O. Reg. 102/26 Rule"):
+            st.markdown(
+                "**Provincial Regulatory Override — O. Reg. 102/26 (Effective July 16, 2026)**\n\n"
+                "Ontario amended O. Reg. 584/06 under the *Municipal Act, 2001* (and companion O. Reg. 103/26 for Toronto) to "
+                "prohibit municipalities from imposing stormwater charges on **MPAC Farm (`FT`)** and **Managed Forests (`TT`)** "
+                "property-class portions unless stormwater discharges directly via a private storm sewer into a municipal storm sewer "
+                "(ditches, culverts, and *Drainage Act* works are excluded).\n\n"
+                "**Why enacted 2026 municipal by-law rates remain critical:** they still govern **Commercial/Industrial (`CT`/`IT`) greenhouses**, "
+                "**split-assessed farm residences (`RT`)**, **storm-sewer-connected sites**, and compliance tracking for municipalities that have not yet amended their by-laws."
             )
 
     _swm_eval_rows = []
@@ -1585,27 +1921,28 @@ elif active_view == VIEW_OPTIONS[3]:
         _fev = _focus_match.iloc[0]
         _fv = _fev["Fee"]
         _bm_lbl = f"{fe_swm_acres:g}-acre / {int(fe_swm_imp):,} ft² impervious"
-        if _fv is not None and float(_fv) <= 0:
+        if pd.notna(_fv) and float(_fv) <= 0:
             _render_bottom_line(
                 f"<strong>{html.escape(fe_swm_muni)}</strong> charges <strong>$0/year</strong> under its enacted 2026 "
                 f"Stormwater by-law ({html.escape(_fev['Farm SWM Status'])}). Check notes below for split-assessed "
                 f"farmhouse (<code>RT</code>) or commercial greenhouse (<code>CT</code>/<code>IT</code>) rules."
             )
-        elif _fv is not None:
+        elif pd.notna(_fv):
             _rel_txt = ""
             if ont_med_swm and ont_med_swm > 0:
                 _pct = round((float(_fv) - ont_med_swm) / ont_med_swm * 100)
                 _rel_txt = f" ({abs(_pct)}% {'above' if _pct > 0 else 'below'} the Ontario paid median of <strong>${round(ont_med_swm):,}/yr</strong>)"
+            _has_cr = pd.notna(_fev["MaxCreditPct"]) and float(_fev["MaxCreditPct"]) > 0
             _render_bottom_line(
                 f"Under <strong>{html.escape(fe_swm_muni)}</strong>'s enacted 2026 by-law ({html.escape(_fev['Billing Basis'])}), "
                 f"a <strong>{_bm_lbl}</strong> benchmark is billed <strong>${round(float(_fv)):,}/year</strong>"
-                f"{' (after max credit)' if fe_swm_apply_cr and _fev['MaxCreditPct'] else ''}{_rel_txt}. "
+                f"{' (after max credit)' if fe_swm_apply_cr and _has_cr else ''}{_rel_txt}. "
                 f"<em>Note: Unconnected MPAC Farm (FT) land portions are exempt as of July 16, 2026 under O. Reg. 102/26.</em>"
             )
         else:
             _render_bottom_line(
                 f"<strong>{html.escape(fe_swm_muni)}</strong> bills stormwater by <strong>Current Value Assessment (CVA)</strong>. "
-                f"Enable <em>'Estimate Assessment-Based (CVA) schedules'</em> above to model an assumed property value."
+                f"Open <em>⚙️ Credit &amp; CVA Options</em> above to model an assumed property value."
             )
     else:
         _render_bottom_line(
@@ -1624,7 +1961,7 @@ elif active_view == VIEW_OPTIONS[3]:
                         "Enacted 2026 Annual Fee",
                         _fev["Annual Fee"],
                     )
-                    if _fev["GrossFee"] is not None and _fev["Fee"] is not None and fe_swm_apply_cr and float(_fev["GrossFee"]) > float(_fev["Fee"]):
+                    if pd.notna(_fev["GrossFee"]) and pd.notna(_fev["Fee"]) and fe_swm_apply_cr and float(_fev["GrossFee"]) > float(_fev["Fee"]):
                         st.caption(f"Gross before {_fev['MaxCreditPct']:.0f}% credit: \\${round(float(_fev['GrossFee'])):,}/yr")
                 with _m2:
                     st.metric("Max Stormwater Credit", _fev["Max Credit"])
@@ -1699,143 +2036,153 @@ elif active_view == VIEW_OPTIONS[3]:
 # VIEW 5: SIDE-BY-SIDE PEER COMPARATOR & 1-PAGE COUNCIL DELEGATION BRIEF
 # ═══════════════════════════════════════════════════════════════════════════
 else:
-    st.markdown(
-        '<div class="ofa-card-hdr" style="font-size:1.15rem;">Build a Custom Peer Comparison &amp; Council Delegation Brief</div>',
-        unsafe_allow_html=True,
-    )
-    st.caption(
-        "Pin your home municipality plus up to 8 neighbouring peers to compare Building Permit Fees, "
-        "Agricultural Development Charges (with Upper-Tier stacking), Excess Soil Fees, Annual Stormwater Fees, or all four — then export an OFA-branded Word handout (.docx)."
-    )
+    cmp_home = local_muni
+    _maybe_upper_tier_notice("peer fee comparisons")
 
     all_local_names = sorted(bf_local["name"].dropna().astype(str).unique().tolist())
-    all_local_names = _prepare_sticky_selector("fe_cmp_home", all_local_names, bf_local, "All Counties / Districts", "Perth East")
-    cmp_c1, cmp_c2 = st.columns([1.2, 1.8])
-    with cmp_c1:
-        cmp_home = st.selectbox(
-            "Home Municipality (Spotlighted in OFA Crimson)", all_local_names, key="fe_cmp_home",
-            on_change=_on_muni_change, args=("fe_cmp_home",),
-        )
-        _home_county = _clean_str(bf_local.loc[bf_local["name"] == cmp_home, "geographic_area"].iloc[0], "")
-        _county_peers = sorted(
-            bf_local.loc[(bf_local["geographic_area"] == _home_county) & (bf_local["name"] != cmp_home), "name"].astype(str).tolist()
-        )[:6]
-    with cmp_c2:
-        cmp_peers = st.multiselect(
-            f"Comparator Municipalities (auto-suggested from {_home_county}; max 8)",
-            options=[m for m in all_local_names if m != cmp_home],
-            default=_county_peers,
-            max_selections=8,
-            key=f"fe_cmp_peers_{cmp_home}",
-        )
+    _home_county = _clean_str(bf_local.loc[bf_local["name"] == cmp_home, "geographic_area"].iloc[0], "")
+    _county_peers = sorted(
+        bf_local.loc[(bf_local["geographic_area"] == _home_county) & (bf_local["name"] != cmp_home), "name"].astype(str).tolist()
+    )[:6]
 
-    cmp_topic_lbl = st.radio(
-        "Comparison Topic",
-        [
-            "Building Permit Fees",
-            "Agricultural Development Charges",
-            "Site Alteration Soil Fees",
-            "Annual Stormwater Fees",
-            "All Four (Full Package)",
-        ],
-        index=0,
-        horizontal=True,
-        key="fe_cmp_topic",
+    cmp_peers = st.multiselect(
+        f"Comparator Peers for {cmp_home} (auto-suggested from {_home_county}; max 8 — change Home Municipality above)",
+        options=[m for m in all_local_names if m != cmp_home],
+        default=_county_peers,
+        max_selections=8,
+        key=f"fe_cmp_peers_{cmp_home}",
     )
-    cmp_topic = {
-        "Building Permit Fees": "bldg_fees",
-        "Agricultural Development Charges": "dc",
-        "Site Alteration Soil Fees": "site_alt",
-        "Annual Stormwater Fees": "stormwater",
-        "All Four (Full Package)": "all",
-    }[cmp_topic_lbl]
 
-    cmp_t1, cmp_t2, cmp_t3, cmp_t4 = st.columns([1.2, 1.3, 1.0, 1.1])
-    with cmp_t1:
-        cmp_sqft = st.select_slider(
-            "Building Permit Size (ft²)",
-            options=[2500, 5000, 10000, 15000, 20000],
-            value=10000,
-            key="fe_cmp_sqft",
-            disabled=(cmp_topic not in ("bldg_fees", "all")),
-        )
-        cmp_is_live = st.radio(
-            "Permit Building Type",
-            ["🐄 Livestock Barn", "🚜 Drive Shed"],
+    cmp_r1, cmp_r2 = st.columns([2.7, 1.05])
+    with cmp_r1:
+        cmp_topic_lbl = st.radio(
+            "Comparison Topic",
+            [
+                "Building Permit Fees",
+                "Agricultural Development Charges",
+                "Site Alteration Soil Fees",
+                "Annual Stormwater Fees",
+                "All Four (Full Package)",
+            ],
             index=0,
             horizontal=True,
-            key="fe_cmp_btype",
-            disabled=(cmp_topic not in ("bldg_fees", "all")),
-        ) == "🐄 Livestock Barn"
-        cmp_val_on = st.checkbox(
-            r"Include Valuation (per \$1k CV) at \$100/ft²",
-            value=False,
-            key="fe_cmp_val_on",
-            disabled=(cmp_topic not in ("bldg_fees", "all")),
+            key="fe_cmp_topic",
         )
-        cmp_assumed = 100.0 if cmp_val_on else None
-    with cmp_t2:
-        _CMP_DC_MAP = {
-            "Typical Farm (10,000 ft²)": "typical_farm",
-            "Commercial Greenhouse (1 Acre)": "greenhouse",
-            "Cannabis Production (10,000 ft²)": "cannabis",
-            "Bunkhouse / SAWP (10 Beds)": "bunkhouse",
-        }
-        cmp_dc_btype_lbl = st.selectbox(
-            "Development Charge Sub-Type",
-            list(_CMP_DC_MAP.keys()),
-            index=0,
-            key="fe_cmp_dc_btype",
-            disabled=(cmp_topic not in ("dc", "all")),
-        )
-        cmp_dc_btype = _CMP_DC_MAP[cmp_dc_btype_lbl]
-        cmp_dc_sa = "rural" if st.radio(
-            "DC Servicing Area",
-            ["Rural (Unserviced)", "Urban (Serviced)"],
-            index=0,
-            horizontal=True,
-            key="fe_cmp_dc_sa",
-            disabled=(cmp_topic not in ("dc", "all")),
-        ).startswith("Rural") else "urban"
-        cmp_dc_stack = st.checkbox(
-            "Stack Upper-Tier County / Region DC",
-            value=True,
-            key="fe_cmp_dc_stack",
-            disabled=(cmp_topic not in ("dc", "all")),
-        )
-    with cmp_t3:
-        cmp_vol = st.select_slider(
-            "Topsoil Import Benchmark (m³)",
-            options=[500, 2500, 5000, 10000, 15000, 20000],
-            value=15000,
-            key="fe_cmp_vol",
-            disabled=(cmp_topic not in ("site_alt", "all")),
-        )
-    with cmp_t4:
-        cmp_swm_bkey = "typical_farm" if st.radio(
-            "Stormwater Benchmark",
-            ["100-Ac Farm", "1-Ac Greenhouse"],
-            index=0,
-            horizontal=True,
-            key="fe_cmp_swm_bm",
-            disabled=(cmp_topic not in ("stormwater", "all")),
-        ).startswith("100") else "greenhouse"
-        cmp_swm_cr = st.checkbox(
-            "Apply max SWM credit",
-            value=False,
-            key="fe_cmp_swm_cr",
-            disabled=(cmp_topic not in ("stormwater", "all")),
-        )
-        cmp_swm_cva_on = st.checkbox(
-            r"Include CVA bylaws at \$1.5M",
-            value=False,
-            key="fe_cmp_swm_cva",
-            disabled=(cmp_topic not in ("stormwater", "all")),
-        )
-        cmp_swm_cva = 1_500_000.0 if cmp_swm_cva_on else None
+        cmp_topic = {
+            "Building Permit Fees": "bldg_fees",
+            "Agricultural Development Charges": "dc",
+            "Site Alteration Soil Fees": "site_alt",
+            "Annual Stormwater Fees": "stormwater",
+            "All Four (Full Package)": "all",
+        }[cmp_topic_lbl]
+
+    # Safe defaults for benchmark controls so inactive domains stay cleanly bound
+    _CMP_DC_MAP = {
+        "Typical Farm (10,000 ft²)": "typical_farm",
+        "Commercial Greenhouse (1 Acre)": "greenhouse",
+        "Cannabis Production (10,000 ft²)": "cannabis",
+        "Bunkhouse / SAWP (10 Beds)": "bunkhouse",
+    }
+    cmp_sqft = int(st.session_state.get("fe_cmp_sqft", 10000))
+    cmp_is_live = st.session_state.get("fe_cmp_btype", "🐄 Livestock Barn") == "🐄 Livestock Barn"
+    cmp_val_on = bool(st.session_state.get("fe_cmp_val_on", False))
+    cmp_assumed = 100.0 if cmp_val_on else None
+    cmp_dc_btype_lbl = str(st.session_state.get("fe_cmp_dc_btype", "Typical Farm (10,000 ft²)"))
+    cmp_dc_btype = _CMP_DC_MAP.get(cmp_dc_btype_lbl, "typical_farm")
+    cmp_dc_sa = "rural" if str(st.session_state.get("fe_cmp_dc_sa", "Rural (Unserviced)")).startswith("Rural") else "urban"
+    cmp_dc_stack = bool(st.session_state.get("fe_cmp_dc_stack", True))
+    cmp_vol = int(st.session_state.get("fe_cmp_vol", 15000))
+    cmp_swm_bkey = "typical_farm" if str(st.session_state.get("fe_cmp_swm_bm", "100-Ac Farm")).startswith("100") else "greenhouse"
+    cmp_swm_cr = bool(st.session_state.get("fe_cmp_swm_cr", False))
+    cmp_swm_cva_on = bool(st.session_state.get("fe_cmp_swm_cva", False))
+    cmp_swm_cva = 1_500_000.0 if cmp_swm_cva_on else None
+
+    with cmp_r2:
+        st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
+        with _options_box("⚙️ Benchmark Sizes & Options"):
+            if cmp_topic in ("bldg_fees", "all"):
+                if cmp_topic == "all":
+                    st.markdown("**Building Permits**")
+                cmp_sqft = st.select_slider(
+                    "Building Permit Size (ft²)",
+                    options=[2500, 5000, 10000, 15000, 20000],
+                    value=cmp_sqft if cmp_sqft in [2500, 5000, 10000, 15000, 20000] else 10000,
+                    key="fe_cmp_sqft",
+                )
+                cmp_is_live = st.radio(
+                    "Permit Building Type",
+                    ["🐄 Livestock Barn", "🚜 Drive Shed"],
+                    index=0 if cmp_is_live else 1,
+                    horizontal=True,
+                    key="fe_cmp_btype",
+                ) == "🐄 Livestock Barn"
+                cmp_val_on = st.checkbox(
+                    r"Include Valuation (per \$1k CV) at \$100/ft²",
+                    value=cmp_val_on,
+                    key="fe_cmp_val_on",
+                )
+                cmp_assumed = 100.0 if cmp_val_on else None
+
+            if cmp_topic in ("dc", "all"):
+                if cmp_topic == "all":
+                    st.markdown("---")
+                    st.markdown("**Development Charges**")
+                _dc_keys = list(_CMP_DC_MAP.keys())
+                cmp_dc_btype_lbl = st.selectbox(
+                    "Development Charge Sub-Type",
+                    _dc_keys,
+                    index=_dc_keys.index(cmp_dc_btype_lbl) if cmp_dc_btype_lbl in _dc_keys else 0,
+                    key="fe_cmp_dc_btype",
+                )
+                cmp_dc_btype = _CMP_DC_MAP[cmp_dc_btype_lbl]
+                cmp_dc_sa = "rural" if st.radio(
+                    "DC Servicing Area",
+                    ["Rural (Unserviced)", "Urban (Serviced)"],
+                    index=0 if cmp_dc_sa == "rural" else 1,
+                    horizontal=True,
+                    key="fe_cmp_dc_sa",
+                ).startswith("Rural") else "urban"
+                cmp_dc_stack = st.checkbox(
+                    "Stack Upper-Tier County / Region DC",
+                    value=cmp_dc_stack,
+                    key="fe_cmp_dc_stack",
+                )
+
+            if cmp_topic in ("site_alt", "all"):
+                if cmp_topic == "all":
+                    st.markdown("---")
+                    st.markdown("**Site Alteration & Excess Soil**")
+                cmp_vol = st.select_slider(
+                    "Topsoil Import Benchmark (m³)",
+                    options=[500, 2500, 5000, 10000, 15000, 20000],
+                    value=cmp_vol if cmp_vol in [500, 2500, 5000, 10000, 15000, 20000] else 15000,
+                    key="fe_cmp_vol",
+                )
+
+            if cmp_topic in ("stormwater", "all"):
+                if cmp_topic == "all":
+                    st.markdown("---")
+                    st.markdown("**Annual Stormwater Fees**")
+                cmp_swm_bkey = "typical_farm" if st.radio(
+                    "Stormwater Benchmark",
+                    ["100-Ac Farm", "1-Ac Greenhouse"],
+                    index=0 if cmp_swm_bkey == "typical_farm" else 1,
+                    horizontal=True,
+                    key="fe_cmp_swm_bm",
+                ).startswith("100") else "greenhouse"
+                cmp_swm_cr = st.checkbox(
+                    "Apply max SWM credit",
+                    value=cmp_swm_cr,
+                    key="fe_cmp_swm_cr",
+                )
+                cmp_swm_cva_on = st.checkbox(
+                    r"Include CVA bylaws at \$1.5M",
+                    value=cmp_swm_cva_on,
+                    key="fe_cmp_swm_cva",
+                )
+                cmp_swm_cva = 1_500_000.0 if cmp_swm_cva_on else None
 
     selected_set = [cmp_home] + cmp_peers
-    st.divider()
 
     export_frames = []
     if cmp_topic in ("bldg_fees", "all"):
