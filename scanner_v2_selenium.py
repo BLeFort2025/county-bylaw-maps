@@ -115,6 +115,15 @@ def scan_with_selenium(driver, row):
             page_text = driver.find_element("tag name", "body").text
             coverage['status'] = 'scanned_selenium'
             if is_valid_meeting_document(url, page_text):
+                if len(page_text.strip()) > 50:
+                    fetched_docs.append({
+                        'municipality_name': name,
+                        'portal_type': str(row.get('portal_type', '') or 'selenium'),
+                        'doc_url': url,
+                        'doc_text': page_text[:25000],
+                        'doc_type': classify_meeting_doc(url, page_text),
+                        'fetch_date': datetime.date.today().isoformat(),
+                    })
                 for trigger, category in check_all_keywords(page_text):
                     if category not in seen_cats:
                         seen_cats.add(category)
@@ -132,7 +141,7 @@ def scan_with_selenium(driver, row):
         coverage['status'] = 'error'
         coverage['error'] = str(e)
 
-    return found_candidates, coverage
+    return found_candidates, coverage, fetched_docs
 
 
 def main():

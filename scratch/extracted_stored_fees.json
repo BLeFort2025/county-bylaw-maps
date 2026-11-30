@@ -1,0 +1,4423 @@
+[
+  {
+    "name": "Tarbutt",
+    "area": "Algoma",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 24-2016 (Topsoil Removal By-law)",
+    "sa_link": "https://tarbutt.ca/wp-content/uploads/2023/11/24-2016-Topsoil-Removal.pdf",
+    "bf_bylaw": null,
+    "bf_link": null,
+    "bf_doc_type": null,
+    "sa_status": "pdf_3p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Brant",
+    "area": "Brant",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 87-24 (Site Alteration By-law)",
+    "sa_link": "https://www.brant.ca/media/b40ebi34/2024-09-24-site-alteration-bylaw-update.pdf",
+    "bf_bylaw": "2026 Fees & Charges By-law (confirmed in 2027 Fees Schedule)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/brant-ca/media/jqpp1gi0/proposed-2027-fees-and-charges.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_28p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "d) To promote and protect agricultural resources.",
+          "Agricultural Lands includes all lands that are used by a farming business",
+          "Agricultural Operation has the same meaning as under the Farming and Food",
+          "Protection Act, 1998, which is, for ease of reference, an agricultural, aquacultural,"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "Normal Farm Practice has the same means as under the Farming and Food Production",
+          "standards as established and followed by similar Agricultural Operations under"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "Site Alteration - Agricultural means any alteration to the Grade (topography) of land",
+          "designated for agricultural purposes in the Official Plan or zoned for agricultural",
+          "purposes in the Zoning By-Law and on which an Agricultural Operation is being",
+          "than Site Alteration Agricultural or Site Alteration Development."
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "k) the removal of Topsoil as an incidental part of a Normal Farm Practice as defined",
+          "l) replacement of Topsoil for restoration of Agricultural Lands used for normal",
+          "agricultural practices and which is an incidental part of sod farming, greenhouse",
+          "one thousand (1,000) cubic metres annually and which shall not result in a",
+          "agricultural practices in compliance with the Nutrient Management Act, 2002;",
+          "i) The addition, removal or alteration of 100 cubic metres or less of Fill",
+          "iii) Agricultural Lands \u2013 removal of Topsoil as an incidental part of Normal",
+          "iv) Agricultural Lands: Site Alteration \u2013 the altering of the land, addition or",
+          "removal of less than one thousand (1,000) cubic metres of Topsoil used for",
+          "an Agricultural Operation.  Provided the Site Alteration is at least 1.0 metres"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "cubic metres;",
+          "the County provided the amount of Fill does not exceed 1,000 cubic meters;"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "a source of water for agriculture or human consumption on a property with an"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "3.13 Notwithstanding Section 3.11, Topsoil replacement for Agricultural Lands being used",
+          "nurseries for horticultural products, or other bona fide Agricultural Operations, may occur",
+          "Site Alteration - Agricultural",
+          "Agricultural and on which an Agricultural Operation is being carried out"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "a) Provided all requirements including Permit Fees, security deposit etc.; and/or"
+        ]
+      }
+    ],
+    "fc_status": "pdf_41p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 28,
+        "lines": [
+          "$287.65",
+          "$287.65",
+          "$401.85",
+          "$401.85",
+          "$573.15",
+          "$573.15",
+          "$59.25",
+          "$59.25",
+          "$59.25",
+          "$59.25",
+          "$169.14",
+          "$169.14",
+          "Refundable Security - Lot Grading - Single Unit",
+          "$2,241.95",
+          "$2,241.95",
+          "Refundable Security - Lot Grading - Semi-Detached Pair of Units",
+          "$3,363.47",
+          "$3,363.47",
+          "Refundable Security - Lot Grading - Townhouse Block",
+          "$4,483.91",
+          "$4,483.91",
+          "Refundable Security - Lot Grading - Medium Density & High-Density",
+          "SITE ALTERATION",
+          "General (Lands other than Agricultural and Development Lands)",
+          "Application Fee for Site Alteration less than 1,000 cubic metres",
+          "$287.65",
+          "$287.65",
+          "Application Fee for Site Alteration greater than 1,000 cubic metres",
+          "$2,859.27",
+          "$2,859.27",
+          "$287.65",
+          "$287.65",
+          "Agricultural",
+          "Application Fee for Site Alteration greater than 1,000 cubic metres",
+          "$1,121.52",
+          "$1,121.52",
+          "$287.65",
+          "$287.65",
+          "Application Fee for Site Alteration",
+          "$3,923.69"
+        ]
+      },
+      {
+        "page": 29,
+        "lines": [
+          "Fee for each cubic metre of imported fill, exported fill or site",
+          "$2.15",
+          "$2.15",
+          "Fill Quality/Quantity Testing",
+          "Refundable Security for Default of Permit, Sediment/Erosion",
+          "control, Site Security, Restoration of Public Highways used as haul",
+          "Appeal Site Alteration decision to Licence Tribunal",
+          "$573.15",
+          "$573.15",
+          "Site Alteration without a Permit Surcharge",
+          "$2.15 per cubic metre",
+          "site alteration",
+          "$2.15 per cubic metre",
+          "site alteration",
+          "Site Alteration Violation Costs"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Brantford",
+    "area": "Brant",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW NUMBER 29-2023",
+    "sa_link": "https://www.brantford.ca/your-government/by-laws/by-law-library/site-alteration-by-law/",
+    "bf_bylaw": "2026 Building Fees Schedule (By-law 20-2023 / BuildBrantford)",
+    "bf_link": "https://www.buildbrantford.ca/building-and-construction/fees/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Amaranth",
+    "area": "Dufferin",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 65-2009 (consolidated with 28-2014 & 44-2017)",
+    "sa_link": "https://media-001-ca.cdn.govstack.com/amaranth-007-ca/media/jkjdbund/site-alteration-office-consolidation-november-2017.pdf",
+    "bf_bylaw": "By-law 2025-61 (amended 2026-09; own dept eff. Jan 2025)",
+    "bf_link": "https://media-001-ca.cdn.govstack.com/amaranth-007-ca/media/rihlxukc/by-law-2025-61-fees-and-charges-with-amendments-2025-65-2026-02-2026-09.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_5p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "h. the removal of topsoil as an incidental part of a normal agricultural practice"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "with the Township a security in a form acceptable to the Treasurer and in",
+          "an amount deemed appropriate by Council, which security may be applied",
+          "of such security shall be returned to the applicant following the expiry of",
+          "(approximately 400 cubic metres) of Fill on a lot or property, within any",
+          "any security held in respect of the lands in question or, such costs may be added"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "upon a first conviction, such person is liable to a minimum fine of $500.00 and to"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "$350.00",
+          "$350.00",
+          "$350.00",
+          "$350.00",
+          "$350.00",
+          "$350.00"
+        ]
+      }
+    ],
+    "fc_status": "pdf_17p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 9,
+        "lines": [
+          "Site Alteration (Fill Placement)",
+          "$2000",
+          "$1 50",
+          "$5000/ha",
+          "$5000",
+          "deposit",
+          "$500",
+          "$200",
+          "$5oo",
+          "$2000",
+          "$1 000",
+          "$2500",
+          "$500",
+          "$1,000",
+          "Fill greater than 400 m3 but less than 2,000 m3",
+          "(Permit requirement may be waived as per Site Alteration By-law -",
+          "Extension of permit for fill 400 m3 or less",
+          "Deposit remains with the Township until extended period has lapsed",
+          "Fill greater than 2,000 m3",
+          "Damage deposit includes mud tracking and dust control measures",
+          "Preparation of Site Alteration Agreement",
+          "Amendment to Site Alteration Agreement"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "East Garafraxa",
+    "area": "Dufferin",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 14-2015 (Site Alteration By-law)",
+    "sa_link": "https://media-003-ca.cdn.govstack.com/eastgarafraxa-018-ca/media/5uyjrjcy/14-2015-site-alterations.pdf",
+    "bf_bylaw": "Dufferin County By-law 2020-14 (2026 CPI-Indexed Schedule)",
+    "bf_link": "https://www.dufferincounty.ca/building-services/fees-by-laws/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "pdf_12p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Melancthon",
+    "area": "Dufferin",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 29-2004 (amended by 40-2012)",
+    "sa_link": "https://melancthontownship.ca/wp-content/uploads/2017/03/site-alteration.pdf",
+    "bf_bylaw": "Dufferin County By-law 2020-14 (2026 CPI-Indexed Schedule)",
+    "bf_link": "https://www.dufferincounty.ca/building-services/fees-by-laws/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "pdf_15p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Mono",
+    "area": "Dufferin",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2014-31 (amended by 2020-27)",
+    "sa_link": "https://mono.civicweb.net/document/26719/",
+    "bf_bylaw": "Dufferin County By-law 2020-14 (2026 CPI-Indexed Schedule)",
+    "bf_link": "https://www.dufferincounty.ca/building-services/fees-by-laws/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "pdf_12p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "Removal of topsoil incidental to a normal farm practice including such"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "less than 250 cubic metres of locally sourced Fill on a lot, within any"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "processing fee of Two Thousand Dollars ($2,000.00) and a refundable",
+          "deposit of $20,000.00 to cover the costs the Town may incur for Engineering"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "will result in maintaining or improving the overall agricultural capability",
+          "is an incidental part of a normal agricultural practice;",
+          "For contraventions of this Bylaw, $5,000.00 as prescribed by the",
+          "$25,000.00 as prescribed by the Municipal Act, 2001, S.O. 2001,"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "A refundable security deposit:",
+          "In the amount $20,000.00;",
+          "The refundable security deposit provided under Paragraph 1 (h) to this",
+          "irrevocable letter of credit and its subsequent renewal forms shall contain a",
+          "In the event that the Town receives notice that a letter of credit is expiring",
+          "current letter of credit at the discretion of the Town, and any interest accruing",
+          "on the realized cash security deposit shall belong to the Town and not to the",
+          "the Approval fee and/or the refundable security deposit."
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "$700.00",
+          "$700.00",
+          "$700.00"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Oshawa",
+    "area": "Durham",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 85-2006 (Site Alteration By-law)",
+    "sa_link": "https://media-002-ca.cdn.govstack.com/oshawa-016-ca/media/vf4dwpgr/sitealterationby-law85-2006.pdf",
+    "bf_bylaw": "Building By-law 33-2009 (as amended by By-law 118-2025, Eff. Jan 1, 2026)",
+    "bf_link": "https://www.oshawa.ca/media/em3h4lr3/bylaw-33-2009-as-amended-by-by-law-118-2025.pdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "pdf_9p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "\u201cNormal Agricultural Practice\u201d includes sod-farming, greenhouse operations and nurseries"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "the volume of such Fill does not exceed 20 cubic metres.",
+          "incidental part of a Normal Agricultural Practice."
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "or the volume of Fill involved in the alteration exceeds 50 cubic metres.",
+          "the Permit fee prescribed by the City\u2019s General Fees and Charges By-law as from"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "security in a form and amount to be determined by the Director to secure",
+          "The Director may draw upon the security posted pursuant to paragraph 5.2(h) to recover"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "the Environmental Protection Act, posting with the City the required security and where, in",
+          "accompanied by a payment of 50% of the original Permit fee, provided that the proposed"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "in paragraphs 10.5(a) and 10.5(b) are $50,000 and $100,000, respectively."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Pickering",
+    "area": "Durham",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-Law Number 6060-02",
+    "sa_link": "https://media-002-ca.cdn.govstack.com/pickeringca-009-ca/media/nmnd2wvx/b6060_02filltopsoil-acc.pdf",
+    "bf_bylaw": "Building By-law 8057/23 (Permit Fee Schedule \u2014 Eff. July 1, 2026)",
+    "bf_link": "https://www.pickering.ca/media/qeydjg5d/fees.pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_19p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "agricultural means lands that are cultivated and used for raising of"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "The removal of topsoil as an incidental part of a normal agricultural"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "A letter of credit as prescribed in"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "Provide a Letter of Credit in accordance with the requirements of"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "PERMIT FEES",
+          "LETTER OF CREDIT to guarantee site control measures",
+          "An irrevocable Letter of Credit or other security acceptable to the City to cover",
+          "security is to be in a form acceptable to the Treasurer",
+          "The security must remain in effect for the full duration of the permit with an",
+          "automatic renewal clause in the document Any Letter of Credit and its",
+          "In the event that the City receives notice that a Letter of Credit is expiring",
+          "Letter of Credit at the discretion of the Treasurer",
+          "the realized security shall belong to",
+          "The security may be reduced from time to time by the Treasurer When",
+          "ssecurity"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Uxbridge",
+    "area": "Durham",
+    "sa_ex": "Yes",
+    "sa_bylaw": "BY-LAW NUMBER 2010-084",
+    "sa_link": "https://www.uxbridge.ca/public/download/files/310553",
+    "bf_bylaw": "2026 Building Permit Fees Schedule (Town of Uxbridge Official Portal)",
+    "bf_link": "https://www.uxbridge.ca/doing-business/building-and-construction/permit-fees",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "pdf_19p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "(a) \u201cagricultural lands\u201d includes all lands that are used by a farming business"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "(aa) \u201csecurity\u201d means a certified cheque, cash or an irrevocable letter of credit in"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "land that is being used for agricultural purposes and no longer exhibits"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "one thousand (1000) cubic metres."
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "(m)The removal of topsoil from agricultural lands incidental to a normal",
+          "agricultural practice including such removal as an incidental part of sod-",
+          "permit does not exceed five hundred (500) cubic metres;",
+          "Such placing of fill shall not exceed fifty (50) cubic metres per year.",
+          "(f) Replacement of topsoil for restoration of agricultural lands used for",
+          "normal agricultural practices, as an incidental part of sod farming,",
+          "cubic metres;"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "(g) Security in an amount of $3,000 or 100%, whichever is greater, of the",
+          "one thousand (1000) cubic metres, a topographic survey at one"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "of this By-law, the quantity of the fill (expressed in cubic metres), and"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "(q)  Provide security to secure the maintenance of the highways that are"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Whitby",
+    "area": "Durham",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 7425-18 (Site Alteration, amended by 8292-26)",
+    "sa_link": "https://www.whitby.ca/media/t3ljx2rb/7425-18-consolidation-site-alteration-by-law.pdf",
+    "bf_bylaw": "Building By-law 7220-17 (2026 Permit Fee Schedule N, Eff. Jan 1, 2026)",
+    "bf_link": "https://www.whitby.ca/media/5aqjt5ww/2026-building-permit-fees-schedule-n.pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_16p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 7,
+        "lines": [
+          "the removal of topsoil as an incidental part of a normal agricultural",
+          "agricultural practices as an incidental part of sod-farming, greenhouse",
+          "lands within an agricultural zoning category pursuant to the applicable zoning"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "for the improvement of the agricultural use of the property.",
+          "3.6. Every owner of an agricultural property must obtain a Site Alteration Permit"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "out in the Fees and Charges By-law, and shall provide the appropriate"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "by-law, then any financial security provided by the applicant may be used or"
+        ]
+      },
+      {
+        "page": 16,
+        "lines": [
+          "$500.00",
+          "$750.00",
+          "$1000.00",
+          "$500.00",
+          "$750.00",
+          "$1000.00",
+          "$500.00",
+          "$750.00",
+          "$1000.00",
+          "$500.00",
+          "$750.00",
+          "$1000.00"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "St Thomas",
+    "area": "Elgin",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 140-2025 (Site Alteration By-law)",
+    "sa_link": "https://www.stthomas.ca/media/nm1khoel/site-alteration-by-law-140-2025.pdf",
+    "bf_bylaw": "Building By-law No. 150-2016 (Schedule B \u2014 Current Published)",
+    "bf_link": "https://www.stthomas.ca/media/epphivp4/building-by-law-150-2016.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_18p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "municipality to impose fees and charges on persons for services or activities provided or done"
+        ]
+      },
+      {
+        "page": 2,
+        "lines": [
+          "\"Agricultural Land\" means the use of land for apiaries, animal husbandry or the"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "\"Fees and Charges By-law\" means the Environmental and Infrastructure",
+          "Services Fees and Charges By-law 94-2025, as amended, or its successor by-law;",
+          "\"Normal Agricultural Practices\" means any activity performed on private lands",
+          "by the Owner or Owner's agent that is considered by the Ministry of Agriculture,",
+          "peer review consultant or other technical specialist, if designated by the Director"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "appoint a peer review consultant or other engineering, scientific and technical"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "(a) the Removal of Topsoil as an incidental part of a Normal Agricultural Practice",
+          "as an incidental part of a Normal Agricultural Practice does not include the"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "adjacent municipalities as well as the right to retain the services of a peer review"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "(h) the Applicant has provided the non-refundable application fee in accordance",
+          "with the Fees and Charges By-law; and",
+          "(i) the Applicant has provided a security deposit, in accordance with Schedule",
+          "refundable application fee.",
+          "A new Site Alteration Permit application and non-refundable application fee will be",
+          "original non-refundable application fee."
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "release of any remaining security deposit."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Essex, T",
+    "area": "Essex",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 1799 (amended by 2033 & 2336)",
+    "sa_link": "https://www.essex.ca/media/aq3icmcu/by-law-no-1799-fill-and-grade-signed.pdf",
+    "bf_bylaw": "By-law No. 2040 (Schedule A, Effective Jan 1, 2026)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/essex-ca/media/o1fajs3e/schedule-a-to-by-law-number-2040.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_15p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "f satisfactory financial security and"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "Costs incurred by the Town under subsection 3,14 shall be recovered from the Security"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "reasonably), a Security Deposit or such other",
+          "security",
+          "the \" Security\") in order to secure",
+          "The Security",
+          "e Security shall be providedin accordance wit"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "The Fill Permit fee and any other alice",
+          "e r f i n a n c I a I security ( the",
+          "security\") to secure performance of the work for which the permit is to be",
+          "damage insurance of not less than $2,000,000 for bodily injury including"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "The permit application fee for processing, administration and inspection",
+          "The Security Deposit shall be provided to the Chief Building Officer (\" Officer')"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "At the discretion of the Officer (acting reasonably), the Security Deposit shall be",
+          "for permits of 1, 000 cubic metres or less",
+          "1, 000 cubic metres",
+          "500 plus $ 0. 50 per cubic metre",
+          "over 2000 cubic metres",
+          "increase the required amount of the security for items such as, but not limited to: cost",
+          "Security .,",
+          "other form of security acceptable to the",
+          "Any letter of credit must remain in effect fort",
+          "Any letter of credit and its subsequent",
+          "In the event that the Town receives notice that a letter of credit is expiring",
+          "using the security to cover the costs."
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "Officer, the Town shall release the Owner' s general security. If the lands for"
+        ]
+      }
+    ],
+    "fc_status": "pdf_3p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "LaSalle",
+    "area": "Essex",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 7080 (Site Alteration / Dumping Fill By-law)",
+    "sa_link": "https://media-002-ca.cdn.govstack.com/lasalle-014-ca/media/5xydzfzd/by-law-7080-site-alteration-dumping-fill.pdf",
+    "bf_bylaw": "By-law No. 2026-009 (2026 User Fees, amending By-law 7852)",
+    "bf_link": "https://www.lasalle.ca/media/syylbp5l/by-law-2026-009-user-fees_ua.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_8p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "alteration exceeds 5 cubic metres]."
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "l) where the removal of topsoil is an incidental part of a normal agricultural"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "b) the applicable permit fee as established by a resolution of the Council of"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "g) security in a form and amount to be determined by the Chief Building",
+          "such security as may be required and where, in the opinion of the Chief"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "Engineer accompanied by a payment of 50% of the original permit fee,",
+          "conviction, is liable to a fine of up to $5,000.00 or the maximum fine applicable"
+        ]
+      }
+    ],
+    "fc_status": "pdf_25p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 20,
+        "lines": [
+          "$130.00",
+          "$143.00",
+          "$13.00",
+          "$120.00",
+          "$132.00",
+          "$12.00",
+          "$75.00",
+          "$82.50",
+          "$7.50",
+          "$90.00",
+          "$99.00",
+          "$9.00",
+          "$140.00",
+          "$154.00",
+          "$14.00",
+          "$20.00",
+          "$21.50",
+          "$1.50",
+          "$600.00",
+          "$650.00",
+          "$50.00",
+          "$300.00",
+          "$300 plus",
+          "$0.00",
+          "$5.00",
+          "$6.00",
+          "$1.00",
+          "$16.00",
+          "$16.00",
+          "$0.00",
+          "$20.00",
+          "$20.00",
+          "$0.00",
+          "$30.00",
+          "$30.00",
+          "$0.00",
+          "$40.00",
+          "$40.00",
+          "$0.00",
+          "$75.00"
+        ]
+      },
+      {
+        "page": 21,
+        "lines": [
+          "Per cubic meter",
+          "$1.43",
+          "$1.46",
+          "$0.03",
+          "Per cubic meter",
+          "$1.55",
+          "$1.58",
+          "$0.03",
+          "$863.83",
+          "$863.83",
+          "$0.00",
+          "$120.00",
+          "$120.00",
+          "$0.00",
+          "$40.00",
+          "$40.00",
+          "$0.00",
+          "$60.00",
+          "$60.00",
+          "$0.00",
+          "$200.00",
+          "$200.00",
+          "$0.00",
+          "$200.00",
+          "$200.00",
+          "$0.00",
+          "Water Meter Security Deposit (for Multilevel Condo New",
+          "once meter is installed, the deposit is returned",
+          "$25,000.00",
+          "$25,000.00",
+          "$0.00",
+          "$200.00",
+          "$200.00",
+          "$0.00",
+          "$400.00",
+          "$400.00",
+          "$0.00",
+          "$80.00",
+          "$80.00",
+          "$0.00"
+        ]
+      },
+      {
+        "page": 22,
+        "lines": [
+          "Fill Permit",
+          "$50.00",
+          "$55.00",
+          "$5.00",
+          "$600.00",
+          "$660.00",
+          "$60.00",
+          "$200.00",
+          "$220.00",
+          "$20.00",
+          "$1,800.00",
+          "$1,980.00",
+          "$180.00",
+          "$1,000.00",
+          "$1,100.00",
+          "$100.00",
+          "$100.00",
+          "$110.00",
+          "$10.00",
+          "$13.00",
+          "$14.30",
+          "$1.30",
+          "$150.00",
+          "$165.00",
+          "$15.00",
+          "$110.00",
+          "$121.00",
+          "$11.00",
+          "$130.00",
+          "$143.00",
+          "$13.00",
+          "$90.00",
+          "$99.00",
+          "$9.00",
+          "$80.00",
+          "$88.00",
+          "$8.00",
+          "$60.00",
+          "$66.00",
+          "$6.00"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tecumseh",
+    "area": "Essex",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW 2004-29",
+    "sa_link": "https://media-002-ca.cdn.govstack.com/tecumseh-009-ca/media/onzc5q1d/bylaw-2004-29-dumping-and-grading.pdf",
+    "bf_bylaw": "By-law No. 2025-128 & 2025-119 (2026 Building Fees, Schedule 3)",
+    "bf_link": "https://media-002-ca.cdn.govstack.com/tecumseh-009-ca/media/3juhfjin/by-law-2025-128-2026-building-fees.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_8p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Windsor",
+    "area": "Essex",
+    "sa_ex": "No",
+    "sa_bylaw": "By-law No. 6938 (Placing or Dumping of Fill By-law)",
+    "sa_link": "https://www.citywindsor.ca/Documents/city-hall/by-laws-online/By-law%206938.pdf",
+    "bf_bylaw": "By-law No. 143-2025 (Schedule 3 \u2014 Building Permit Fees)",
+    "bf_link": "https://www.citywindsor.ca/documents/city-hall/by-laws-online/143-2025%20(Issuance%20of%20Building%20Permits).pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_5p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "the permit fee is paid in accordance with the amounts set",
+          "Building Commissioner and payment is made equal to one-half of the permit fee"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "of not more than Five Thousand Dollars ($5,000), exclusive of costs and every"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "The permit fees for placing and/or dumping fill shall be based upon the area of the lands",
+          "$50.00",
+          "$50.00 plus $0.05 per",
+          "$50.00 plus $0.03 per"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Kingston",
+    "area": "Frontenac",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NO. 2008-128",
+    "sa_link": "https://www.cityofkingston.ca/community-supports/housing-and-homelessness/social-housing/social-housing-directives/asbestos-potential-health-risk-due-to-asbestos-in-loose-fill-vermiculite-insulation-h-04-10/",
+    "bf_bylaw": "Building Permit Fee Summary (Effective Jan 1, 2026 \u2014 Group F Industrial & Agricultural)",
+    "bf_link": "https://www.cityofkingston.ca/media/kwmpr0xh/building-permit-fee-summary-january-1-2026.pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Chatsworth",
+    "area": "Grey",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2018-49 (Site Alteration By-law)",
+    "sa_link": "https://chatsworth.ca/wp-content/uploads/2025/08/2018-49-Site-Alteration-By-law.pdf",
+    "bf_bylaw": "2026 Building Fees & Charges (Schedule D, Feb 2026)",
+    "bf_link": "https://chatsworth.ca/wp-content/uploads/2026/02/Building-Fees-and-Charges.pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_22p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "pdf_1p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Grey Highlands",
+    "area": "Grey",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2023-083",
+    "sa_link": "https://greyhighlands.civicweb.net/document/319965/",
+    "bf_bylaw": "By-law 2025-009 (Consol. w/ 2025-103, 2026 rates)",
+    "bf_link": "https://greyhighlands.civicweb.net/filepro/document/384906/Consolidated%20By-law%20No.%202025-009%20-%20Fees%20and%20Charges%20-%20Pdf.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_10p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "authorized Municipalities to impose fees and charges on persons for",
+          "authorized Municipalities to impose fees and charges on persons for",
+          "authorized Municipalities to impose fees and charges on persons for",
+          "authorized Municipalities to impose fees and charges on persons for",
+          "authorized Municipalities to impose fees and charges on persons for",
+          "authorized Municipalities to impose fees and charges on persons for"
+        ]
+      },
+      {
+        "page": 2,
+        "lines": [
+          "removal of more than one thousand (1000) cubic metres of fill upon a",
+          "removal of more than one thousand (1000) cubic metres of fill upon a",
+          "removal of more than one thousand (1000) cubic metres of fill upon a",
+          "removal of more than one thousand (1000) cubic metres of fill upon a",
+          "more than one thousand (1000) cubic metres of fill upon a property",
+          "more than one thousand (1000) cubic metres of fill upon a property",
+          "more than one thousand (1000) cubic metres of fill upon a property",
+          "more than one thousand (1000) cubic metres of fill upon a property"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "Corporation of the Municipality of Grey Highlands Fees and Charges by-",
+          "Corporation of the Municipality of Grey Highlands Fees and Charges by-",
+          "Corporation of the Municipality of Grey Highlands Fees and Charges by-",
+          "Corporation of the Municipality of Grey Highlands Fees and Charges by-"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "$500.00",
+          "$500.00",
+          "$500.00",
+          "$250.00",
+          "$500.00",
+          "$250.00",
+          "$250.00",
+          "$500.00",
+          "$500.00",
+          "$500.00",
+          "$500.00",
+          "$500.00"
+        ]
+      }
+    ],
+    "fc_status": "pdf_16p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 11,
+        "lines": [
+          "Stumps/Rocks/Fill/Clean Earth 2025-009",
+          "ps/Rocks/Fill/Clean Earth 2025-009",
+          "$100.00/incident",
+          "$100.00/incident",
+          "$100",
+          "$100",
+          "$100",
+          "$250 annually",
+          "$75/hr + cost",
+          "$75/hr + cost",
+          "$10",
+          "$10",
+          "$5",
+          "$5",
+          "$15",
+          "$15",
+          "Site Alteration and Fill",
+          "Site Alteration and Fill - Registration Fee",
+          "Site Alteration and Fill",
+          "Site Alteration and Fill - Registration Fee",
+          "Site Alteration and Fill",
+          "Site Alteration and Fill - Registration Fee",
+          "Site Alteration and Fill",
+          "Site Alteration and Fill - Registration Fee",
+          "$150",
+          "$150",
+          "Site Alteration and Fill - Permit Fee",
+          "Site Alteration and Fill - Permit Fee",
+          "Site Alteration and Fill - Permit Fee",
+          "$300",
+          "$300",
+          "Site Alteration and Fill - Permit Extension Fee",
+          "Site Alteration and Fill - Permit Extension Fee",
+          "Site Alteration and Fill - Permit Extension Fee",
+          "$150",
+          "$150",
+          "Site Alteration & Fill Haul Route Fee",
+          "Site Alteration & Fill Haul Route Fee",
+          "Site Alteration & Fill Haul Route Fee",
+          "$1.10/Cubic m"
+        ]
+      },
+      {
+        "page": 16,
+        "lines": [
+          "$5.00 per cubic meter",
+          "$0.15 per imp. gallon",
+          "$0.20 per imp. gallon",
+          "$850.00",
+          "$850.00 + cost",
+          "$500.00",
+          "$50.00",
+          "$50.00",
+          "$100.00",
+          "$100.00",
+          "$75.00 per hour",
+          "$750.00 or actual cost",
+          "$35.00"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Meaford",
+    "area": "Grey",
+    "sa_ex": "No",
+    "sa_bylaw": "BY\u2010LAW NUMBER 058 \u2010 2010",
+    "sa_link": "https://www.meaford.ca/en/living-here/resources/Documents/Building---058-2010-Grading-By-law.pdf",
+    "bf_bylaw": "2026 Building Fee Structure Schedule",
+    "bf_link": "https://www.meaford.ca/wp-content/uploads/2026/11/Proposed-Fee-Structure-Landscape.pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_6p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 4,
+        "lines": [
+          "ADMINISTRATION,\u00a0FEES\u00a0AND\u00a0SECURITY\u00a0DEPOSITS",
+          "$120.00\u00a0 except\u00a0 that\u00a0 no\u00a0 fee\u00a0 shall\u00a0 apply\u00a0 where\u00a0 the\u00a0 permit\u00a0 is\u00a0 issued\u00a0 in"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "security\u00a0deposit\u00a0in\u00a0the\u00a0amount\u00a0of\u00a0$1,500.00\u00a0must\u00a0be\u00a0provided\u00a0so\u00a0as\u00a0to\u00a0ensure\u00a0that",
+          "Prior\u00a0to\u00a0the\u00a0release\u00a0of\u00a0the\u00a0security\u00a0deposit\u00a0referred\u00a0to\u00a0in\u00a0Section\u00a04.(c)\u00a0of\u00a0this\u00a0By\u2010",
+          "and\u00a0the\u00a0security\u00a0deposit\u00a0referred\u00a0to\u00a0in\u00a0Section\u00a04.(c)\u00a0may\u00a0be\u00a0used\u00a0by\u00a0the",
+          "Plan\u00a0that\u00a0has\u00a0been\u00a0registered,\u00a0the\u00a0security\u00a0deposit\u00a0to\u00a0be\u00a0provided\u00a0to\u00a0the",
+          "$1,500.00",
+          "$750.00",
+          "$500.00",
+          "identifies\u00a0a\u00a0different\u00a0amount\u00a0of\u00a0security\u00a0required\u00a0for\u00a0drainage,\u00a0the\u00a0lesser\u00a0amount"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "The Blue Mountains",
+    "area": "Grey",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NO. 2002 \u2013 78",
+    "sa_link": "https://www.thebluemountains.ca/sites/default/files/2021-09/Fill-By-law-2002-78-Office-Consolidation.pdf",
+    "bf_bylaw": "By-law 2025-40 (Schedule A, CPI-indexed Jan 1)",
+    "bf_link": "https://www.thebluemountains.ca/sites/default/files/2025-07/2025-40%20Building%20By-law%20-%20Schedule%20A.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_4p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "ADMINISTRATION, FEES AND SECURITY DEPOSITS",
+          "$100.00 except that no fee shall apply where the permit is issued in conjunction",
+          "security deposit in the amount of $3,000.00 must be provided so as to ensure",
+          "(d) Prior to the release of the security deposit referred to in Section 4.(c) of this By\u00ad",
+          "liable for, and shall bear all costs for repairing any such damage and the security",
+          "Plan that has been registered, the security deposit to be provided to the Town",
+          "$3,000.00",
+          "$1,500.00",
+          "$500.00"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Dysart et al",
+    "area": "Haliburton",
+    "sa_ex": "No",
+    "sa_bylaw": "By-law No. 2023-101 (Site Alteration By-law)",
+    "sa_link": "https://www.dysartetal.ca/media/a3sa4f4h/by-law-2023-101-site-alteration-by-law.pdf",
+    "bf_bylaw": "Building By-law 2025-106 (Schedule A, Eff. Jan 1, 2026)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/dysartetal-ca/media/lbtikxdg/building-by-law-25-106.pdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "pdf_6p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 6,
+        "lines": [
+          "$700",
+          "$700",
+          "$700",
+          "$700",
+          "$700",
+          "$500",
+          "$700"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Halton Hills",
+    "area": "Halton",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2025-0009 (Site Alteration By-law)",
+    "sa_link": "https://www.haltonhills.ca/getContentAsset/d94929ba-06b3-4dbe-845e-cb3cba072f22/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/BY-LAW-NO-2025-0009.pdf?language=en",
+    "bf_bylaw": "2026 Building Services Fees (BLDG-2026, Part C)",
+    "bf_link": "https://www.haltonhills.ca/getContentAsset/6d4d9b6b-19b6-48b5-8c48-78dc967f5fba/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/Halton-Hills-Building-Permit-Fees.pdf?language=en",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_43p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "\u201cAgricultural operation\u201d means property designated as an agricultural zone",
+          "predominant use is for agricultural purposes that are used by a farming business"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "(5000) or more cubic metres of fill or a site alteration that the Director deems to",
+          "\u201cNormal Farm Practice\u201d means a practice, as defined in the Farming and Food",
+          "as part of an agricultural operation that:"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "standards as established and followed by similar agricultural operations"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "thousand (5000) cubic metres of fill;",
+          "\u201cUser Fees By-law\u201d means the Town By-law, adopted from time to time, for"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "surrounding environment, Town infrastructure and normal farm"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "11.1  Where a security deposit is required in accordance with this By-law it shall be:"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "(b) in the form of a certified cheque when the amount of the security required is",
+          "under five thousand dollars, and in the form of an irrevocable letter of credit",
+          "certified cheque when the amount of the security required is five thousand or",
+          "(e) in the case of an irrevocable letter of credit or a renewal thereof, contain a",
+          "Town may draw on the current letter of credit if the registered owner of the",
+          "the Town may draw on the current letter of credit if the authorized work"
+        ]
+      },
+      {
+        "page": 15,
+        "lines": [
+          "the security provided to pay the costs incurred by the Town for any work",
+          "11.7 In the event the Town receives notice that a letter of credit is expiring and will not",
+          "thirty (30) days, the Town may draw on the letter of credit at the discretion of the"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Milton",
+    "area": "Halton",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 094-2022 (Site Alteration By-law)",
+    "sa_link": "https://media-003-ca.cdn.govstack.com/milton-ca/media/oxylodwo/site-alteration-by-law-094-2022.pdf",
+    "bf_bylaw": "Building User Fees By-law No. 081-2022 (2026 Schedule A Column)",
+    "bf_link": "https://www.milton.ca/media/bramdyzr/081-2022-building-user-fees-by-law.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_41p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "fill, the degradation of agricultural lands, interference and damage to watercourses,"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "\u201cagricultural operation\u201d means an agricultural, aquacultural, horticultural or"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "\u201cnormal farm practice\u201d means a practice carried out as part of an agricultural",
+          "and standards as established and followed by similar agricultural operations"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "1.43. \u201csecurity\u201d or \u201csecurities\u201d means a financial security in a form and amount to be"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "1.56. \u201cUser Fee By-Law\u201d means the Town by-law or by-laws setting out fees for use of",
+          "Periodically soaked or wetlands being used for agricultural purposes, which no"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "the removal of topsoil as an incidental part of a normal farm practice taking",
+          "place as part of an agricultural operation, provided that the removal is not"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "A permit is not required on any lot zoned for agricultural use within the Rural Area of",
+          "agricultural operation provided that the approved grade (or existing grade,"
+        ]
+      },
+      {
+        "page": 18,
+        "lines": [
+          "where the site alteration is proposed as part of a normal farm practice,",
+          "proof that the subject land is part of an agricultural operation, including",
+          "alteration is part of a normal farm practice;"
+        ]
+      }
+    ],
+    "fc_status": "pdf_9p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Hamilton, C",
+    "area": "Hamilton",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 19-286 (Site Alteration By-law, amended by 23-068)",
+    "sa_link": "https://www.hamilton.ca/sites/default/files/2022-05/19-286.pdf",
+    "bf_bylaw": "By-law No. 25-008 (amending Building By-law 15-058, Eff. Jan 22, 2025)",
+    "bf_link": "https://www.hamilton.ca/sites/default/files/2025-01/25-008.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_25p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "(d) to promote and protect agricultural resources.",
+          "\u201cagricultural operation\u201d has the same meaning as under the Farming and Food",
+          "Production Protection Act, 1998, which is, for ease of reference, an agricultural,"
+        ]
+      },
+      {
+        "page": 2,
+        "lines": [
+          "\u201cnormal farm practice\u201d has the same meaning as under the Farming and Food",
+          "standards as established and followed by similar agricultural operations under"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "Normal Farm Practices",
+          "incidental part of a normal farm practice including such removal as an incidental part of",
+          "(3) The removal of topsoil as an incidental part of a normal farm practice does not",
+          "Stockpiling for Agricultural or Commercial Operations"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "incidental part of an agricultural or commercial operation undertaken as a permitted use",
+          "the stockpiles are actively in use in the agricultural or commercial operation;",
+          "(b) are removed and the existing grade restored while the agricultural or",
+          "not actively in use in the agricultural or commercial operation; and"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "(i) the site alteration involves a maximum of 500 cubic metres of fill or topsoil,"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "(d) the applicant has provided security required by section 21; and"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "(c) whether the proposed site alteration is part of a normal farm practice;",
+          "(h) any effects on agricultural resources;",
+          "(n) the suitability of the proposed construction site control and security measures;"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "Minor Agricultural Application Requirements",
+          "alteration proposal involving a maximum of 500 cubic metres of fill or topsoil for a site",
+          "where an agricultural operation is carried on and the proposed site alteration is part of a",
+          "normal farm practice, other than as described in subsection 5(2)."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Quinte West",
+    "area": "Hastings",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW N0. 08-30",
+    "sa_link": "https://quintewest.ca/wp-content/uploads/2021/02/Bylaw-08-30-Site-Alteration-By-law.pdf",
+    "bf_bylaw": "By-law 24-154 (2025-2027 Consolidated Fees & Charges, Sched A \u2014 2026 Col)",
+    "bf_link": "https://quintewest.ca/wp-content/uploads/2025/02/24-154-2025-2027-Consolidated-Fees-and-Charges-By-law.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_8p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "\u201cNormal Agricultural Practice\u201d includes sod-farming, greenhouse"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "the volume of such Fill does not exceed 20 cubic metres.",
+          "removed as an incidental part of a Normal Agricultural Practice."
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "involved in the alteration exceeds 50 cubic metres.",
+          "the Permit fee prescribed by the City\u2019s General Fees and Charges"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "security in a form and amount to be determined by the Director to",
+          "(iii) The Director may draw upon the security posted pursuant to paragraph",
+          "posting with the City the required security and where, in the opinion of"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "the original Permit fee, provided that the proposed work has not been"
+        ]
+      }
+    ],
+    "fc_status": "pdf_19p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 17,
+        "lines": [
+          "$450",
+          "$450",
+          "$450",
+          "$500",
+          "$500",
+          "$500",
+          "$500",
+          "$3,000",
+          "$2.20/m | $2.20/m | $2.20/m",
+          "$37",
+          "$37",
+          "$37",
+          "$37",
+          "$550",
+          "$550",
+          "$550",
+          "$550",
+          "$400",
+          "$400",
+          "$400",
+          "$400",
+          "$150",
+          "$150",
+          "$150",
+          "$150",
+          "$425",
+          "$425",
+          "$425",
+          "$425",
+          "$3,90",
+          "$75",
+          "$75",
+          "$75",
+          "$75",
+          "$300",
+          "$300",
+          "$300",
+          "$300",
+          "Up to $250,000 Construction Costs",
+          "Over $250,000 Construction Costs"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ashfield-Colborne-Wawanosh",
+    "area": "Huron",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW NUMBER 28-2023",
+    "sa_link": "https://acwtownship.ca/content/government/by-laws/building-and-property/28-2023-site-alteration-by-law.pdf",
+    "bf_bylaw": "By-law 25-2026 (Consolidated Fee By-law)",
+    "bf_link": "https://acwtownship.ca/content/government/by-laws/treasury/25-2026-consolidated-fees.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_16p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "services and to impose fees and charges for, inter alia, services and activities provided"
+        ]
+      },
+      {
+        "page": 2,
+        "lines": [
+          "\"agricultural lands\" includes all lands designated as an agricultural zone under"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "agricultural lands."
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "the required permit fee;"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "Township's Fees and Charges By-law, such extension to be requested no more",
+          "in accordance with the Township's Fees and Charges By-law."
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "on a first offence, to a fine not less than $250.00 and not more than",
+          "$50,000.00; and",
+          "$1,000.00 and not more than $100,000.00"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "13.1 Where a security deposit is required in accordance with this By-law it shall be:",
+          "in the case of an irrevocable letter of credit or a renewal thereof, contain a"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "13.2 In the event the Township receives notice that a letter of credit is expiring and",
+          "the said thirty (30) days, the Township may draw on the letter of credit at the",
+          "upon the security provided to pay the costs incurred by the Township for any"
+        ]
+      }
+    ],
+    "fc_status": "pdf_15p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 10,
+        "lines": [
+          "$40.00",
+          "$1,893 ($1,838 BM / $55 ACW)",
+          "$1,510.00",
+          "$ 1.75",
+          "$ 35.00",
+          "$ 75.00",
+          "$ 40.00",
+          "$ 45.00",
+          "$ 7.00",
+          "$ 7.00",
+          "$50.00",
+          "$150.00",
+          "$80.00",
+          "$150.00",
+          "SITE ALTERATION PERMIT FEES",
+          "Site Alteration Permit, Plus Drainage Area",
+          "$300.00"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "South Huron",
+    "area": "Huron",
+    "sa_ex": "No",
+    "sa_bylaw": "South Huron Zoning By-law 69-2018 \r\nMUNICIPALITY OF SOUTH HURON ZONING BY-LAW",
+    "sa_link": "https://www.southhuron.ca/government/by-laws-enforcement/",
+    "bf_bylaw": "By-law 77-2025 (2026 Schedule B)",
+    "bf_link": "https://media-001-ca.cdn.govstack.com/southhuron-005-ca/media/veacdi3e/building-plumbing-and-sewage-system-application-fees_schedule-b-bylaw-77-2025.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "pdf_3p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Lambton Shores",
+    "area": "Lambton",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW 27 of 2004",
+    "sa_link": "https://www.lambtonshores.ca/our-government/by-laws/",
+    "bf_bylaw": "By-law No. 80-2025 (2026 Fees & Charges Schedule, Amended July 2026)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/lambtonshores-018-ca/media/pjblcp1i/2026-fees-and-charges-schedule-amended-july-2026.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "pdf_14p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 4,
+        "lines": [
+          "$350 plus $9.00 / $1,000 value",
+          "$100.00",
+          "10.14  Site Alteration Permit Application",
+          "$100.00",
+          "$400 plus calculated permit",
+          "$200 / year",
+          "$125.00",
+          "$225.00",
+          "$275.00",
+          "$300.00",
+          "$100.00",
+          "$500.00",
+          "$150.00",
+          "$75.00",
+          "$150.00",
+          "$200.00",
+          "$400.00",
+          "$500.00",
+          "$300.00",
+          "$600.00",
+          "$250.00",
+          "$150.00",
+          "$250.00",
+          "$500.00",
+          "$75.00",
+          "$750.00",
+          "$500.00",
+          "$ 8.00/hour",
+          "$30.00",
+          "$35.00",
+          "$40.00",
+          "$ 3.00/hour",
+          "$150.00",
+          "$40.00",
+          "$10.00"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "Road Deposit - Heavy Loads or actual value where work exceeds $5,000",
+          "$ 5,000.00 minimum",
+          "Deposit for Work on Municipal R.O.W. (actual value of work exceeds $2,000) $ 2,000.00 minimum",
+          "Site Alteration Permits"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Drummond-North Elmsley",
+    "area": "Lanark",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW 2012-056",
+    "sa_link": "https://www.dnetownship.ca/component/edocman/top-soil-removal-by-law/viewdocument/285?Itemid=0",
+    "bf_bylaw": "By-law No. 2025-050 (Tariff of Fees, Passed Dec 9, 2025, Schedule 'F')",
+    "bf_link": "https://www.dnetownship.ca/images/By-Law_No._2025-050_-_Tariff_of_Fees_By-Law.pdf",
+    "bf_doc_type": "User Fees By-law PDF",
+    "sa_status": "pdf_4p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          ". The applicant shall pay an application fee of$25.00 to cover the cost of processing the"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "cubic metres.",
+          "agricultural practice including such removal as an incidental part of sod-fatming,",
+          "fine of not more th~ $1,000.00 for each day upon which the breach continued."
+        ]
+      }
+    ],
+    "fc_status": "pdf_9p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Gananoque",
+    "area": "Leeds and Grenville",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW 2016-050\r\nRegulate Placing or Dumping of Fill or the Alteration of Grade of Land",
+    "sa_link": "https://s3.ca-central-1.amazonaws.com/gananoque.ca/s3fs-public/by-laws/2016-050 - Regulate Placing or Dumping of Fill or the Alteration of Grade of Land.pdf",
+    "bf_bylaw": "By-law 2025-015 (General Fees & Rates, Consolidated May 20, 2026, Sched 'C')",
+    "bf_link": "https://s3.ca-central-1.amazonaws.com/gananoque.ca/s3fs-public/by-laws/By-law%20No.%202025-015-Establish%20a%20General%20Fees%20&%20Rates%20By-law-CONSOLIDATED-20May2026.pdf",
+    "bf_doc_type": "User Fees By-law PDF",
+    "sa_status": "pdf_16p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "agricultural practice including such removal as an incidental part of so-farming,"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "fill is dumped or placed on lands zoned \"Prime Agricultural or Rural\"",
+          "a commonly accepted agricultural practice;"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "b) the applicable permit fee in accordance with Schedule \"L\" ofthe General Rates",
+          "c) a security deposit in the form of cash, certified cheque or irrevocable bank",
+          "letter of credit in an amount approved by the Director which may be drawn",
+          "security deposit or the remaining amount of any reduced security deposit."
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "proposed permit holder posting with the Town, the security, in accordance with"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "payment of the original permit fee, failing which the Town shall remedy any"
+        ]
+      }
+    ],
+    "fc_status": "pdf_24p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "Fees for Landfill Disposal Site",
+          "Fees for Placing or Dumping of Fill"
+        ]
+      },
+      {
+        "page": 20,
+        "lines": [
+          "Schedule \u2018L\u2019 \u2013 Fees for Placing and Dumping of Fill",
+          "The following shall be paid to the Town at the time of Application for a Fill Permit:",
+          "1.  Fill / Alteration of Grade on Property",
+          "$550.00 plus $275.00 per hectare or part",
+          "hectare (Overall maximum fee of $1,000.00)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Loyalist",
+    "area": "Lennox and Addington",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-Law 2003-22",
+    "sa_link": "https://loyalist.civicweb.net/filepro/documents/44850/?preview=45382",
+    "bf_bylaw": "Farm Buildings Permit Information Guide (Aug 2026 \u2014 2026 Fee Schedule)",
+    "bf_link": "https://www.loyalist.ca/media/ce5nrgwl/building-permit-info-guide-farm-buildings-aug-2026.pdf",
+    "bf_doc_type": "Building Guide & Fee PDF",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Central Manitoulin",
+    "area": "Manitoulin",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law 2008-04 (Topsoil Preservation",
+    "sa_link": "https://www.centralmanitoulin.ca/media/tkedcu2u/2008-04_topsoil_preservation_by-law_with_application_attached_0.pdf",
+    "bf_bylaw": null,
+    "bf_link": null,
+    "bf_doc_type": null,
+    "sa_status": "pdf_10p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "incidental part of a normal agricultural practice including such removal as an incidental part of sod-",
+          "normal agricultural practise does not include the removal of topsoil for sale, exchange or other"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "complied with within 3 days of the delivery order, the Municipality may draw on the letter of credit"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "The fee for a Topsoil Removal permit shall be $100.00 per hectare.",
+          "The financial guarantee shall be in the form of either a letter of credit issued by an accredited financial"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "(c) Any soil or dirt storage piles containing more than one hundred (100) cubic metres of material"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Georgian Bay",
+    "area": "Muskoka",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2014-72 (amended by 2017-65 & 2024-039)",
+    "sa_link": "https://georgianbay.civicweb.net/filepro/document/122141/2014-072%20To%20prohibit%20and%20regulate%20the%20placing%20or%20dumping%20or%20removal%20of%20fill%20in%20areas%20of%20the%20Township%20of%20Georgian%20Bay.pdf",
+    "bf_bylaw": "By-law 2025-083 (2026 Fees & Charges, Appendix K \u2014 Building)",
+    "bf_link": "https://georgianbay.civicweb.net/filepro/document/240595/2025-083%20-%20Fees%20and%20Charges.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_11p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 6,
+        "lines": [
+          "agricultural"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "fine of $500 and",
+          "$10,000;",
+          "$1,000",
+          "$25,000",
+          "fine of $2,500",
+          "$4,000",
+          "$100,000"
+        ]
+      }
+    ],
+    "fc_status": "pdf_42p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Gravenhurst",
+    "area": "Muskoka",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW 2014-27",
+    "sa_link": "https://gravenhurst.civicweb.net/document/34350/",
+    "bf_bylaw": "2026 User Fees By-law \u2014 Building Schedule (Eff. Jan 1, 2026)",
+    "bf_link": "https://media-001-ca.cdn.govstack.com/gravenhurst-005-ca/media/ckvj3anl/2026-user-fees-building.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_13p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 8,
+        "lines": [
+          "d) On first conviction, to a fine of not more than $ 10,000.00; and",
+          "e) Where the Person convicted is a corporation, the maximum fines are $ 50,000.00 for a",
+          "first conviction and $ 100,000.00 for any subsequent conviction(s)."
+        ]
+      }
+    ],
+    "fc_status": "pdf_3p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Muskoka Lakes",
+    "area": "Muskoka",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law 2022-108 (Consolidated Nov 2025)",
+    "sa_link": "https://muskokalakes.civicweb.net/document/172774",
+    "bf_bylaw": "By-law 2025-136 (2026 Fees & Charges, Schedule H \u2014 Building, Eff. Jan 1, 2026)",
+    "bf_link": "https://muskokalakes.civicweb.net/filepro/document/191477/FeesandChargesBy-law2025-136.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_17p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 5,
+        "lines": [
+          "(h) the removal of Soil as incidental part of a normal agricultural practice including"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "The application fee has not been paid;"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "Any Financial Assurance in the form of a letter of credit shall contain a",
+          "Director may draw on the letter of credit to render it as cash security.",
+          "original Application Fee, provided that the proposed work which was the subject"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "set out in the Township of Muskoka Lakes Fees and Charges By-law."
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "minimum fine shall not exceed $500 and a maximum fine shall not exceed",
+          "$100,000 exclusive of costs under the provisions of the Municipal Act, 2001, S.O."
+        ]
+      }
+    ],
+    "fc_status": "pdf_22p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 10,
+        "lines": [
+          "Per Application - Ontario Farmer",
+          "$1 per foot (minimum",
+          "$15)",
+          "$20 per foot (minimum",
+          "$400.00)",
+          "$50 per foot (minimum",
+          "$1,200.00)",
+          "Site Alteration By-law",
+          "Site Alteration Permit Application Fee",
+          "Renewal of Site Alteration Permit"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lincoln",
+    "area": "Niagara",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2024-50 (Site Alteration & Tree Removal By-law)",
+    "sa_link": "https://www.lincoln.ca/media/10524",
+    "bf_bylaw": "By-law No. 2025-61 (2026 Fees & Charges, Schedule A)",
+    "bf_link": "https://www.lincoln.ca/sites/default/files/2025-12/2025-61%202026%20Fees%20%26%20Charges.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_21p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 4,
+        "lines": [
+          "removed or dumped on any one lot does not exceed 8 cubic metres for each"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "Trees that are removed as part of normal farm practices."
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "Security in an amount determined by the Director under this by-law,",
+          "and the execution of a security agreement by the applicant and the"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "cordance with the Town\u2019s Fees and Charges By-law, as amended.",
+          "The application fees have not been paid;"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "Security",
+          "security in a specified form and to require the entering into of an agreement,",
+          "in the form acceptable to the Director, with the Town to provide security for"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "quire payment of one-half of the original permit fee and submission of revised"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "any security previously provided by the original permit holder pursuant",
+          "half of the original permit fee."
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "require payment of one-half of the original permit fee and submission of re-",
+          "any security previously provided by the original permit holder pursuant",
+          "half of the original permit fee."
+        ]
+      }
+    ],
+    "fc_status": "pdf_71p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 44,
+        "lines": [
+          "SITE ALTERATION PERMIT CLASS 1 (FILL/ALTERATION)",
+          "Property  0.4 Hectares Or Less",
+          "Property Greater Than 0.4 Hectares",
+          "Fill Area Fee",
+          "hectare & year",
+          "Fill Permit",
+          "- 10% of work value up to $250",
+          "Fill Permit Inspection Flat Fee",
+          "SITE ALTERATION PERMIT CLASS 2 (TREES)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Niagara Falls",
+    "area": "Niagara",
+    "sa_ex": "No",
+    "sa_bylaw": "By- law No. 2015 - 08",
+    "sa_link": "https://niagarafalls.ca/city-government/forms-licences-and-permits/site-alteration-permits/",
+    "bf_bylaw": "2026 Schedule of Fees (Effective Jan 1, 2026 \u2014 Live Webpage)",
+    "bf_link": "https://niagarafalls.ca/city-government/budget-and-finances/schedule-of-fees/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Port Colborne",
+    "area": "Niagara",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NO. 5528-125-10",
+    "sa_link": "https://www.portcolborne.ca/en/business-and-development/resources/Documents/Planning/By-law%205528%20125%2010.pdf",
+    "bf_bylaw": "2026 User Fees & Charges (Report 2025-165, Schedule O)",
+    "bf_link": "https://www.portcolborne.ca/media/file/report-2025-165-2026-proposed-user-fees-charges",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "http_404",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "pdf_51p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 9,
+        "lines": [
+          "$40.00/event",
+          "$42.00/event",
+          "$70.00/event",
+          "$73.00/event",
+          "$80.00 per hour, plus",
+          "$84.00 per hour, plus",
+          "per cubic metre charge",
+          "minimum 5 cubic metres per cubic metre charge",
+          "$70.00/event",
+          "$73.00/event",
+          "$135.00/event",
+          "hour minimum $525.00",
+          "$142.00/event",
+          "hour minimum $568.00",
+          "$70.00/event",
+          "$73.00/event",
+          "$135.00/event",
+          "hour minimum $525.00",
+          "$142.00/event",
+          "hour minimum $568.00",
+          "$80.00/event",
+          "$84.00/event"
+        ]
+      },
+      {
+        "page": 41,
+        "lines": [
+          "$385.00",
+          "$405.00",
+          "$110.00",
+          "$125.00",
+          "$110.00",
+          "$125.00",
+          "$4,200 (Water or",
+          "Wastewater Only) $7,500",
+          "$4,410 (Water or Wastewater",
+          "Only) $7,875 (Water AND",
+          "$2,600 (Water or",
+          "Wastewater Only) $5,000",
+          "$2,730 (Water or Wastewater",
+          "Only) $5,250 (Water AND",
+          "Site Alteration Permit Inspections**",
+          "Site Alteration Permit (< 1,000m3):",
+          "- 0.1 hectares or less/maximum of 10m3",
+          "- > 0.1 to 0.2 hectares/maximum of 50m3",
+          "$550.00",
+          "$580.00",
+          "- > 0.2 to 0.5 hectares/maximum of 100m3",
+          "- > 0.5 hectares or larger/maximum of 500m3",
+          "- > 500m3 but less than 1,000m3",
+          "Site Alteration Permit (> 1,000m3):",
+          "Permit application fee to be applied where the fill being removed or placed is",
+          "$1,100.00",
+          "$1,155.00",
+          "greater than 1,000m3.",
+          "Site Alteration Permit Renewal/Extension (within limits):",
+          "the expiration of the Site Alteration Permit issued.",
+          "$550.00",
+          "$580.00",
+          "months prior to the expiration of, the Site Alteration Permit issued is",
+          "Site Alteration Permit Renewal/Extension (exceeded limits):",
+          "Fee to be applied when a Site Alteration Permit (< 1,000m3) permit has been",
+          "expiration of the Site Alteration Permit issued.",
+          "$820.00",
+          "$860.00",
+          "months prior to the expiration of, the Site Alteration Permit issued is"
+        ]
+      },
+      {
+        "page": 42,
+        "lines": [
+          "Post Site Alteration Permit Issuance Reviews:",
+          "Engineering or zoning review or other changes after Site Alteration Permit has",
+          "$1,095.00",
+          "$1,150.00",
+          "Haul route inspections prior to, during and after issuance of a Site Alteration",
+          "$110.00",
+          "$115.00",
+          "Fees to be applied for any Site Alteration Permit application which has been",
+          "Site Alteration Violation Investigation:",
+          "undertaken for which a Site Alteration Permit is required but not obtained. This",
+          "* A $1000.00 security deposit is required. The funds will be returned after final inspection if all works have been completed to the satisfaction",
+          "peer review. The cost of the peer review shall be paid for by the applicant."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Welland",
+    "area": "Niagara",
+    "sa_ex": "No",
+    "sa_bylaw": "BY -LAW NUMBER 2010- 81",
+    "sa_link": "https://media-003-ca.cdn.govstack.com/welland-ca/media/cubielq5/lot-grading-and-drainage-for-subdivisions.pdf",
+    "bf_bylaw": "2026 Building Permit Fees (Live Official Webpage)",
+    "bf_link": "https://www.welland.ca/for-wellanders/property-information/building-or-renovating/building-fees/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "pdf_1p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "West Lincoln",
+    "area": "Niagara",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW 2016-41",
+    "sa_link": "https://media-003-ca.cdn.govstack.com/westlincoln-002-ca/media/golc420f/by-law-2016-41-consolidated-site-alteration-by-law-2017-81-2018-80-2019-68-2020-80-2021-92-2022-84.pdf",
+    "bf_bylaw": "2026 Consolidated Schedule of Fees & Charges (Schedule A \u2014 Final)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/westlincoln-002-ca/media/v5ijx5b0/schedule-a-consolidated-schedule-of-fees-and-charges-2026-final.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_21p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "a) \u201cAgricultural Lands\u201d includes,",
+          "(i) land upon which agriculture is a permitted use pursuant to the applicable zoning by-",
+          "(ii) land which is being used for agriculture at the time of application of a Permit;",
+          "k) \u201cNormal Agricultural Practices\u201d means any activity performed on private lands by an",
+          "owner or the owner\u2019s agent that is considered by the Ministry of Agriculture, Food and"
+        ]
+      },
+      {
+        "page": 2,
+        "lines": [
+          "p) \u201cRoad Damage Deposit\u201d means security provided to cover the cost of repairing",
+          "q)  \u201cSecurity\u201d means security to ensure fulfillment of the terms of a Permit or to cover the"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "cubic metres on a Lot within any one year period, for improved",
+          "agricultural compatibility on agricultural lands or accessory to the",
+          "on a Lot for improving the soil capability for agricultural purposes on",
+          "Agricultural Lands as part of Normal Farm Practice; not exceeding"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "c) A Road Damage Deposit not exceeding $5,000.00;"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "result in maintaining or improving the overall agricultural capability of the",
+          "Site or is incidental to a Normal Farm Practice; or",
+          "(1000) cubic metres in which case the approval of Council will be required.",
+          "one thousand (1000) cubic metres within any one year period, the Permit for such Site",
+          "a Permit for a Site Alteration involving in excess of one thousand (1000) cubic metres of",
+          "Schedule \u201cC\u201d to this By-law which may include a requirement to post additional Security.",
+          "(1000) cubic metres, the Director shall:"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "l) Provide Security to secure the maintenance of the roads that are used by trucks"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "32. The Township may draw on a Security in order to remedy any breach of the provisions",
+          "36. Should a Permit expire, the Permit holder is not entitled to a refund of any Permit fees",
+          "payment of Permit fees, provided that the previously permitted work has not been"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "spent in excess of any Security applied to correct the contravention and the amount shall"
+        ]
+      }
+    ],
+    "fc_status": "pdf_29p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 20,
+        "lines": [
+          "$13,782.00",
+          "$14,472.00",
+          "$690.00",
+          "$9,394.00",
+          "$9,864.00",
+          "$470.00",
+          "$2,029.00",
+          "$2,131.00",
+          "$102.00",
+          "$9,340.00",
+          "$9,808.00",
+          "$468.00",
+          "$9,340.00",
+          "$6,000.00",
+          "-$3,340.00",
+          "$3,771.00",
+          "$5,000.00",
+          "$1,229.00",
+          "$3,771.00",
+          "$3,000.00",
+          "-$771.00",
+          "$3,771.00",
+          "$3,960.00",
+          "$189.00",
+          "$4,014.00",
+          "$2,000.00",
+          "-$2,014.00",
+          "$1,644.00",
+          "$1,727.00",
+          "$83.00",
+          "$1,200.00",
+          "$1,260.00",
+          "$60.00",
+          "$525.00",
+          "$552.00",
+          "$27.00",
+          "$2,327.00",
+          "$2,444.00",
+          "$117.00",
+          "$1,875.00"
+        ]
+      },
+      {
+        "page": 21,
+        "lines": [
+          "SITE ALTERATION PERMIT (CONTINUED)",
+          "$1,137.00",
+          "$1,194.00",
+          "$57.00",
+          "$1,137.00 +",
+          "$1,000.00/",
+          "$1,200.00",
+          "Security deposit, non-interest bearing",
+          "Total cost of services less than $1,000",
+          "$250.00",
+          "$250.00",
+          "$0.00",
+          "Total cost of services less than $5,000",
+          "$500.00",
+          "$500.00",
+          "$0.00",
+          "Total cost of services less than $20,000",
+          "$2,000.00",
+          "$2,000.00",
+          "$0.00",
+          "Total cost of services less than $30,000",
+          "$3,000.00",
+          "$3,000.00",
+          "$0.00",
+          "Total cost of services less than $60,000",
+          "$6,000.00",
+          "$6,000.00",
+          "$0.00",
+          "Total cost of services less than $75,000",
+          "$7,500.00",
+          "$7,500.00",
+          "$0.00",
+          "Total cost of services less than $100,000",
+          "$10,000.00",
+          "$10,000.00",
+          "$0.00",
+          "Total cost of services between $100,000-$500,000",
+          "(Minimum of $10,000)",
+          "$5,000.00 +",
+          ">$100,000"
+        ]
+      },
+      {
+        "page": 28,
+        "lines": [
+          "Consumptive Rate (per cubic metre)",
+          "$1.81",
+          "$1.99",
+          "$0.18",
+          "$50.87",
+          "$55.96",
+          "$5.09",
+          "$50.87",
+          "$55.96",
+          "$5.09",
+          "$127.16",
+          "$139.88",
+          "$12.72",
+          "$190.73",
+          "$254.32",
+          "$279.75",
+          "$25.43",
+          "$406.89",
+          "$447.58",
+          "$40.69",
+          "$813.79",
+          "$895.17",
+          "$81.38",
+          "$1,271.55",
+          "$1,398.71",
+          "$127.16",
+          "$2,543.08",
+          "$2,797.39",
+          "$254.31",
+          "$4,068.93",
+          "$4,475.82",
+          "$406.89",
+          "Consumptive Rate (per cubic metre)",
+          "$2.09",
+          "$2.28",
+          "$0.19",
+          "$117.26",
+          "$127.81",
+          "$10.55",
+          "$117.26"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Alnwick-Haldimand",
+    "area": "Northumberland",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 46-2012 (Fill / Site Alteration By-law)",
+    "sa_link": "https://www.ahtwp.ca/s/Fill-By-law-46-2012.pdf",
+    "bf_bylaw": "By-law 2026-29 (Amending 90-2025, Schedule F \u2014 Building Fees)",
+    "bf_link": "https://ahtwp.squarespace.com/by-laws",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_10p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "non_pdf_text/html;charset=utf-8",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Brighton",
+    "area": "Northumberland",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-Law 114-2016",
+    "sa_link": "https://brighton.civicweb.net/document/119422",
+    "bf_bylaw": "2026 Fees & Charges By-law (Schedule G \u2014 Building Services)",
+    "bf_link": "https://brighton.civicweb.net/document/180906/",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_13p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "\u201cNormal Agricultural Practice\u201d includes sod-farming, greenhouse operations"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "does not exceed 200 cubic metres; and",
+          "exceed 200 cubic metres in any consecutive 12 month period.",
+          "removed or placed as an incidental part of a bona fide Normal Agricultural"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "(b) The Permit fee prescribed by the Municipality from time to time as",
+          "contained in the annual fees and charges by-law;"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "security in a form and amount to be determined by the Municipality to",
+          "5.6 The Municipality may draw upon the security posted pursuant to paragraph"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "and this By-law, posting with the Municipality the required security and",
+          "Municipality accompanied by a payment of 50% of the original permit fee,"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "Number of cubic metres of fill",
+          "approximately 10 cubic metres)",
+          "20 \u2013 100 cubic metres in",
+          "100 \u2013 1000 cubic metres in volume",
+          "More than 1000 cubic metres in"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "Applications cannot be process until the Permit Application Fee is paid.",
+          "A security in the form of a certified cheque for an amount to be"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "$750.00",
+          "$750.00",
+          "$800.00",
+          "$800.00",
+          "$500.00",
+          "$500.00",
+          "$950.00",
+          "$975.00",
+          "$975.00",
+          "$975.00"
+        ]
+      }
+    ],
+    "fc_status": "pdf_6p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Cobourg",
+    "area": "Northumberland",
+    "sa_ex": "No",
+    "sa_bylaw": "BY.LAW NUMBER 035-2012",
+    "sa_link": "https://www.cobourg.ca/home-property/building-and-renovating/engineering-and-lot-grading/",
+    "bf_bylaw": "By-law 103-2015 (2018 Building Fee Schedule \u2014 Current Link in 064-2025)",
+    "bf_link": "https://www.cobourg.ca/media/he2j3g55/2018_building-permit-fee-schedule.docx",
+    "bf_doc_type": "Building Fee Schedule DOCX",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Cramahe",
+    "area": "Northumberland",
+    "sa_ex": "No",
+    "sa_bylaw": "By-law 2017-18",
+    "sa_link": "https://www.cramahe.ca/municipal-government/by-laws/",
+    "bf_bylaw": "Building By-law 2025-67 (Schedule B \u2014 Building Permit Fees)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/cramahe-018-ca/media/zahbhwnc/2025-67-building-by-law-with-schedules.pdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Blandford-Blenheim",
+    "area": "Oxford",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW NUMBER 1915-2015",
+    "sa_link": "https://www.blandfordblenheim.ca/media/tj5pllwm/1915-2015regulatefillcounciljuly82015.pdf",
+    "bf_bylaw": "2025 Fees & Charges By-law (Schedule J)",
+    "bf_link": "https://www.blandfordblenheim.ca/media/z3vb23vw/combined.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_15p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "than 60 cubic metres of imported Fill per year and does not"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "the placement of less than 500 cubic metres of Fill per year on",
+          "agriculturally zones land that is greater than 2 hectares, provided",
+          "This by-law does not apply to normal agricultural practices including the",
+          "agricultural crops or to the removal of topsoil as an incidental part of a",
+          "normal agricultural practice including such removal as an incidental part of",
+          "shall not be considered as an incidental part of a normal agricultural"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "exceeding 1,000 cubic metres:",
+          "of credit or other such security deemed appropriate in the amount",
+          "(ii) $5,000.00; and,",
+          "the security shall be released after a final inspection by the",
+          "Holder to provide the Township with additional security, from time to time,"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "the security, if any, to the extent necessary to complete or correct any"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "cannot be met, providing that the waiver of those requirements"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "a minimum administration fee of $80.00, and both the expense and the fee",
+          "applicant in addition to the regular application fee."
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "$50,000 and $100,000, respectively."
+        ]
+      }
+    ],
+    "fc_status": "pdf_19p",
+    "fc_has_dollar": false,
+    "fc_hits": [
+      {
+        "page": 15,
+        "lines": [
+          "Site Alteration Application for area less than 2 ha",
+          "Site Alteration Application for area equal to 2 ha",
+          "Site Alteration Application for each ha beyond 2 ha",
+          "First conviction in contravention of Site Alteration By-law (person)",
+          "Subsequent conviction in contravention of Site Alteration By-law (person)",
+          "first conviction in contravention of Site Alteration By-law (corporation)",
+          "subsequent conviction in contravention of Site Alteration By-law (corporation)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "South-West Oxford",
+    "area": "Oxford",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NO. 25-2005",
+    "sa_link": "https://www.swox.org/township-services/by-laws-and-policies/",
+    "bf_bylaw": "By-law 67-2022 (Building Permit & Inspection Fees)",
+    "bf_link": "https://www.swox.org/media/nh4hq2pq/67-2022-to-amend-building-permit-and-inspection-fees.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Ryerson",
+    "area": "Parry Sound",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW NO. 11-12",
+    "sa_link": "https://www.ryersontownship.ca/content/town-hall/bylaws/fill-by-law-11-12.pdf",
+    "bf_bylaw": null,
+    "bf_link": null,
+    "bf_doc_type": null,
+    "sa_status": "pdf_3p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "agricultural practices; or"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Seguin",
+    "area": "Parry Sound",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2024-007",
+    "sa_link": "https://seguin-media-378010997338.s3.ca-central-1.amazonaws.com/s3fs-public/2026-02/Site-Alteration-Bylaw-2024-007-Set-Fines.pdf?VersionId=Fq7HFwcNnecEeUrwSTJz4VIPO7FuEPrJ",
+    "bf_bylaw": null,
+    "bf_link": null,
+    "bf_doc_type": null,
+    "sa_status": "pdf_30p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "\u201cFinancial Assurance\u201d means security in the form of cash, certified cheque, bank draft or letter"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "the removal of Soil as an incidental part of a normal agricultural practice"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "Township of Seguin Fees and Charges By-law;"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "the application fee has been paid;"
+        ]
+      },
+      {
+        "page": 17,
+        "lines": [
+          "Fees and Charges By-law."
+        ]
+      },
+      {
+        "page": 18,
+        "lines": [
+          "and is liable on conviction to a penalty where the minimum fine shall not exceed $500.00"
+        ]
+      },
+      {
+        "page": 19,
+        "lines": [
+          "the maximum amount of the special fine may exceed $100000.00."
+        ]
+      },
+      {
+        "page": 22,
+        "lines": [
+          "and a general comprehensive liability of no less than $5,000,000."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "The Archipelago",
+    "area": "Parry Sound",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2025-04 (Site Alteration By-law)",
+    "sa_link": "https://thearchipelago.on.ca/uploads/dm/61577/Site_Alteration_Bylaw",
+    "bf_bylaw": null,
+    "bf_link": null,
+    "bf_doc_type": null,
+    "sa_status": "pdf_15p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Mississauga",
+    "area": "Peel",
+    "sa_ex": "No",
+    "sa_bylaw": "By-law 0172-2020 (Lot Grading & Municipal Services Protection, amended through 0159-2025)",
+    "sa_link": "https://www.mississauga.ca/wp-content/uploads/2025/12/31142110/Lot-Grading-and-Municipal-Services-Protection-By-law-0172-2020.pdf",
+    "bf_bylaw": "Building By-law 0236-2024 (Schedule B \u2014 Eff. Feb 1, 2026 to Jan 31, 2027)",
+    "bf_link": "https://www.mississauga.ca/wp-content/uploads/2025/01/02114829/Building-By-law-0236-2024.pdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "pdf_10p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "\u201cLot Grading Deposit\u201d means a deposit or security as set out in Schedule A of this",
+          "\u201cMunicipal Services Protection Deposit\u201d means a deposit or security as set out in"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "submits all applicable fees and charges as provided for in the City\u2019s current",
+          "User Fees and Charges By-law; and"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "37. The fees and charges payable under this By-law will be subject to Harmonized"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "$1,500.00*",
+          "$750.00*",
+          "$1,500.00*",
+          "$2,000.00*",
+          "$150.00 per meter of frontage*",
+          "$150.00 per meter of frontage*",
+          "$150.00 per meter of frontage*",
+          "$150.00 per meter of frontage*",
+          "$700.00 per meter of frontage*",
+          "$5,000.00*",
+          "$10,000.00*",
+          "$20,000.00 per block*",
+          "$20,000.00*",
+          "$10,000.00*"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "North Perth",
+    "area": "Perth",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NO. 7-2023",
+    "sa_link": "https://www.northperth.ca/media/e3mlvxx4/building-and-site-alteration-by-law.pdf",
+    "bf_bylaw": "2026 Fees & Charges \u2014 Schedule B (eff. Jan 1, 2026)",
+    "bf_link": "https://media-001-ca.cdn.govstack.com/northperth-003-ca/media/3wxna3o2/schedule-b-development-and-protective-services.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_24p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 7,
+        "lines": [
+          "professional engineer and/or architect conduct a peer review for all or part of the"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "Where application is made for a conditional permit, the conditional application fee",
+          "conditional permit the applicable construction permit fee as set out in The",
+          "10(1) of the Act the change of use permit fee listed in The Municipality of North",
+          "of use the appropriate construction permit fee as set out in The Municipality of North"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "The Chief Building Official shall determine permit fees not described or included in",
+          "determine the amount of paid permit fees that may be refunded to the applicant, if",
+          "Subject to subsection 7(1) of the Act, there shall be no refund of permit fees where"
+        ]
+      },
+      {
+        "page": 17,
+        "lines": [
+          "4) Payment of permit fees,"
+        ]
+      },
+      {
+        "page": 18,
+        "lines": [
+          "$640,000.00"
+        ]
+      },
+      {
+        "page": 24,
+        "lines": [
+          "be required, the building permit application fee may be"
+        ]
+      }
+    ],
+    "fc_status": "pdf_14p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 13,
+        "lines": [
+          "$ 160.00",
+          "$ 325.00",
+          "$ 105.00",
+          "$ 0.00",
+          "Site Alteration Permit",
+          "$ 380.82",
+          "Plus Deposit for 3rd Party Review Costs",
+          "$ 5,000.00",
+          "Fees Set in Subdivision Agreement. The sum of $500 is non refundable.  The balance of the lot grading deposit shall be refundable in",
+          "Site Alteration Permit"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Perth East",
+    "area": "Perth",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NUMBER 76-2002",
+    "sa_link": "https://www.pertheast.ca/municipal-services/bylaws-enforcement/",
+    "bf_bylaw": "Schedule E \u2014 2026 Building Permit Fees",
+    "bf_link": "https://www.pertheast.ca/wp-content/uploads/2025/12/Schedule-E-2026-Fees-and-Charges.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "pdf_7p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Stratford",
+    "area": "Perth",
+    "sa_ex": "No",
+    "sa_bylaw": "By-Law No. 102-2022",
+    "sa_link": "https://www.stratford.ca/inside-city-hall/by-laws/",
+    "bf_bylaw": "Building By-law 112-2005 (Consol. Dec 2025 w/ 2026 CPI)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/stratford-ca/media/5y4dw5ht/building-by-law-112-2005-consolidated-to-december-8-2025-and-contains-2026-cpi-increase_aoda.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Cavan Monaghan",
+    "area": "Peterborough",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2020-19",
+    "sa_link": "https://media-003-ca.cdn.govstack.com/cavanmonaghan-018-ca/media/wb2btie2/by-law-no-2020-19-being-a-by-law-to-control-the-dumping-of-fill-a.pdf",
+    "bf_bylaw": "By-law 2024-68 (Schedule A \u2014 User Fees & Charges, Current Published)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/cavanmonaghan-018-ca/media/2yykertb/schedule-a-2025-user-fees-and-charges-by-law-no-2024-68-final.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_26p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "\u201cAgricultural Lands\u201d includes all lands that are used by a farming business registered"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "being used for agricultural purposes and no longer exhibits wetland characteristics,"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "(c) Is rock that is less than 0.1 cubic metres in size, including demolition debris such",
+          "such storage shall not exceed five hundred (500) cubic meters."
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "(I) The removal of topsoil from agricultural lands incidental to a normal agricultural"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "pursuant to the building permit does not exceed five hundred (500) cubic metres;",
+          "cubic meters per 12-month period commencing on January 1st of each year;",
+          "(e) Site alteration involving an amount of soil of less than fifty (50) cubic meters on a",
+          "(f) Replacement of topsoil for restoration of agricultural lands used for normal",
+          "agricultural",
+          "of such topsoil shall not exceed five-hundred (500) cubic meters."
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "is made; Security",
+          "security submitted hereunder is subject to the terms and conditions set out in"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "Site security measures;"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "Section 2.10 of this By-law, the quantity of the fill (expressed in cubic metres), and",
+          "For applications for site alteration that are less than 500 cubic metres, the Municipal"
+        ]
+      }
+    ],
+    "fc_status": "pdf_18p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 11,
+        "lines": [
+          "$1,400.00 each",
+          "$400.00",
+          "$400.00",
+          "$400.00",
+          "Site Alteration & Fill Control",
+          "Fill less than 500 cubic metres",
+          "$500.00 plus $0.24 per",
+          "Fill greater than 500 cubic metres",
+          "$750.00 plus $1.90 per",
+          "Extension of permit for fill less than 500 cu metres",
+          "$250.00",
+          "Extension of permit for fill greater than 500 cu metres",
+          "$375.00",
+          "Security for default of agreement to carry out work or",
+          "other breach of Fill Control By-law, permit conditions and",
+          "$3,000.00 or 100% of",
+          "security as required",
+          "Security for maintenance of the highways that are used",
+          "by the trucks delivering or removing fill"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Peterborough, C",
+    "area": "Peterborough",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 25-108 (Site Alteration By-law)",
+    "sa_link": "https://bylaws.peterborough.ca/bylaws/getFNDoc.do?class_id=20&document_id=14225",
+    "bf_bylaw": "2026 Building Permit Fees Schedule (City of Peterborough Portal)",
+    "bf_link": "https://www.peterborough.ca/business-building-development/planning-building-and-development/building-services-and-permits/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "pdf_8p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "b) the removal of Topsoil as an incidental part of a normal agricultural practice"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "a) $175 for the remainder of the first day on which the contravention occurs; and",
+          "b) $275 for each subsequent day on which the contravention continues.",
+          "a) $500 for the remainder of the first day on which the contravention occurs; and",
+          "b) $750 for each subsequent day on which the contravention continues.",
+          "a) not less than $300 and not more than $10,000;",
+          "b) not less than $400 and not more than $25,000 for a second conviction of the",
+          "c) not less than $500 and not more than $50,000 for a third or subsequent"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Adjala-Tosorontio",
+    "area": "Simcoe",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law 20-47",
+    "sa_link": "https://adjtos.ca/wp-content/uploads/2026/03/By-law-20-47-Site-Alteration-and-Fill-By-law-Consolidated.pdf",
+    "bf_bylaw": "Building By-law 23-43 (Schedule A Part B \u2014 Confirmed Active 2026)",
+    "bf_link": "https://adjtos.ca/wp-content/uploads/2025/09/Building-By-Law-23-43.pdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "pdf_44p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "1.3 \"Agricultural\" shall mean land, buildings or structures used by a farming",
+          "agricultural, shall mean,",
+          "1.4 \u201cAgricultural Berm\u201d shall mean an earthen work or mound of earth of a",
+          "intended to act as a barrier or buffer strip on lands designated as agricultural",
+          "1.6 \"Bona fide farmer\" shall mean the owner or operator of an Agricultural",
+          "1998, Chapter 1, which is located on Agricultural Lands and registered under"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "for the sole purpose of advancing their Agricultural Operation."
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "1.51 \"Security deposit\" shall mean a certified cheque, cash or an irrevocable",
+          "letter of credit in a form acceptable to the Director."
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "a) Any work constituting tillage of land pursuant to normal agricultural",
+          "agricultural practice including such removal as an incidental",
+          "as an incidental part of a normal agricultural practice",
+          "The site alteration does not exceed 100 cubic metres;"
+        ]
+      },
+      {
+        "page": 16,
+        "lines": [
+          "b) Applicable fees as prescribed in the Township's Fees and Charges By-"
+        ]
+      },
+      {
+        "page": 17,
+        "lines": [
+          "b) Applicable fees as prescribed in the Township's Fees and Charges By-"
+        ]
+      },
+      {
+        "page": 19,
+        "lines": [
+          "vii) Site access and security control.",
+          "r) For any application based on an agricultural purpose, an Agricultural",
+          "agricultural operations and the long term viability of the lands for",
+          "agricultural uses;"
+        ]
+      },
+      {
+        "page": 21,
+        "lines": [
+          "Security deposit acceptable to the Director;",
+          "Provide site access and security plans that shall include"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Barrie",
+    "area": "Simcoe",
+    "sa_ex": "No",
+    "sa_bylaw": "By-law 2014-100",
+    "sa_link": "https://www.barrie.ca/media/3973",
+    "bf_bylaw": "Fees By-law 2026-006 (Schedule K \u2014 Building, Eff. May 1, 2026)",
+    "bf_link": "https://www.barrie.ca/Fees-Bylaw_Schedule-K.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_22p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "pdf_3p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Bradford West Gwillimbury",
+    "area": "Simcoe",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2017-33 (Fill & Site Alteration, amended by 2025-15)",
+    "sa_link": "https://www.townofbwg.com/living-in-bwg/by-laws/frequently-requested-by-laws/fill-and-site-alteration-by-law-2017-33/",
+    "bf_bylaw": "Building By-law 2020-40 (as amended by By-law 2026-057, June 16, 2026)",
+    "bf_link": "https://www.townofbwg.com/living-in-bwg/by-laws/frequently-requested-by-laws/building-by-law-2020-40-consolidation/",
+    "bf_doc_type": "Building By-law Consolidation",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Clearview",
+    "area": "Simcoe",
+    "sa_ex": "Partial",
+    "sa_bylaw": "Fill By-law 25-67",
+    "sa_link": "https://www.clearview.ca/media/58574",
+    "bf_bylaw": "By-law 26-50 (2026 Building Fees & Schedules, Schedule B, Eff. Jan 1, 2026)",
+    "bf_link": "https://www.clearview.ca/file/law-26-50-building-fee-and-schedules-2026-feespdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "pdf_27p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 4,
+        "lines": [
+          "\u201cAgricultural\u201d means the use of Property or a building on the Property for an",
+          "agricultural purpose, including, but not limited to, animal husbandry, aquaculture,"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "\u201cNormal Farm Practice\u201d means a practice that,",
+          "standards as established and followed by similar agricultural operations",
+          "generality of the foregoing, the Director may designate a peer review consultant,"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "Appoint a peer review consultant or other engineering, scientific and"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "available as a source of water for agriculture or human consumption."
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "d) Fees and Charges By-law"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "topsoil as an incidental part of a normal agricultural practice including such",
+          "normal agricultural practice does not include:"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "c) Normal Farm Practice;"
+        ]
+      },
+      {
+        "page": 15,
+        "lines": [
+          "When a Permit waiver is provided by the Director in writing.",
+          "The applicable Site Alteration Permit fee as set out in the Township\u2019s Fees"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Collingwood",
+    "area": "Simcoe",
+    "sa_ex": "NOT KNOWN",
+    "sa_bylaw": "Fill By-law 03-103",
+    "sa_link": "https://www.collingwood.ca/media/file/fill-permit-application-accessible-aug2023",
+    "bf_bylaw": "Building By-law 2019-039 (2026 Schedule A \u2014 Building Permit Fees)",
+    "bf_link": "https://www.collingwood.ca/media/file/2019-039-schedule-a2026pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_3p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "4. Provide security in the form of a certified cheque or letter of credit for an amount",
+          "as security for the performance of the work as detailed on the approved plan.",
+          "7. Pay the application fee, as per the Fees & Services By-law, as amended from"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "New Tecumseth",
+    "area": "Simcoe",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2024-116 (Site Alteration and Fill By-law)",
+    "sa_link": "https://www.newtecumseth.ca/wp-content/uploads/2026/05/Appendix-A-Site-Alteration-and-Fill-By-Law-2024-116.pdf",
+    "bf_bylaw": "Building Permit By-law 2026-018 (Schedule A, Eff. Jan 1, 2026)",
+    "bf_link": "https://www.newtecumseth.ca/live-here/services/by-law/",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "pdf_25p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "\"Agriculture and agricultural\" shall mean a use of land, buildings or",
+          "the field of general agriculture, including selling, packaging, treating,",
+          "the Oak Ridges Moraine Area, agriculture, shall mean,"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "any work constituting the tillage of land pursuant to normal agricultural",
+          "the removal of topsoil as an incidental part of a normal agricultural"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "incidental part of a normal agricultural practice does not include",
+          "the site alteration does not exceed 50 cubic metres on",
+          "the site alteration does not exceed 300 cubic metres on"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "replacement of topsoil for agricultural purposes shall comply with the"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "applicable fee and security as set out in Section 13.0 of this By-law;"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "pay the application and security as set out in Section 13.0 of this By\u00ad"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "site access and security control.",
+          "for any application based on an agricultural purpose, an Agricultural",
+          "agricultural operations and the long-term viability of the lands for",
+          "agricultural uses;"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "securities and security deposits acceptable to the Director;",
+          "provide site access and security plans that shall include appropriate"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Orillia",
+    "area": "Simcoe",
+    "sa_ex": "No",
+    "sa_bylaw": "Development\r\nChapter 373 \r\nSite Alteration",
+    "sa_link": "https://www.orillia.ca/build-and-invest/permits-and-inspections/building-permits-and-inspections/building-permits/lot-grading-and-drainage-plans/",
+    "bf_bylaw": "Municipal Code Chapter 830 \u2014 Building (Dec 2025 Consolidation, Sched A)",
+    "bf_link": "https://orillia.civicweb.net/filepro/document/310483/0830%20-%20Building.pdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Penetanguishene",
+    "area": "Simcoe",
+    "sa_ex": "No",
+    "sa_bylaw": "By-law 2012-69",
+    "sa_link": "https://penetanguishene.civicweb.net/filepro/documents/search/?keywords=site%20alteration&location=14938&preview=172728",
+    "bf_bylaw": "2026 Building Permit Fee Table (Town of Penetanguishene)",
+    "bf_link": "https://www.penetanguishene.ca/media/wx5ghzmn/2026-building-fee-table.pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Ramara",
+    "area": "Simcoe",
+    "sa_ex": "No",
+    "sa_bylaw": "BYLAW NUMBER 2O18",
+    "sa_link": "https://ramara.civicweb.net/filepro/documents/37341/?expanded=58088&preview=115562",
+    "bf_bylaw": "By-law 2025.75 (Schedule A of Building By-law 2023.22 \u2014 2026 Fees)",
+    "bf_link": "https://media-003-ca.cdn.govstack.com/ramara-018-ca/media/gjvp1c3v/schedule-a-of-bylaw-202322.pdf",
+    "bf_doc_type": "Building By-law Schedule PDF",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Springwater",
+    "area": "Simcoe",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law 2022- 105",
+    "sa_link": "https://media-003-ca.cdn.govstack.com/springwater-ca/media/vi5f02ve/2022-105-fill-and-site-alteration-by-law-signed.pdf",
+    "bf_bylaw": "2026 Fees & Charges By-law (Schedule A.2 \u2014 Building Permits)",
+    "bf_link": "https://www.springwater.ca/media/i2fjqojm/sch-a2-building-permit.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_22p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "Agricultural Uses\u201d means:"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "Financial Security\u201d means a certified cheque, cash or an irrevocable letter of credit in"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "m) The removal of topsoil as an incidental part of a normal farm practice"
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "to provide Financial Security in a form and amount to be determined by",
+          "mud. The Financial Security may be drawn upon by the Township at its"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "Township to conduct a peer review, quality control/assurance and"
+        ]
+      },
+      {
+        "page": 15,
+        "lines": [
+          "provide Financial Security satisfactory to the Township to be used to"
+        ]
+      },
+      {
+        "page": 21,
+        "lines": [
+          "to a fine of not less than $500.00 and not more than $100,000.00;",
+          "offence continues, the minimum fine shall be $500.00 and the maximum",
+          "offence, the minimum fine shall be $500.00 and the maximum fine shall be"
+        ]
+      }
+    ],
+    "fc_status": "pdf_3p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Tay",
+    "area": "Simcoe",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NO. 98-43",
+    "sa_link": "https://www.tay.ca/media/m1afc4u2/dumping-fill-by-law.pdf",
+    "bf_bylaw": "By-law 2025-11 (Enacted Mar 26, 2025, Schedule A \u2014 User Fees)",
+    "bf_link": "https://www.tay.ca/media/klzoymgl/by-law-no-2025-11-amend-user-fees-and-service-charges.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_8p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "the applicable permit fee calculated in accordance with Schedule"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "original permit fee, provided that the proposed work has not"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "$25.00",
+          "$50.00 plus $25.00 for each hectare of filled lands"
+        ]
+      }
+    ],
+    "fc_status": "pdf_23p",
+    "fc_has_dollar": true,
+    "fc_hits": [
+      {
+        "page": 20,
+        "lines": [
+          "$250.00",
+          "$1,000.00",
+          "$289.00 (1\u201d Perl Meter) \u2013 Prices",
+          "$25.00 (1\u201d Thread Tailpiece)",
+          "$35.00 during office hours.",
+          "$100.00 outside of normal office",
+          "$45.00/m3",
+          "Extra $100.00",
+          "Lot Grading Deposit",
+          "$3,000.00",
+          "$100.00 (minor \u2013 fewer than 5",
+          "$500.00 (major \u2013 greater than 6",
+          "$300.00/year",
+          "Deposit (MSMD)",
+          "Deposits to cover costs of any",
+          "$1,500.00",
+          "$50.00",
+          "$30.00",
+          "Deposit/lateral",
+          "Deposit/lateral",
+          "$200.00",
+          "$200.00",
+          "$3,500.00 (Note: Subject to",
+          "$3,500.00 (Note: Subject to",
+          "$200.00",
+          "Fill Permit",
+          "$50.00 up to one hectare of filled",
+          "lands plus $25.00 for each hectare",
+          "or part thereof of filled lands"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Greater Sudbury",
+    "area": "Sudbury",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW 2009-170\r\namended by BY-LAW 2021-118",
+    "sa_link": "https://www.greatersudbury.ca/sites/sudburyen/assets/content/div_clerks/documents/Regulate_Removal_of_Topsoil_Bylaw_2009-170.pdf",
+    "bf_bylaw": null,
+    "bf_link": null,
+    "bf_doc_type": null,
+    "sa_status": "pdf_34p",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Thunder Bay",
+    "area": "Thunder Bay",
+    "sa_ex": "No",
+    "sa_bylaw": "BY-LAW NUMBER 135 1997",
+    "sa_link": "https://www.thunderbay.ca/news/posts/central-avenue-water-fill-station-temporarily-closing/",
+    "bf_bylaw": null,
+    "bf_link": null,
+    "bf_doc_type": null,
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Kitchener",
+    "area": "Waterloo",
+    "sa_ex": "Partial",
+    "sa_bylaw": "Municipal Code Chapter 633 (By-law 2010-043 \u2014 Fill & Grade)",
+    "sa_link": "https://www.kitchener.ca/media/h3hngvlg/dsd_eng_site_alteration_bylaw.pdf",
+    "bf_bylaw": "2026 Building Permit Fee Schedule",
+    "bf_link": "https://www.kitchener.ca/en/building-and-renovating/building-permit-fees.aspx",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_21p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "Agricultural - defined"
+        ]
+      },
+      {
+        "page": 2,
+        "lines": [
+          "Agricultural practices"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "Financial security - requirement"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "Agricultural - defined",
+          "\u201cagricultural\u201d means the use of land and buildings for apiaries, animal hus\u00ad",
+          "bles and other crops or ornamental plants. Agriculture shall include a farm"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "of any material beneath the surface of agricultural land, including integral in\u00ad"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "Agricultural practices",
+          "dental part of a normal agricultural practice including such removal as an in\u00ad",
+          "dental part of a normal agricultural practice does not include the removal of"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "the application fee has not been paid."
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "Financial security - requirement",
+          "The Director may require the owner to provide financial security in a form"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "North Dumfries",
+    "area": "Waterloo",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW 2612-14",
+    "sa_link": "https://media-002-ca.cdn.govstack.com/northdumfries-015-ca/media/zuzl0qae/consolidated-fill-by-law-2612-14-as-amended-9-consolidated-on-oct-15-2021.pdf",
+    "bf_bylaw": "By-law No. 3609-25 (2026 User Fees & Charges, Schedule B \u2014 Scanned Verified)",
+    "bf_link": "https://www.northdumfries.ca/township-services/fees-and-charges/",
+    "bf_doc_type": "Fees & Charges By-law (Scanned)",
+    "sa_status": "pdf_11p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "g) \u201cFees and Charges By-law\u201d means the by-law passed by Council pursuant",
+          "to section 391 of the Municipal Act, 2001 establishing the fees and charges"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "h) for the removal of Topsoil as an incidental part of a normal agricultural",
+          "i) as part of landscaping that involves less than 60 cubic metres of imported Fill",
+          "j) to place less than 500 cubic metres of Fill per year on agriculturally zoned"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "b) the applicable fees, in accordance with the Fees and Charges By law; and,",
+          "1,000 cubic metres:"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "c) the Applicant shall provide the Township with an irrevocable letter of credit in",
+          "$5,000.00; and,",
+          "d) subject to section 3.5 below, the irrevocable letter of credit shall be released:",
+          "Holder to provide the Township with an additional letter of credit, from time to time,",
+          "where the Chief Building Official determines the sum secured by the letter of credit",
+          "remedy, use and draw upon the irrevocable letter of credit, if any, to the",
+          "(a) if the purpose of the Alteration is to improve the agricultural land use of the land",
+          "and the quantity of the Fill being added is less than 1,000 cubic metres."
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "be met, provided that the waiver of those requirements does not adversely"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "to a minimum fine of Four Hundred and Fifty Dollars ($450.00) and a maximum",
+          "Fifty Thousand Dollars ($50,000.00) for the first offence and One Hundred",
+          "Thousand Dollars ($100,000.00) for a subsequent offence.",
+          "Four Hundred Dollars ($400.00) and the maximum fine shall be Ten Thousand",
+          "Dollars ($10,000.00). The total of all daily fines for the offence is not limited to",
+          "One Hundred Thousand Dollars ($100,000.00)."
+        ]
+      }
+    ],
+    "fc_status": "non_pdf_text/html; charset=utf-8",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Waterloo, C",
+    "area": "Waterloo",
+    "sa_ex": "Partial",
+    "sa_bylaw": "Bylaw Number 2010 - 066",
+    "sa_link": "https://www.waterloo.ca/en/living/site-alteration-bylaw.aspx",
+    "bf_bylaw": "2026 Fees & Charges By-law (Schedule C \u2014 Building Permit Fees)",
+    "bf_link": "https://www.waterloo.ca/building-and-renovating/get-a-building-permit/check-building-permit-timelines-and-fees/",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "non_pdf_text/html; charset=utf-8",
+    "sa_has_dollar": false,
+    "sa_hits": [],
+    "fc_status": "non_pdf_text/html; charset=utf-8",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Woolwich",
+    "area": "Waterloo",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 51-2024",
+    "sa_link": "https://www.woolwich.ca/media/2dcf2g5q/51-2024-a-by-law-to-prohibit-or-regulate-site-alteration.pdf#:~:text=By,law%20is%20for%20convenient",
+    "bf_bylaw": "Building By-law No. 14-2024 (Schedule E, Consolidated Feb 2025 via 09-2025)",
+    "bf_link": "https://www.woolwich.ca/media/gexhpmer/14-2024-building-by-law-feb-2025.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_26p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "impose fees and charges for services and activities provided or done by or on behalf"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "promote and protect Agricultural Operations."
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "\u201cAgricultural Lands\u201d includes all lands that are used by a farming business",
+          "forestry and maple syrup production and are zoned \u201cagricultural\u201d in the",
+          "\u201cAgricultural Operation\u201d has the same meaning as defined under the Farming",
+          "on lands zoned \u201cagricultural\u201d in the Township Zoning By-law;",
+          "greater than ten thousand (10,000) cubic metres of Fill is being placed"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "\u201cSite Alteration \u2013 Agricultural\u201d means any alteration of the Grade",
+          "or Fill to any lands designated for agricultural purposes in the Official Plan or",
+          "zoned for agricultural purposes in the Zoning By-law on which an Agricultural",
+          "land other than Site Alteration Agricultural or Site Alteration Development;"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "the removal of Topsoil as an incidental part of a normal agricultural",
+          "Topsoil as an incidental part of a normal agricultural practice does not",
+          "Agricultural Operation in compliance with the Nutrient Management",
+          "20 cubic metres",
+          "100 cubic metres",
+          "500 cubic metres"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "appoint a peer review consultant or other engineering specific and",
+          "Owners of Agricultural Lands within settlement areas as defined in the"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "submit the Permit fees and security as set out in the Township Fees",
+          "Permit is obtained, all Permit fees shall be double;",
+          "with the Fees and Charges By-law."
+        ]
+      },
+      {
+        "page": 18,
+        "lines": [
+          "set out in the Township Fees and Charges By-law on an appeal for a Permit."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Centre Wellington",
+    "area": "Wellington",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law 2019-25\r\nSite Alteration By-Law",
+    "sa_link": "https://www.centrewellington.ca/media/epuhplpo/19-25.pdf",
+    "bf_bylaw": "By-law 2022-42 (Schedule A; referenced by 2025-87)",
+    "bf_link": "https://www.centrewellington.ca/media/evyjfxxj/2022-building-permit-fee-schedule-a-amendment.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_30p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 1,
+        "lines": [
+          "Whereas sections 9, 11 and 391 of the Act, authorizes a municipality to impose fees and charges"
+        ]
+      },
+      {
+        "page": 2,
+        "lines": [
+          "\u201cAgricultural lands\u201d includes all lands designated as an agricultural zone under the",
+          "agricultural purposes that are used by a farming business registered under the Farm"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "alteration of the existing grade involving more than 1000 cubic metres of fill or where the",
+          "existing grade involving a 1000 cubic metres or less of fill or where the existing grade of the"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "the removal of topsoil from agricultural lands incidental to a normal agricultural"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "does not exceed two hundred (200) cubic metres, and excavation and backfilling",
+          "the placing of fill does not exceed ten (10) cubic metres in any three month"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "the required permit fee;"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "\uf0b7 Site security measures",
+          "the required permit fee;",
+          "provide securities in the amount and in a form of a letter of credit to the satisfaction of"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "extension fee in accordance with the Township\u2019s Fees and Charges By-law in the case of:",
+          "Township\u2019s Fees and Charges By-law."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Erin",
+    "area": "Wellington",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY.LAW NUMBER 16-30\r\nSite Alteration By-Law",
+    "sa_link": "https://www.erin.ca/media/1229/16-30-site-alteration.pdf",
+    "bf_bylaw": "By-law 26-01 (2026 Fees & Charges)",
+    "bf_link": "https://www.erin.ca/media/5542/26-01-fees-and-charges-by-law.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_29p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "\"Agricultural Lands' includes all lands that are used by a farming business"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "fill and the alteration of grade involving more than 1000 cubic metres of fill or",
+          "\"Road Security Deposit\" means financial security deposits as noted in"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "mm) \"security\" means a certified cheque, cash or an irrevocable letter of credit in a",
+          "that is being used for agricultural purposes and no longer exhibits wetland"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "for use as a source of water for agriculture or human consumption on a property with an"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "m) The importation of 200 cubic metres or less of fill onto a property of I acre or",
+          "larger in size or 50 cubic metres or less of fill onto a property of less than 1 acre;",
+          "pursuant\u00eco the buitding permit does not exceed two hundred (200) cubic metres,",
+          "of fill shall not exceed frfty (50) cubic metres per year;"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "z) the removal of topsoil as an incidental part of a normal agricultural practice,",
+          "security in a form and amount to be determined in accordance with"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "for agricultural lands, the application shall be accompanied by agricultural",
+          "potential effects on existing agricultural operations and the long term viability",
+          "of the lands for agricultural use."
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "An application for Large Scale Site Alterations greater than 1000 cubic meters",
+          "21. V/here the calculated site alteration volume is greater than 1000 cubic metres or where"
+        ]
+      }
+    ],
+    "fc_status": "pdf_12p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Guelph",
+    "area": "Wellington",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-Law Number (2016)- 20097",
+    "sa_link": "https://guelph.ca/wp-content/uploads/Site_Alteration_Bylaw.pdf",
+    "bf_bylaw": "By-law 2015-19985 as amended by 2026-21241",
+    "bf_link": "https://guelph.ca/wp-content/uploads/Building-By-law-2015-19985-as-amended-by-2026-21241-AODA.pdf",
+    "bf_doc_type": "Building By-law",
+    "sa_status": "pdf_15p",
+    "sa_has_dollar": true,
+    "sa_hits": [
+      {
+        "page": 3,
+        "lines": [
+          "individual trees outside the City's Natural Heritage System;",
+          "e) security in a form and amount to be determined in accordance with Schedule \"B\""
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "Engineer accompanied by a payment of one-half of the original Permit fee, provided",
+          "b) provide security in a form and amount acceptable to the City Engineer, at which",
+          "time any security previously provided by the original Permit Holder pursuant to"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "1) the removal of Topsoil as an incidental part of a normal agricultural practice,"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "hundred dollars ($500) and not more than One Hundred Thousand Dollars",
+          "($100,000). Every Person who contravenes the provisions of this By-Law or permits"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "The application fee.",
+          "Security in a form and amount acceptable to the City Engineer."
+        ]
+      },
+      {
+        "page": 13,
+        "lines": [
+          "Letter of Credit/Cash Amount: ______ Permit Fee: _____"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "SITE ALTERATION PERMIT FEES",
+          "hundred dollars ($300) plus fifty dollars ($50) per hectare. Fees for future years beyond",
+          "2016 shall be outlined in the City's User Fee By-Law.",
+          "SECURITY FOR SITE ALTERATION MEASURES",
+          "applicant to enter into an agreement with the City to provide security in the form of an",
+          "Irrevocable Standby Letter of Credit or other agreement acceptable to the Director of",
+          "The Irrevocable Standby Letter of Credit or agreement must remain in effect for the full",
+          "duration of the Permit. Any Irrevocable Standby Letter of Credit or agreement and its",
+          "2.2 The Irrevocable Standby Letter of Credit shall contain a clause stating that in the event",
+          "that the City receives notice that an Irrevocable Standby Letter of Credit is expiring and",
+          "City may draw on the current Irrevocable Standby Letter of Credit at the discretion of",
+          "cash security shall belong to the City and not to the Permit Holder.",
+          "City Engineer, he or she shall release the Permit Holder's security."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Guelph-Eramosa",
+    "area": "Wellington",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law Number 57/2024\nSite Alteration By-law",
+    "sa_link": "https://www.get.on.ca/uploads/userfiles/files/By-laws/2024/57-2024%20-%20Site%20Alteration%20By-law.pdf",
+    "bf_bylaw": "By-law 04-2024 (Consolidated Dec 8, 2025)",
+    "bf_link": "https://www.get.on.ca/uploads/userfiles/files/04-2024%20-%20Building%20Fees%20update%20(consolidated%20-%20December%208,%202025).pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_18p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "Appoint a peer review consultant or other engineering, scientific and technical"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "\u201cAgricultural\u201d means a use of land, buildings or structuresfor the growing of"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "\u201cNormal Farm Practice\u201d means a practice that,",
+          "customs and standards as established and followed by similar agricultural"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "available as a source of water for agriculture or human consumption."
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "a normal agricultural practice including such removal as an incidental",
+          "part of a normal agricultural practice does not include the",
+          "Exceptions and Waiver"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "Permit Waiver",
+          "f) When a Permit waiver is provided by the Director in writing."
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "with all applicable fees in accordance with the Township\u2019s Fees and Charges",
+          "Fees and Charges"
+        ]
+      },
+      {
+        "page": 14,
+        "lines": [
+          "Fees and Charges By-law if the only change from the initial Application and"
+        ]
+      }
+    ],
+    "fc_status": "pdf_7p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Minto",
+    "area": "Wellington",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2020-16",
+    "sa_link": "https://minto.nyc3.cdn.digitaloceanspaces.com/By-Laws/Site-Alteration-By-Law.pdf",
+    "bf_bylaw": "2026 Fees & Charges Schedule (eff. Jan 1, 2026)",
+    "bf_link": "https://minto.nyc3.cdn.digitaloceanspaces.com/2026-Fees-and-Charges-Schedule.pdf",
+    "bf_doc_type": "Fees & Charges By-law",
+    "sa_status": "pdf_32p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "\"Agricultural lands\" includes all lands designated as an agricultural zone under",
+          "predominant use is for agricultural purposes that are used by a farming"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "alteration of the existing grade involving a 1OO0 cubic metres or less of fill or"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "(c) the removal of topsoil from agricultural lands incidental to a normal",
+          "agricultural practice including such removal as an incidental part of sod-",
+          "building permit does not exceed two hundred (200) cubic metres, and",
+          "iv) the placing of fill does not exceed ten (10) cubic metres in any"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          ". Site security measures"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "(l) the required permit fee;",
+          "(c) provide securities in the amount and in a form of a letter of credit to the"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "Fees and Charges By-law in the caseof:"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "in accordance with the Town's Fees and Charges By-law."
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "(a) on a first offence, to a fine not less than $250.OO and not more than",
+          "$50,000.00;and",
+          "$1,OO0 and not more than $100,000.00"
+        ]
+      }
+    ],
+    "fc_status": "pdf_3p",
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Aurora",
+    "area": "York",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law Number 6226-19",
+    "sa_link": "https://records.aurora.ca/WebLink/edoc/17807/BYLAW%20-%20Site%20Alteration%20Bylaw%20-%2020191210%20-%20622619.pdf?dbid=0&repo=Public",
+    "bf_bylaw": "By-law 6737-25 (2026 Permit Fee Handout, Schedule G, Eff. Jan 1, 2026)",
+    "bf_link": "https://media-002-ca.cdn.govstack.com/aurora-010-ca/media/qtrlvlvl/permit-fee-handout-2026.pdf",
+    "bf_doc_type": "Building Fee Schedule PDF",
+    "sa_status": "pdf_20p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "\u201cagricultural uses\u201d means:"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "fifty cubic metres (50 m3);",
+          "removal of topsoil as an incidental  part of agricultural use, including such"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "the application permit fee as established in the Town\u2019s Fees and"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "may include the owner posting with the Town the required security and where, in"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "out in the Town\u2019s Fees and Charges By-Law, as it may be amended from time to",
+          "provides a letter of credit and/or a security deposit in accordance with"
+        ]
+      },
+      {
+        "page": 15,
+        "lines": [
+          "11.4 Where a security has been provided to the Town with respect to a permit, the",
+          "draw upon or use such security to recover any costs incurred by the Town",
+          "alteration, draw upon or use such security to recover any costs incurred by"
+        ]
+      },
+      {
+        "page": 16,
+        "lines": [
+          "to a fine of not less than $500.00 and not more than $100,000.00;",
+          "offence continues, the minimum fine shall be $500.00 and the maximum",
+          "offence, the minimum fine shall be $500.00 and the maximum fine shall be",
+          "$10,000.00, despite paragraph (a), the total of all fines for each included"
+        ]
+      },
+      {
+        "page": 17,
+        "lines": [
+          "\"A\"  - Security;"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Georgina",
+    "area": "York",
+    "sa_ex": "Partial",
+    "sa_bylaw": "By-law No. 2026-0060 (REG-1) (Site Alteration By-law)",
+    "sa_link": "https://www.georgina.ca/sites/default/files/2026-07/bylaw-2026-0060-reg-1.pdf",
+    "bf_bylaw": "By-law 2026-0057 (AD-5) (2026 Building Fees, Eff. July 1, 2026)",
+    "bf_link": "https://www.georgina.ca/sites/default/files/2026-07/bylaw-2026-0058-bu-1-to-provide-for-the-administration-and-enforcement-of-the-buildig-code-act-and.pdf",
+    "bf_doc_type": "Building By-law PDF",
+    "sa_status": "pdf_34p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "Schedule A ~ Security Schedule ~ Site Alteration",
+          "~ Security Schedule ~ Lot Grading and Drainage (Residential)"
+        ]
+      },
+      {
+        "page": 3,
+        "lines": [
+          "\"Agricultural Lands\" means all lands that are used by a farming business",
+          "\"Fees and Charges Bylaw\" refers to the bylaw which outlines the charges the"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "\"Normal Agricultural Practice\" includes sod~farming, greenhouse operations"
+        ]
+      },
+      {
+        "page": 5,
+        "lines": [
+          "\"Security\" or \"Security Deposit\" means an amount given as collateral in the",
+          "form of cash, certified cheque, or Letter of Credit to ensure the fulfiliment of"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "that is being used for agricultural purposes and no longer exhibits wetland"
+        ]
+      },
+      {
+        "page": 8,
+        "lines": [
+          "such storage shall not exceed one thousand (1,000) cubic metres."
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "The removal of Topsoil ffrom Agricultural Lands incidental to a Normal",
+          "Agricultural Practice including such removal as an incidental part of sod~"
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "exceed twenty (20) cubic metres per year;",
+          "twenty (20) cubic metres per year;",
+          "Replacement of Topsoil for restoration of Agricultural Lands used for Normal",
+          "Agricultural Practices as an incidental part of sod~farming, greenhouse",
+          "Topsoil shall not exceed one thousand (1,000) cubic metres."
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  },
+  {
+    "name": "Markham",
+    "area": "York",
+    "sa_ex": "Partial",
+    "sa_bylaw": "BY-LAW 2011-232",
+    "sa_link": "https://www.markham.ca/sites/default/files/2024-07/Bylaw-2011-232.pdf",
+    "bf_bylaw": "By-law 2025-121 (2026 Building Permit Fee Schedule, Eff. Jan 1, 2026)",
+    "bf_link": "https://www.markham.ca/economic-development-business/building-permits/fee-schedule",
+    "bf_doc_type": "Webpage Fee Table",
+    "sa_status": "pdf_18p",
+    "sa_has_dollar": false,
+    "sa_hits": [
+      {
+        "page": 2,
+        "lines": [
+          "authorizes a municipality to add fees and charges to the tax roll for a property and collect them in"
+        ]
+      },
+      {
+        "page": 4,
+        "lines": [
+          "\u201cAgricultural Lands\u201d includes all lands that are cultivated and/or used for the raising of",
+          "\u201cAgricultural Uses\u201d means the growing of crops, including nursery and horticultural crops;"
+        ]
+      },
+      {
+        "page": 6,
+        "lines": [
+          "\u201cSecurity Deposit\u201d means financial security submitted to the City by the Applicant and it",
+          "can be in the form of a certified cheque, or a letter of credit;"
+        ]
+      },
+      {
+        "page": 7,
+        "lines": [
+          "marshes, bogs and fens. Periodically soaked or wet lands being used for agricultural",
+          "Woodland. When determining a Woodland, continuous agricultural hedgerows and"
+        ]
+      },
+      {
+        "page": 9,
+        "lines": [
+          "3.13 Subject to section 4.1.10, no person shall carry out any Site Alteration on Agricultural",
+          "Director. No Site Alteration Permit will be issued on Agricultural Lands unless the",
+          "Agricultural Lands."
+        ]
+      },
+      {
+        "page": 10,
+        "lines": [
+          "4.11 To Removal of the Topsoil as an incidental part of a normal agricultural practice"
+        ]
+      },
+      {
+        "page": 11,
+        "lines": [
+          "any one Lot does not exceed five (5) cubic metres;",
+          "5.2.2 the application Permit fees as established by the Director, from time to time and",
+          "5.2.3 Security Deposit as per the Permit;",
+          "5.2.10 for Site Alteration on Agricultural Lands, a soil fertility report, signed by an"
+        ]
+      },
+      {
+        "page": 12,
+        "lines": [
+          "which the existing Permit was issued and also provide a Security Deposit,"
+        ]
+      }
+    ],
+    "fc_status": null,
+    "fc_has_dollar": false,
+    "fc_hits": []
+  }
+]

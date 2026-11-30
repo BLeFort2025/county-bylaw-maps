@@ -121,36 +121,33 @@ def generate_morning_briefing(dry_run: bool = False) -> None:
     </html>
     """
 
-    smtp_server, smtp_port, smtp_user, smtp_pass, email_to = _load_smtp_config()
-    creds_configured = bool(smtp_user and smtp_pass)
+    _, _, _, _, email_to = _load_smtp_config()
+    from county_digest_mailer import load_smtp_settings, send_branded_email
+
+    mail_cfg = load_smtp_settings()
+    creds_configured = bool(mail_cfg.get("configured"))
 
     if dry_run or not creds_configured:
         with open(DRAFT_FILE, "w", encoding="utf-8") as fh:
             fh.write(html_content)
-        mode_note = "Dry run" if dry_run else "Missing SMTP credentials"
+        mode_note = "Dry run" if dry_run else "No email transport configured"
         print(
             f"{mode_note}: formatted {len(df)} hits -> {DRAFT_FILE} "
-            f"(smtp_configured={creds_configured})"
+            f"(transport={mail_cfg.get('transport')})"
         )
         return
 
-    # Send Email
-    try:
-        msg = MIMEMultipart("alternative")
-        msg["Subject"] = f"OFA Intelligence Briefing: {len(df)} New Bylaw Actions"
-        msg["From"] = smtp_user
-        msg["To"] = email_to
-
-        msg.attach(MIMEText(html_content, "html"))
-
-        server = smtplib.SMTP(smtp_server, smtp_port)
-        server.starttls()
-        server.login(smtp_user, smtp_pass)
-        server.sendmail(smtp_user, [e.strip() for e in email_to.split(",") if e.strip()], msg.as_string())
-        server.quit()
-        print("Morning Briefing email sent successfully.")
-    except Exception as e:
-        print(f"Failed to send email: {e}")
+    # Send Email (uses Webhook / Windows Outlook COM / SMTP via shared mailer)
+    ok, msg = send_branded_email(
+        subject=f"OFA Intelligence Briefing: {len(df)} New Bylaw Actions",
+        html_body=html_content,
+        to_emails=[e.strip() for e in email_to.split(",") if e.strip()],
+        smtp_settings=mail_cfg,
+    )
+    if ok:
+        print(f"Morning Briefing email sent successfully ({msg}).")
+    else:
+        print(f"Failed to send email: {msg}")
 
 
 if __name__ == "__main__":

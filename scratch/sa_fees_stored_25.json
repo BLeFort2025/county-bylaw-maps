@@ -1,0 +1,502 @@
+[
+  {
+    "municipality": "Brant",
+    "fields": {
+      "fee_verification_status": "Verified (Ag Tier)",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Fees & Charges By-law (confirmed in 2027 Schedule, pp. 28–29) & Site Alteration By-law 87-24",
+      "fees_bylaw_link": "https://media-003-ca.cdn.govstack.com/brant-ca/media/jqpp1gi0/proposed-2027-fees-and-charges.pdf",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 1000.0,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Base + Per m³",
+      "base_fee_small": 287.65,
+      "base_fee_large": 1121.52,
+      "per_m3_rate": 2.15,
+      "fee_calc_spec_json": "{\"type\": \"exempt_up_to_cap\", \"exempt_cap_m3\": 1000.0, \"charge_basis\": \"full\", \"above_cap\": {\"type\": \"base_plus_m3\", \"base\": 1121.52, \"per_m3\": 2.15}}",
+      "security_deposit_terms": "Refundable security (LOC, certified cheque, or cash) up to 100% of estimated site control/stabilization/haul-route restoration works as determined by Director (By-law 87-24 s. 11.5–11.7)",
+      "peer_review_recovery": "Fill quality/quantity testing billed at actual costs + 15% admin fee; applicant retains Qualified Person for site drawings & MECP excess soil BMP compliance",
+      "fee_formula_notes": "By-law 87-24 s. 2.1(n)(iv) exempts <1,000 m³ topsoil alteration/addition on Agricultural Lands used for an Agricultural Operation (≥1m from lot line, no adverse drainage); s. 2.1(l) also exempts ≤1,000 m³/yr (≤0.2m grade) for sod/greenhouse/nursery restoration. Above 1,000 m³, dedicated Agricultural Site Alteration Application Fee is $1,121.52 (2026 & 2027, HST exempt; vs. $2,859.27 General) + $2.15/m³ imported/exported fill fee 'at the discretion of the Director' (renewal $287.65; revision 50%). Benchmarks include the $2.15/m³ rate; if waived by Director, fee is $1,121.52 flat."
+    }
+  },
+  {
+    "municipality": "Amaranth",
+    "fields": {
+      "fee_verification_status": "Verified (Scanned PDF)",
+      "fee_year": 2026,
+      "fees_bylaw_name": "Fees & Charges By-law 2025-61 (amended 2026-09, p. 9) & Site Alteration By-law 65-2009",
+      "fees_bylaw_link": "https://media-001-ca.cdn.govstack.com/amaranth-007-ca/media/rihlxukc/by-law-2025-61-fees-and-charges-with-amendments-2025-65-2026-02-2026-09.pdf",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 400.0,
+      "out_of_muni_fill_ban": "No",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 500.0,
+      "base_fee_large": 2000.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"tiered_volume\", \"brackets\": [{\"up_to_m3\": 400, \"exempt\": true}, {\"up_to_m3\": 2000, \"flat_fee\": 500.0}, {\"up_to_m3\": null, \"flat_fee\": 2000.0}]}",
+      "security_deposit_terms": ">400 to <2,000 m³: $2,000 deposit; >2,000 m³: $5,000/ha of area + $5,000 damage deposit (includes mud tracking & dust control)",
+      "peer_review_recovery": "Any other costs incurred in excess of listed fees charged on a full cost recovery basis; chemical fill analysis & grading plans required (By-law 65-2009 s. 6)",
+      "fee_formula_notes": "By-law 2025-61 (amended 2026-09, p. 9, visually verified): ≤400 m³/yr (~20 tri-axle loads, By-law 65-2009 s. 7(g)) exempt ($0; extension $150); >400 to <2,000 m³ = $500 flat permit fee (may be waived under delegated authority); >2,000 m³ = $2,000 flat permit fee (NO $/m³ charge). Separate Site Alteration Agreement preparation fee: $1,000 Medium Scale (250–2,000 m³) or $2,500 Large Scale (>2,000 m³) if required; amendment $500/$1,000."
+    }
+  },
+  {
+    "municipality": "Mono",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2020,
+      "fees_bylaw_name": "In Site Alteration By-law 2014-31 (s. 6.2 & Schedule A, amended by 2020-27)",
+      "fees_bylaw_link": "https://mono.civicweb.net/document/26719/",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 250.0,
+      "out_of_muni_fill_ban": "Restricted",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 2000.0,
+      "base_fee_large": 2000.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"tiered_volume\", \"brackets\": [{\"up_to_m3\": 250, \"exclusive_upper\": true, \"exempt\": true}, {\"up_to_m3\": null, \"flat_fee\": 2000.0}]}",
+      "security_deposit_terms": "$20,000.00 refundable deposit for Town engineering/professional reviews (s. 6.2) + $20,000.00 refundable performance/road security deposit (Schedule A s. 1(h))",
+      "peer_review_recovery": "Town engineering & professional review costs drawn from $20,000 refundable review deposit; P.Eng./OLS final grading certification required prior to deposit release",
+      "fee_formula_notes": "By-law 2014-31 s. 3.1(g) exempts <250 m³/yr of locally sourced fill per lot. Any fill ≥250 m³ (or non-local fill) requires a Council Variance/Exception under s. 6.2 with a $2,000.00 non-refundable flat processing fee (no $/m³ fee), public hearing (500m neighbour notice), and $20,000 engineering review deposit + $20,000 security deposit. Council considers agricultural capability & NFP criteria (s. 6.6)."
+    }
+  },
+  {
+    "municipality": "Uxbridge",
+    "fields": {
+      "fee_verification_status": "Verified (Ag Exempt - $0)",
+      "fee_year": 2021,
+      "fees_bylaw_name": "Site Alteration By-law 2010-084 (Schedule A — 2021 Fees, p. 19; Cloudpermit administered)",
+      "fees_bylaw_link": "https://www.uxbridge.ca/public/download/files/310553",
+      "ag_import_fee_status": "Exempt ($0)",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Exempt ($0)",
+      "base_fee_small": 560.0,
+      "base_fee_large": 800.0,
+      "per_m3_rate": 5.0,
+      "fee_calc_spec_json": "{\"type\": \"exempt\"}",
+      "security_deposit_terms": "Non-exempt permits: $3,000 or 100% of land restoration cost (whichever is greater) + highway maintenance security TBD by CBO (Schedule A)",
+      "peer_review_recovery": "Non-exempt permits: all external legal, engineering, hydrology, environmental, arborist & consultant evaluation costs charged back + 5% admin fee (s. 4.9, 6.1(g))",
+      "fee_formula_notes": "By-law 2010-084 s. 3.1(m) & s. 3.2(f) exempt topsoil removal and replacement of topsoil for restoration of agricultural lands used for normal agricultural practices (storage ≤1,000 m³; tracked as Farm Exempt = Yes). For non-exempt/commercial fill permits, Schedule A (2021) charges $560 + $5.00/m³ (<1,000 m³) and $800 + $5.00/m³ (>1,000 m³) + external costs + 5% admin (extension $275/$440; double fees + $250/inspection if unpermitted). Note: Uxbridge processes permits via Cloudpermit; confirm latest Fees By-law indexing for commercial rates."
+    }
+  },
+  {
+    "municipality": "Essex, T",
+    "fields": {
+      "fee_verification_status": "Verified (Scanned PDF)",
+      "fee_year": 2024,
+      "fees_bylaw_name": "Fill and Grade By-law 1799 (Schedule A, as amended by By-law 2336, June 3, 2024)",
+      "fees_bylaw_link": "https://www.essex.ca/media/aq3icmcu/by-law-no-1799-fill-and-grade-signed.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 500.0,
+      "base_fee_large": 500.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"tiered_volume\", \"brackets\": [{\"up_to_m3\": 1200, \"flat_fee\": 500.0}]}",
+      "security_deposit_terms": "By-law 2336 (amending 1799 Sched A): Refundable security deposit of $500.00 + $0.50/m³ of fill (Officer may increase for rehabilitation/drainage/erosion); Road Damage Undertaking & $2M CGL insurance",
+      "peer_review_recovery": "P.Eng. design & post-completion certification of grade changes required (By-law 1799 s. 4.3, Sched A s. 5(h))",
+      "fee_formula_notes": "By-law 2336 (passed June 3, 2024) amended Fill & Grade By-law 1799 to cap lifetime fill importation at 1,200 m³ per property (s. 4.3), set the Fill Permit application fee at $500.00 flat (up from $200/$300/$400 in original 1799 Sched A), and set the refundable security deposit at $500.00 + $0.50/m³. Benchmarks above 1,200 m³ (5,000 & 15,000 m³) are intentionally left blank because >1,200 m³ lifetime fill is prohibited."
+    }
+  },
+  {
+    "municipality": "LaSalle",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 User Fees By-law 2026-009 (p. 22, Fill Permit) & Fill By-law 7080",
+      "fees_bylaw_link": "https://www.lasalle.ca/media/syylbp5l/by-law-2026-009-user-fees_ua.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 55.0,
+      "base_fee_large": 55.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"flat\", \"flat_fee\": 55.0}",
+      "security_deposit_terms": "Not specified in By-law 7080 or 2026-009; unpaid remediation work added to tax roll",
+      "peer_review_recovery": "Fill-control/grading plan required when requested by CBO or Town Engineer (By-law 7080 s. 5(2)(c))",
+      "fee_formula_notes": "2026 User Fees By-law 2026-009 (p. 22): Fill Permit = $55.00 flat (increased from $50.00 in 2025; no $/m³ fee). Permit renewal within expiry window = 50% of original fee (By-law 7080 s. 7). Farm exemption covers statutory topsoil removal only (s. 4(l))."
+    }
+  },
+  {
+    "municipality": "Grey Highlands",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "Fees & Charges By-law 2025-009 (Consolidated 2026, Schedule E p. 11) & Site Alteration By-law 2023-083",
+      "fees_bylaw_link": "https://greyhighlands.civicweb.net/filepro/document/384906/Consolidated%20By-law%20No.%202025-009%20-%20Fees%20and%20Charges%20-%20Pdf.pdf",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 1000.0,
+      "out_of_muni_fill_ban": "No",
+      "fee_pricing_model": "Base + Per m³",
+      "base_fee_small": 150.0,
+      "base_fee_large": 300.0,
+      "per_m3_rate": 1.1,
+      "fee_calc_spec_json": "{\"type\": \"exempt_up_to_cap\", \"exempt_cap_m3\": 1000.0, \"charge_basis\": \"full\", \"above_cap\": {\"type\": \"base_plus_m3\", \"base\": 300.0, \"per_m3\": 1.1}}",
+      "security_deposit_terms": "Haul Route Agreement required for permits >1,000 m³ on municipal highways; securities for road improvements/damage repair TBD by Director (By-law 2023-083 s. 5.1, 5.5)",
+      "peer_review_recovery": "Qualified Person pre- & post-construction topographic surveys and monthly scale load tickets required to reconcile actual volume (s. 11.3, 12.6); O. Reg. 406/19 compliance",
+      "fee_formula_notes": "By-law 2023-083 s. 2.4 & s. 2.6 exempt ≤1,000 m³ in any consecutive 12-month period ($0; no permit or registration required). Above 1,000 m³ (By-law 2025-009 Sched E p. 11, excl. HST): Permit Fee = $300.00 + Haul Route Fee = $1.10/m³ when utilizing Municipal Highways (50% of volume fee due upfront on est. +10%, reconciled to actual; 50% fee reduction under s. 11.5 if owner completes structural road improvements; extension $150). Projects >1,000 m³ not using municipal highways require $150 Registration only."
+    }
+  },
+  {
+    "municipality": "Meaford",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Fees & Charges By-law 2026-09 (Schedule E p. 20 & Sched C p. 15–16) & Grading By-law 058-2010",
+      "fees_bylaw_link": "https://www.meaford.ca/wp-content/uploads/2026/06/2026-09-fees-charges-2026-schedule-m-omitted.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 225.0,
+      "base_fee_large": 225.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"flat\", \"flat_fee\": 225.0}",
+      "security_deposit_terms": "$1,500.00 refundable grading/security deposit per By-law 058-2010 s. 4(c) (Schedule E also lists Grading Permit First Lot $1,500 / Second Lot $750 / Subsequent $500; Rural Road Damage Deposit $1,000)",
+      "peer_review_recovery": "Drainage & grading plan prepared and certified upon completion by P.Eng. or OLS (By-law 058-2010 s. 4(b),(d)); additional engineering review fees where required (Sched C p. 15)",
+      "fee_formula_notes": "2026 Fees & Charges By-law 2026-09 Schedule E (p. 20): Grading Permit Application – Fill & Alteration Inspection Fee (Non-refundable) = $225.00 flat (up from $120.00 in By-law 058-2010 s. 4(a); waived if issued with a Building Permit). Note: Schedule E also lists Grading Permit – First Lot $1,500.00 (corresponding to By-law 058-2010 $1,500 grading deposit referenced in Sched C Note 5), and Sched C Building lists Lot Grading $1,545.00 + review fees. No $/m³ fee."
+    }
+  },
+  {
+    "municipality": "The Blue Mountains",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2021,
+      "fees_bylaw_name": "In Fill By-law 2002-78 (Office Consolidation, s. 4)",
+      "fees_bylaw_link": "https://www.thebluemountains.ca/sites/default/files/2021-09/Fill-By-law-2002-78-Office-Consolidation.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 100.0,
+      "base_fee_large": 100.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"flat\", \"flat_fee\": 100.0}",
+      "security_deposit_terms": "$3,000.00 refundable security deposit required as a condition of any fill permit (By-law 2002-78 s. 4(c))",
+      "peer_review_recovery": "Drainage & grading plan prepared and post-completion certified by P.Eng. or OLS prior to release of $3,000 deposit (s. 4(b),(d))",
+      "fee_formula_notes": "Fill By-law 2002-78 (Office Consolidation) s. 4(a): Flat $100.00 permit fee (no $/m³ rate; waived if issued in conjunction with a Building Permit) + $3,000.00 security deposit. Administered via Cloudpermit; cross-check Building/Engineering schedules for any future CPI updates."
+    }
+  },
+  {
+    "municipality": "Quinte West",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2025-2027 Consolidated Fees & Charges By-law 24-154 (2026 Schedule, p. 17)",
+      "fees_bylaw_link": "https://quintewest.ca/wp-content/uploads/2025/02/24-154-2025-2027-Consolidated-Fees-and-Charges-By-law.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": 50.0,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Base + Per Hectare",
+      "base_fee_small": 175.0,
+      "base_fee_large": 3500.0,
+      "per_m3_rate": null,
+      "fee_calc_spec_json": "{\"type\": \"area_based\", \"under_0_3_ha\": 175.0, \"0_3_to_1_0_ha\": 1000.0, \"over_1_0_ha\": 3500.0}",
+      "security_deposit_terms": "Not explicitly itemized on p. 17 fee schedule; Director may require agreement/conditions under By-law 08-30",
+      "peer_review_recovery": "Staff/equipment cost recovery for claims/remediation at actual cost (p. 17)",
+      "fee_formula_notes": "By-law 08-30 s. 5(ii) triggers a Site Alteration Permit when fill volume exceeds 50 m³. 2025–2027 Consolidated Fees By-law 24-154 (p. 17, 2026 rate, HST incl.) prices permits by site AREA (not $/m³): <0.3 ha = $175; 0.3–1.0 ha = $1,000; >1.0 ha = $3,500 (renewal 50%). Volumetric benchmarks left blank because fee depends on disturbed acreage."
+    }
+  },
+  {
+    "municipality": "Ashfield-Colborne-Wawanosh",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Consolidated Fee By-law 25-2026 (Section S, p. 10) & Site Alteration By-law 28-2023",
+      "fees_bylaw_link": "https://acwtownship.ca/content/government/by-laws/treasury/25-2026-consolidated-fees.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 300.0,
+      "base_fee_large": 300.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"flat\", \"flat_fee\": 300.0}",
+      "security_deposit_terms": "Securities may be required by the Director per By-law 28-2023 s. 4(i) & s. 13",
+      "peer_review_recovery": "Qualified Person tests, reports, plans or studies per Schedule B as required by Director (By-law 28-2023 s. 4(g))",
+      "fee_formula_notes": "2026 Consolidated Fee By-law 25-2026 Section S (p. 10): 'Site Alteration Permit, Plus Drainage Area' = $300.00 flat (no $/m³ charge). Farm exemption under By-law 28-2023 is Drainage Act / Tile Drainage Act only."
+    }
+  },
+  {
+    "municipality": "Lambton Shores",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Fees & Charges By-law 80-2025 (Amended July 2026, Sched B s. 10.14 & Sched D s. 4.1)",
+      "fees_bylaw_link": "https://media-003-ca.cdn.govstack.com/lambtonshores-018-ca/media/pjblcp1i/2026-fees-and-charges-schedule-amended-july-2026.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 100.0,
+      "base_fee_large": 100.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"flat\", \"flat_fee\": 100.0}",
+      "security_deposit_terms": "Heavy Load Road Deposit $5,000.00 minimum (or actual value if >$5,000) + $200 Heavy Load Permit if applicable (Sched D s. 3.1–3.2)",
+      "peer_review_recovery": "Development inspection $95/hr where applicable (Sched D s. 1.29)",
+      "fee_formula_notes": "2026 Fees & Charges By-law 80-2025 (amended July 2026): Site Alteration Permit Application = $100.00 flat (listed in both Schedule B s. 10.14 Building & Bylaw and Schedule D s. 4.1 Public Works; no $/m³ fee). Note separate Heavy Load Permit ($200) and $5,000 minimum Road Deposit if heavy haul trucks trigger Sched D s. 3.1."
+    }
+  },
+  {
+    "municipality": "Drummond-North Elmsley",
+    "fields": {
+      "fee_verification_status": "Verified (Ag Exempt - $0)",
+      "fee_year": 2026,
+      "fees_bylaw_name": "Tariff of Fees By-law 2025-050 (Schedule C, p. 5) & Topsoil Removal By-law 2012-056",
+      "fees_bylaw_link": "https://www.dnetownship.ca/images/By-Law_No._2025-050_-_Tariff_of_Fees_By-Law.pdf",
+      "ag_import_fee_status": "Exempt ($0)",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "No",
+      "fee_pricing_model": "Exempt ($0)",
+      "base_fee_small": 800.0,
+      "base_fee_large": 800.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"exempt\"}",
+      "security_deposit_terms": "N/A for topsoil import (By-law 2012-056 regulates topsoil removal only)",
+      "peer_review_recovery": null,
+      "fee_formula_notes": "By-law 2012-056 is a Topsoil Removal By-law ONLY — it does not regulate or charge fees for importing clean topsoil/fill onto farms ($0 for import; removal incidental to normal ag practice is also exempt). For non-exempt commercial topsoil stripping, 2026 Tariff of Fees By-law 2025-050 (Schedule C, p. 5) charges an $800.00 flat 'Top Soil Removal Application' fee."
+    }
+  },
+  {
+    "municipality": "Gananoque",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "General Fees & Rates By-law 2025-015 (Consolidated May 20, 2026, Schedule L p. 20)",
+      "fees_bylaw_link": "https://s3.ca-central-1.amazonaws.com/gananoque.ca/s3fs-public/by-laws/By-law%20No.%202025-015-Establish%20a%20General%20Fees%20&%20Rates%20By-law-CONSOLIDATED-20May2026.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Base + Per Hectare",
+      "base_fee_small": 550.0,
+      "base_fee_large": 1000.0,
+      "per_m3_rate": null,
+      "fee_calc_spec_json": "{\"type\": \"area_based\", \"base\": 550.0, \"per_hectare\": 275.0, \"max_fee\": 1000.0}",
+      "security_deposit_terms": "Cash, certified cheque, or irrevocable LOC in an amount approved by Director (By-law 2016-050 s. 3(c))",
+      "peer_review_recovery": "P.Eng. completion certification if required by Director; EIS required for Environmentally Sensitive designations (s. 3(c),(e))",
+      "fee_formula_notes": "General Fees & Rates By-law 2025-015 (Consolidated May 20, 2026, Schedule L p. 20): Fill / Alteration of Grade Permit = $550.00 + $275.00/ha or part hectare, capped at an overall maximum of $1,000.00 (+ HST; renewal same fee; permit valid 2 years). Area-based so volumetric benchmarks are left blank. Note: By-law 2016-050 p. 5 also includes a commonly accepted ag practice reference for Prime Agricultural/Rural lands."
+    }
+  },
+  {
+    "municipality": "Central Manitoulin",
+    "fields": {
+      "fee_verification_status": "Verified (Ag Exempt - $0)",
+      "fee_year": 2008,
+      "fees_bylaw_name": "In Topsoil Preservation By-law 2008-04 (Schedule A, p. 6 — Topsoil Removal Only)",
+      "fees_bylaw_link": "https://www.centralmanitoulin.ca/media/tkedcu2u/2008-04_topsoil_preservation_by-law_with_application_attached_0.pdf",
+      "ag_import_fee_status": "Exempt ($0)",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "No",
+      "fee_pricing_model": "Exempt ($0)",
+      "base_fee_small": 100.0,
+      "base_fee_large": 100.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"exempt\"}",
+      "security_deposit_terms": "For non-exempt topsoil removal: LOC or certified cheque equal to engineer's estimated rehabilitation cost (max assessed property value)",
+      "peer_review_recovery": "Engineer's Control & Rehabilitation Plan required for non-exempt topsoil removal permits",
+      "fee_formula_notes": "By-law 2008-04 is a Topsoil Preservation (Removal Only) by-law — it does not regulate or charge fees for importing clean topsoil/fill onto farms ($0 for import; removal incidental to normal ag practice is also exempt). Non-exempt commercial topsoil removal permits are $100.00/hectare (Schedule A, p. 6)."
+    }
+  },
+  {
+    "municipality": "Muskoka Lakes",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Fees & Charges By-law 2025-136 (Schedule D eff. Oct 7, 2026, p. 10)",
+      "fees_bylaw_link": "https://muskokalakes.civicweb.net/filepro/document/191477/FeesandChargesBy-law2025-136.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 500.0,
+      "base_fee_large": 500.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"flat\", \"flat_fee\": 500.0}",
+      "security_deposit_terms": "Order non-compliance work billed at cost recovery + 50%; registration on title cost recovery + 25%",
+      "peer_review_recovery": "Additional non-compliance inspections $200 each (Sched D p. 10)",
+      "fee_formula_notes": "2026 Fees & Charges By-law 2025-136 Schedule D (effective Oct 7, 2026, p. 10, referencing By-law 2022-108): Site Alteration Permit Application Fee = $500.00 flat (no $/m³ charge); Renewal = $250.00; Review of Director Decision = $250.00."
+    }
+  },
+  {
+    "municipality": "Lincoln",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Fees & Charges By-law 2025-61 (Schedule A, p. 40/44) & By-law 2024-50",
+      "fees_bylaw_link": "https://www.lincoln.ca/sites/default/files/2025-12/2025-61%202026%20Fees%20%26%20Charges.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Base + Per Hectare",
+      "base_fee_small": 459.0,
+      "base_fee_large": 765.0,
+      "per_m3_rate": null,
+      "fee_calc_spec_json": "{\"type\": \"area_based\", \"lte_0_4_ha_base\": 459.0, \"gt_0_4_ha_base\": 765.0, \"per_hectare\": 25.0, \"inspection_fee\": 153.0}",
+      "security_deposit_terms": "Security in a form and amount acceptable to Director required upon permit/transfer (By-law 2024-50 s. 8.10)",
+      "peer_review_recovery": "Proof of soil/fill testing & external approvals at applicant's expense (By-law 2024-50 s. 8.3)",
+      "fee_formula_notes": "2026 Fees & Charges By-law 2025-61 Schedule A (p. 40, HST exempt): Site Alteration Permit Class 1 (Fill/Alteration) Base Fee = $459.00/yr (≤0.4 ha) or $765.00/yr (>0.4 ha) + $25.00/ha/yr Fill Area Fee + $153.00 Site Inspection Fee (revision $124; renewal 50%; unpermitted work doubled). Schedule also lists Fill Permit at 10% of work value up to $250 + $113 inspection flat fee. Area-based so volumetric benchmarks are left blank."
+    }
+  },
+  {
+    "municipality": "Port Colborne",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 User Fees & Charges (Report 2025-165, Schedule N pp. 41–42) & By-law 5528-125-10",
+      "fees_bylaw_link": "https://www.portcolborne.ca/media/file/report-2025-165-2026-proposed-user-fees-charges",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 500.0,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 580.0,
+      "base_fee_large": 1155.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"tiered_volume\", \"brackets\": [{\"up_to_m3\": 500, \"exempt\": true}, {\"up_to_m3\": 1000, \"flat_fee\": 580.0}, {\"up_to_m3\": null, \"flat_fee\": 1155.0}]}",
+      "security_deposit_terms": "$1,000.00 refundable security deposit required (returned after final inspection; Schedule N p. 42)",
+      "peer_review_recovery": "Peer review costs paid by applicant; Haul Route Inspection $115.00; Post-issuance engineering/zoning review $1,150.00; separate Niagara Region & NPCA review fees may apply",
+      "fee_formula_notes": "2026 User Fees Schedule N (pp. 41–42, plus HST where applicable): Exempt up to lot-size cap (≤500 m³ on lots >0.5 ha; smaller caps of 10/50/100 m³ on smaller lots). Above threshold: >500 to <1,000 m³ = $580.00 flat (up from $550 in 2025); >1,000 m³ = $1,155.00 flat (up from $1,100 in 2025; NO $/m³ fee). Plus $115 haul route inspection & $1,000 security. Post-commencement surcharge = 150%; unpermitted violation investigation = 100% of app fee."
+    }
+  },
+  {
+    "municipality": "West Lincoln",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Consolidated Schedule of Fees & Charges (Schedule A, pp. 20–21) & By-law 2016-41",
+      "fees_bylaw_link": "https://media-003-ca.cdn.govstack.com/westlincoln-002-ca/media/v5ijx5b0/schedule-a-consolidated-schedule-of-fees-and-charges-2026-final.pdf",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 1000.0,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 603.0,
+      "base_fee_large": 1200.0,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"exempt_up_to_cap\", \"exempt_cap_m3\": 1000.0, \"charge_basis\": \"full\", \"above_cap\": {\"type\": \"tiered_volume\", \"brackets\": [{\"up_to_m3\": 5000, \"flat_fee\": 1194.0}, {\"up_to_m3\": null, \"flat_fee\": 1200.0}]}}",
+      "security_deposit_terms": "Road Damage Deposit not exceeding $5,000.00 (By-law 2016-41 s. 14(c)); additional non-interest-bearing security 'As needed' via Council Site Alteration Agreement (>1,000 m³, s. 22)",
+      "peer_review_recovery": "Site Alteration Plan & any Director-requested studies/NPCA approvals at applicant expense (s. 14); >1,000 m³/yr requires Council hearing & 120m neighbour notice (s. 21–23)",
+      "fee_formula_notes": "By-law 2016-41 s. 12(i)(b) (as amended by By-law 2018-80) exempts topsoil import improving agricultural soil capability on Agricultural Lands as Normal Farm Practice up to 1,000 m³/calendar year ($0; Schedule D notice still required). Above 1,000 m³/yr (2026 Consolidated Fees pp. 20–21, HST exempt, visually verified): 1,000–5,000 m³/yr = $1,194.00; >5,000 m³/yr = $1,200.00 flat in 2026 column (note: 2025 column printed '$1,137 + $1,000/1,000 m³ > 5,000 m³'; non-ag <500 m³ = $250, 500–1,000 m³ = $603). Fees double if fill hauled prior to approval; commercial fill operations prohibited (s. 7)."
+    }
+  },
+  {
+    "municipality": "Blandford-Blenheim",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2025/2026 Fees & Charges By-law (Schedule J, p. 15) & Fill By-law 1915-2015",
+      "fees_bylaw_link": "https://www.blandfordblenheim.ca/media/z3vb23vw/combined.pdf",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 500.0,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Base + Per Hectare",
+      "base_fee_small": 250.0,
+      "base_fee_large": 550.0,
+      "per_m3_rate": null,
+      "fee_calc_spec_json": "{\"type\": \"exempt_up_to_cap\", \"exempt_cap_m3\": 500.0, \"exclusive_upper\": true, \"charge_basis\": \"full\", \"above_cap\": {\"type\": \"area_based\", \"under_2_ha\": 250.0, \"at_2_ha\": 550.0, \"per_additional_ha\": 25.0}}",
+      "security_deposit_terms": "As required under Fill By-law 1915-2015",
+      "peer_review_recovery": null,
+      "fee_formula_notes": "Fill By-law 1915-2015 s. 3.1(i) exempts placement of <500 m³/yr of fill on agriculturally zoned land >2 ha (≥10m from any property line). Above 500 m³, 2026 Fees Schedule J (p. 15, HST exempt) prices Site Alteration applications by AREA (not $/m³): <2 ha = $250.00; 2 ha = $550.00; + $25.00 per additional hectare beyond 2 ha. Volumetric benchmarks left blank due to area-based pricing."
+    }
+  },
+  {
+    "municipality": "North Perth",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 Fees & Charges By-law 120-2025 (Schedule B, p. 13) & By-law 7-2023",
+      "fees_bylaw_link": "https://media-001-ca.cdn.govstack.com/northperth-003-ca/media/3wxna3o2/schedule-b-development-and-protective-services.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Flat Fee",
+      "base_fee_small": 380.82,
+      "base_fee_large": 380.82,
+      "per_m3_rate": 0.0,
+      "fee_calc_spec_json": "{\"type\": \"flat\", \"flat_fee\": 380.82}",
+      "security_deposit_terms": "$5,000.00 refundable Site Alteration Deposit for third-party review costs (By-law 120-2025 Sched B p. 13; refunded upon CBO approval of Schedule C)",
+      "peer_review_recovery": "Applicant responsible for ALL third-party municipal review costs (planners, engineers, solicitors, consultants, agencies, conservation authorities), invoiced or drawn from $5,000 deposit (By-law 7-2023 s. 5)",
+      "fee_formula_notes": "2026 Fees & Charges By-law 120-2025 Schedule B (eff. Jan 1, 2026, p. 13): Site Alteration Permit = $380.82 flat (no $/m³ fee) + $5,000.00 deposit for third-party review cost recovery."
+    }
+  },
+  {
+    "municipality": "Cavan Monaghan",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2025,
+      "fees_bylaw_name": "2025 User Fees & Charges By-law 2024-68 (Schedule A, p. 11) & Fill Control By-law 2020-19",
+      "fees_bylaw_link": "https://media-003-ca.cdn.govstack.com/cavanmonaghan-018-ca/media/2yykertb/schedule-a-2025-user-fees-and-charges-by-law-no-2024-68-final.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": 50.0,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Tiered Volume + Per m³",
+      "base_fee_small": 500.0,
+      "base_fee_large": 750.0,
+      "per_m3_rate": 1.9,
+      "fee_calc_spec_json": "{\"type\": \"tiered_volume\", \"brackets\": [{\"up_to_m3\": 50, \"exclusive_upper\": true, \"exempt\": true}, {\"up_to_m3\": 500, \"base\": 500.0, \"per_m3\": 0.24}, {\"up_to_m3\": null, \"base\": 750.0, \"per_m3\": 1.9}]}",
+      "security_deposit_terms": "$3,000.00 or 100% of off-site remediation & land restoration cost (whichever is greater) + highway maintenance security TBD by CBO/Director",
+      "peer_review_recovery": "Fill quality testing actual cost + 15% admin fee; external legal & consulting costs charged back on case-by-case basis; additional inspections $250 each (By-law 2020-19 Sched A)",
+      "fee_formula_notes": "2025 User Fees By-law 2024-68 Schedule A (p. 11, cash-discounted excl. tax): <50 m³/yr exempt (s. 3.02(e)); <500 m³ = $500.00 + $0.24/m³ (updated down from $1.00/m³ in By-law 2020-19; extension $250); >500 m³ = $750.00 + $1.90/m³ (extension $375). Note: s. 3.02(f) exempts ≤20 cm/yr topsoil replacement specifically incidental to sod farming, greenhouses & nurseries (storage ≤500 m³); general farm fill/topsoil import pays Schedule A rates. Overfill/unpermitted penalty: double fee + $100.00/m³."
+    }
+  },
+  {
+    "municipality": "Tay",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2025,
+      "fees_bylaw_name": "2025 User Fees & Service Charges By-law 2025-11 (Schedule A, p. 20) & Fill By-law 98-43",
+      "fees_bylaw_link": "https://www.tay.ca/media/klzoymgl/by-law-no-2025-11-amend-user-fees-and-service-charges.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Base + Per Hectare",
+      "base_fee_small": 50.0,
+      "base_fee_large": 50.0,
+      "per_m3_rate": null,
+      "fee_calc_spec_json": "{\"type\": \"area_based\", \"first_ha\": 50.0, \"per_additional_ha\": 25.0}",
+      "security_deposit_terms": "Municipal Services Maintenance Deposit $1,500.00 / Lot Grading Deposit $3,000.00 where applicable (Sched A p. 20)",
+      "peer_review_recovery": "Inspector may require OLS or P.Eng. certification of existing & proposed elevations (By-law 98-43 s. 3.1(d))",
+      "fee_formula_notes": "2025 User Fees By-law 2025-11 Schedule A (p. 20, plus HST): Fill Permit = $50.00 up to 1 hectare of filled lands + $25.00 per additional hectare or part thereof (renewal 50%; Inspector may reduce or waive fee after consulting Planning & Development Committee per s. 5.10). Area-based so volumetric benchmarks are left blank."
+    }
+  },
+  {
+    "municipality": "Erin",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "Site Alteration By-law 16-30 (Schedule C, p. 25) & 2026 Fees By-law 26-01 (p. 5)",
+      "fees_bylaw_link": "https://www.erin.ca/media/1229/16-30-site-alteration.pdf",
+      "ag_import_fee_status": "Exempt up to Volume Cap",
+      "ag_exempt_volume_cap_m3": 200.0,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Tiered Volume + Per m³",
+      "base_fee_small": 5000.0,
+      "base_fee_large": 10000.0,
+      "per_m3_rate": 2.0,
+      "fee_calc_spec_json": "{\"type\": \"tiered_volume\", \"brackets\": [{\"up_to_m3\": 200, \"exempt\": true}, {\"up_to_m3\": 1000, \"base\": 5000.0, \"per_m3\": 2.0}, {\"up_to_m3\": null, \"base\": 10000.0, \"per_m3\": 2.0}]}",
+      "security_deposit_terms": "Financial assurance acceptable to CBO + Schedule E Road Security Deposit ($2,000.00 minimum, scaled by Town Road Superintendent)",
+      "peer_review_recovery": "Large-scale (>1,000 m³) applicants reimburse ALL Town legal, engineering, surveying, planning, inspection & extra Council/staff costs; agricultural lands require agronomist justification report (s. 17(l)) & every-15th-load Table 1 lab sampling (Sched B)",
+      "fee_formula_notes": "By-law 16-30 s. 15(m) exempts ≤200 m³ onto properties ≥1 acre (≤50 m³ if <1 acre). Above cap (By-law 16-30 Schedule C p. 25): Standard Permit (≤1,000 m³) = $5,000.00 + $2.00/m³ tipping fee; Large Scale (>1,000 m³, s. 21) = $10,000.00 + $2.00/m³ tipping fee (renewal 50%). PLUS 2026 Fees By-law 26-01 (p. 5) charges a 'Fill – Heavy Truck Load – Erin Road Use' fee of $2.06/load/lane-km (up from $2.00 in 2025). Overfill/unpermitted special fine: $10/m³ ($100+/m³ if contaminated)."
+    }
+  },
+  {
+    "municipality": "Guelph",
+    "fields": {
+      "fee_verification_status": "Verified",
+      "fee_year": 2026,
+      "fees_bylaw_name": "2026 User Fees & Charges By-law (2025)-21164 (Schedule 1, p. 13) & By-law (2016)-20097",
+      "fees_bylaw_link": "https://guelph.ca/wp-content/uploads/User-Fees-Bylaw-By-law-Number-2025-21164-1.pdf",
+      "ag_import_fee_status": "Standard Commercial Rate",
+      "ag_exempt_volume_cap_m3": null,
+      "out_of_muni_fill_ban": "Unknown",
+      "fee_pricing_model": "Base + Per Hectare",
+      "base_fee_small": 371.42,
+      "base_fee_large": 371.42,
+      "per_m3_rate": null,
+      "fee_calc_spec_json": "{\"type\": \"area_based\", \"base\": 371.42, \"per_hectare\": 50.0}",
+      "security_deposit_terms": "Irrevocable Standby Letter of Credit or agreement acceptable to Director of Finance if required by City Engineer (By-law (2016)-20097 Sched B s. 2.0)",
+      "peer_review_recovery": "Control plan & 120m resident notification required (Sched C)",
+      "fee_formula_notes": "2026 User Fees & Charges By-law (2025)-21164 (p. 13, eff. Jan 1, 2026): Site Alteration Permit Fee = $371.42 base + $50.00/hectare (up 2% from $364.14 in 2025; scheduled $378.85 + $50/ha in 2027). Area-based so volumetric benchmarks are left blank."
+    }
+  }
+]

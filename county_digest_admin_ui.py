@@ -64,7 +64,12 @@ def render_county_digest_admin(conn) -> None:
     m1.metric("Active County Federations", active_count)
     m2.metric("Custom / Test Profiles", test_count)
     m3.metric("Cached Council Docs", f"{len(cached_docs_df)} ({cached_muni_cnt} munis)")
-    m4.metric("SMTP Email Status", "✅ Ready" if smtp_cfg["configured"] else "⚠️ Not Configured")
+    transport_label = {
+        "webhook": "✅ Ready (Webhook)",
+        "outlook": "✅ Ready (Outlook)",
+        "smtp": "✅ Ready (SMTP)",
+    }.get(smtp_cfg.get("transport", ""), "✅ Ready" if smtp_cfg["configured"] else "⚠️ Not Configured")
+    m4.metric("Email Delivery Status", transport_label)
 
     tab_manage, tab_preview, tab_history = st.tabs([
         "📋 Subscriptions & Watchlists",

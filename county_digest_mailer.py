@@ -23,9 +23,14 @@ import base64
 import datetime
 import html
 import io
+import json
 import os
 import re
+import shutil
 import smtplib
+import subprocess
+import sys
+import tempfile
 import tomllib
 from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
@@ -65,43 +70,69 @@ OFA_CHAMPAGNE = "#EDE6DE"
 OFA_BLACK = "#000000"
 
 
+def _is_outlook_com_available() -> bool:
+    """Return True on Windows when Classic Outlook COM (Outlook.Application) is registered."""
+    if os.name != "nt":
+        return False
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, r"Outlook.Application\CLSID"):
+            return True
+    except Exception:
+        return False
+
+
 def load_smtp_settings() -> dict[str, Any]:
-    """Load Office 365 SMTP credentials from env vars or .streamlit/secrets.toml."""
+    """Load email transport settings (Webhook, SMTP, or local Windows Outlook COM).
+
+    Checks environment variables, .streamlit/secrets.toml, and st.secrets.
+    Preserves backward-compatible keys ('server', 'port', 'username', 'password', 'configured')
+    while also exposing 'transport', 'webhook_url', 'webhook_secret', and 'outlook_available'.
+    """
     server = os.environ.get("SMTP_SERVER", "").strip()
     port_raw = os.environ.get("SMTP_PORT", "").strip()
     user = os.environ.get("SMTP_USER", "").strip()
     password = os.environ.get("SMTP_PASS", "").strip()
+    forced_transport = os.environ.get("EMAIL_TRANSPORT", "").strip().lower()
+    webhook_url = os.environ.get("EMAIL_WEBHOOK_URL", "").strip()
+    webhook_secret = os.environ.get("EMAIL_WEBHOOK_SECRET", "").strip()
 
     if password == "YOUR_APP_PASSWORD_HERE":
         password = ""
 
-    if (not password or not user or not server) and os.path.exists(SECRETS_FILE):
+    def _merge_secrets_dict(sec: Any) -> None:
+        nonlocal server, port_raw, user, password, forced_transport, webhook_url, webhook_secret
+        if not sec:
+            return
+        smtp_tbl = sec.get("smtp", {}) if hasattr(sec, "get") else {}
+        if smtp_tbl and hasattr(smtp_tbl, "get"):
+            server = server or str(smtp_tbl.get("server", "") or "").strip()
+            if not port_raw and smtp_tbl.get("port") is not None:
+                port_raw = str(smtp_tbl.get("port")).strip()
+            user = user or str(smtp_tbl.get("username", "") or "").strip()
+            if not password:
+                pw_val = str(smtp_tbl.get("password", "") or "").strip()
+                if pw_val and pw_val != "YOUR_APP_PASSWORD_HERE":
+                    password = pw_val
+            if not forced_transport:
+                forced_transport = str(smtp_tbl.get("transport", "") or "").strip().lower()
+        wh_tbl = sec.get("email_webhook", {}) if hasattr(sec, "get") else {}
+        if wh_tbl and hasattr(wh_tbl, "get"):
+            webhook_url = webhook_url or str(wh_tbl.get("url", "") or "").strip()
+            webhook_secret = webhook_secret or str(wh_tbl.get("secret", "") or "").strip()
+
+    if os.path.exists(SECRETS_FILE):
         try:
             with open(SECRETS_FILE, "rb") as fh:
-                secrets = tomllib.load(fh)
-            smtp_tbl = secrets.get("smtp", {})
-            if isinstance(smtp_tbl, dict):
-                server = server or str(smtp_tbl.get("server", "")).strip()
-                if not port_raw and smtp_tbl.get("port") is not None:
-                    port_raw = str(smtp_tbl.get("port")).strip()
-                user = user or str(smtp_tbl.get("username", "")).strip()
-                if not password:
-                    password = str(smtp_tbl.get("password", "")).strip()
+                _merge_secrets_dict(tomllib.load(fh))
         except Exception:
             pass
 
     # Fallback to st.secrets when running on Streamlit Cloud
-    if not password or not user:
+    if not webhook_url or not password or not user:
         try:
             import streamlit as st
-            smtp_tbl = st.secrets.get("smtp", {})
-            if smtp_tbl:
-                server = server or str(smtp_tbl.get("server", "")).strip()
-                if not port_raw and smtp_tbl.get("port") is not None:
-                    port_raw = str(smtp_tbl.get("port")).strip()
-                user = user or str(smtp_tbl.get("username", "")).strip()
-                if not password:
-                    password = str(smtp_tbl.get("password", "")).strip()
+            _merge_secrets_dict(st.secrets)
         except Exception:
             pass
 
@@ -111,12 +142,38 @@ def load_smtp_settings() -> dict[str, Any]:
     except ValueError:
         port = 587
 
+    outlook_available = _is_outlook_com_available()
+    smtp_ready = bool(user and password)
+    is_o365_smtp = server.lower() in ("smtp.office365.com", "outlook.office365.com")
+
+    if forced_transport == "webhook" and webhook_url:
+        transport = "webhook"
+    elif forced_transport == "outlook" and outlook_available:
+        transport = "outlook"
+    elif forced_transport == "smtp" and smtp_ready:
+        transport = "smtp"
+    elif webhook_url:
+        transport = "webhook"
+    elif outlook_available and (is_o365_smtp or not smtp_ready):
+        # OFA's Microsoft 365 tenant disables legacy basic SMTP AUTH (5.7.139);
+        # prefer authenticated local Exchange/Outlook COM directly on Windows.
+        transport = "outlook"
+    elif smtp_ready:
+        transport = "smtp"
+    else:
+        transport = "none"
+
     return {
         "server": server,
         "port": port,
         "username": user,
         "password": password,
-        "configured": bool(user and password),
+        "webhook_url": webhook_url,
+        "webhook_secret": webhook_secret,
+        "outlook_available": outlook_available,
+        "forced_transport": forced_transport,
+        "transport": transport,
+        "configured": transport != "none",
     }
 
 
@@ -843,6 +900,158 @@ def render_county_digest_html(
     return subject, full_html
 
 
+def _send_via_outlook_com(
+    subject: str,
+    html_body: str,
+    to_clean: list[str],
+    cc_clean: list[str],
+    bcc_clean: list[str],
+) -> tuple[bool, str]:
+    """Send Outlook-safe HTML email via local Windows Classic Outlook COM (Exchange Online SSO).
+
+    Attaches OFA_logo.png as a hidden inline CID attachment ('ofa_logo') when referenced in HTML,
+    waits for Exchange Online connection (mode >= 600), transmits via SendAndReceive, and verifies
+    the item leaves Outbox before returning.
+    """
+    if os.name != "nt":
+        return False, "Outlook COM is only available on Windows."
+
+    tmp_dir = tempfile.mkdtemp(prefix="ofa_digest_mail_")
+    try:
+        html_path = os.path.join(tmp_dir, "body.html")
+        with open(html_path, "w", encoding="utf-8") as fh:
+            fh.write(html_body)
+
+        logo_path = ""
+        if "cid:ofa_logo" in html_body:
+            logo_bytes = _prepare_trimmed_logo_bytes()
+            if logo_bytes:
+                logo_path = os.path.join(tmp_dir, "OFA_logo.png")
+                with open(logo_path, "wb") as fh:
+                    fh.write(logo_bytes)
+
+        ps_script = r"""
+$ErrorActionPreference = 'Stop'
+$ol = New-Object -ComObject Outlook.Application
+$ns = $ol.GetNamespace('MAPI')
+try { $ns.Logon('Outlook', '', $false, $false) } catch {}
+$ns.SendAndReceive($false)
+for ($i = 0; $i -lt 12; $i++) {
+    if ($ns.ExchangeConnectionMode -ge 600) { break }
+    Start-Sleep -Seconds 2
+}
+if ($ns.ExchangeConnectionMode -lt 500) {
+    throw "Outlook Exchange is disconnected (mode=$($ns.ExchangeConnectionMode), offline=$($ns.Offline))."
+}
+$mail = $ol.CreateItem(0)
+$mail.Subject = $env:OFA_MAIL_SUBJECT
+$mail.To = $env:OFA_MAIL_TO
+if ($env:OFA_MAIL_CC) { $mail.CC = $env:OFA_MAIL_CC }
+if ($env:OFA_MAIL_BCC) { $mail.BCC = $env:OFA_MAIL_BCC }
+
+$logoPath = $env:OFA_MAIL_LOGO_PATH
+if ($logoPath -and (Test-Path $logoPath)) {
+    $att = $mail.Attachments.Add($logoPath, 1, 0)
+    $att.PropertyAccessor.SetProperty('http://schemas.microsoft.com/mapi/proptag/0x3712001F', 'ofa_logo')
+    $att.PropertyAccessor.SetProperty('http://schemas.microsoft.com/mapi/proptag/0x7FFE000B', $true)
+}
+
+$mail.HTMLBody = [System.IO.File]::ReadAllText($env:OFA_MAIL_HTML_PATH, [System.Text.Encoding]::UTF8)
+
+$outbox = $ns.GetDefaultFolder(4)
+$beforeOutbox = $outbox.Items.Count
+$mail.Send()
+$ns.SendAndReceive($false)
+
+$drained = $false
+for ($w = 0; $w -lt 20; $w++) {
+    Start-Sleep -Seconds 2
+    if ($outbox.Items.Count -le $beforeOutbox) {
+        $drained = $true
+        break
+    }
+    if ($w -eq 5 -or $w -eq 12) {
+        $ns.SendAndReceive($false)
+    }
+}
+Write-Output ("OUTLOOK_SEND_OK|mode=" + $ns.ExchangeConnectionMode + "|drained=" + $drained + "|outbox=" + $outbox.Items.Count)
+"""
+        env = dict(os.environ)
+        env["OFA_MAIL_SUBJECT"] = subject
+        env["OFA_MAIL_TO"] = "; ".join(to_clean)
+        env["OFA_MAIL_CC"] = "; ".join(cc_clean)
+        env["OFA_MAIL_BCC"] = "; ".join(bcc_clean)
+        env["OFA_MAIL_HTML_PATH"] = html_path
+        env["OFA_MAIL_LOGO_PATH"] = logo_path
+
+        res = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_script],
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=120,
+        )
+        stdout = (res.stdout or "").strip()
+        stderr = (res.stderr or "").strip()
+        if res.returncode != 0 or "OUTLOOK_SEND_OK" not in stdout:
+            detail = (stderr or stdout or f"exit code {res.returncode}")[:300]
+            return False, f"Outlook send failed: {detail}"
+
+        status_line = [ln for ln in stdout.splitlines() if "OUTLOOK_SEND_OK" in ln][-1]
+        note = "" if "drained=True" in status_line else " (queued in Outlook Outbox)"
+        bcc_note = f" (BCC: {', '.join(bcc_clean)})" if bcc_clean else ""
+        return True, f"Sent via Outlook/Exchange to {', '.join(to_clean)}{bcc_note}{note}"
+    except Exception as exc:
+        return False, f"Outlook send failed: {exc}"
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def _send_via_webhook(
+    subject: str,
+    html_body: str,
+    to_clean: list[str],
+    cc_clean: list[str],
+    bcc_clean: list[str],
+    webhook_url: str,
+    webhook_secret: str = "",
+) -> tuple[bool, str]:
+    """Send HTML email through a configured HTTP webhook (e.g., Power Automate Office 365 Outlook flow)."""
+    try:
+        import requests
+
+        html_out = html_body
+        if "cid:ofa_logo" in html_out:
+            logo_bytes = _prepare_trimmed_logo_bytes()
+            if logo_bytes:
+                b64 = base64.b64encode(logo_bytes).decode("ascii")
+                html_out = html_out.replace("cid:ofa_logo", f"data:image/png;base64,{b64}")
+
+        payload = {
+            "subject": subject,
+            "html_body": html_out,
+            "to": "; ".join(to_clean),
+            "cc": "; ".join(cc_clean),
+            "bcc": "; ".join(bcc_clean),
+            "to_list": to_clean,
+            "cc_list": cc_clean,
+            "bcc_list": bcc_clean,
+        }
+        headers = {"Content-Type": "application/json"}
+        if webhook_secret:
+            headers["X-Webhook-Secret"] = webhook_secret
+
+        resp = requests.post(webhook_url, json=payload, headers=headers, timeout=30)
+        if 200 <= resp.status_code < 300:
+            bcc_note = f" (BCC: {', '.join(bcc_clean)})" if bcc_clean else ""
+            return True, f"Sent via Email Webhook to {', '.join(to_clean)}{bcc_note}"
+        return False, f"Email webhook failed (HTTP {resp.status_code}): {resp.text[:250]}"
+    except Exception as exc:
+        return False, f"Email webhook failed: {exc}"
+
+
 def send_branded_email(
     subject: str,
     html_body: str,
@@ -851,19 +1060,52 @@ def send_branded_email(
     bcc_emails: list[str] | None = None,
     smtp_settings: dict[str, Any] | None = None,
 ) -> tuple[bool, str]:
-    """Send Outlook-safe HTML email with inline CID OFA logo and true hidden BCC via SMTP envelope."""
+    """Send Outlook-safe HTML email with inline CID OFA logo and true hidden BCC.
+
+    Supports:
+      1. HTTP Email Webhook (Power Automate / cloud relay — works on Streamlit Cloud & Windows)
+      2. Local Windows Classic Outlook COM (Exchange Online SSO — works even when M365 SMTP AUTH is disabled)
+      3. Standard SMTP with STARTTLS (with automatic Windows Outlook COM fallback on 5.7.139 SMTP AUTH block)
+    """
     cfg = smtp_settings or load_smtp_settings()
     if not cfg.get("configured"):
-        return False, "SMTP credentials not configured in .streamlit/secrets.toml or environment."
+        return False, (
+            "No email transport configured. Set [email_webhook] or [smtp] in .streamlit/secrets.toml, "
+            "or run on Windows with Classic Outlook signed into Exchange."
+        )
 
     to_clean = _parse_email_list(",".join(to_emails or []))
-    cc_clean = _parse_email_list(",".join(cc_emails or []))
-    bcc_clean = _parse_email_list(",".join(bcc_emails or []))
-
     if not to_clean:
         return False, "No valid recipient email addresses provided."
 
-    # Build deduplicated SMTP envelope recipient list (To + Cc + hidden Bcc)
+    to_low = {a.lower() for a in to_clean}
+    cc_clean = [a for a in _parse_email_list(",".join(cc_emails or [])) if a.lower() not in to_low]
+    to_cc_low = to_low | {a.lower() for a in cc_clean}
+    bcc_clean = [a for a in _parse_email_list(",".join(bcc_emails or [])) if a.lower() not in to_cc_low]
+
+    transport = cfg.get("transport", "smtp")
+
+    if transport == "webhook" and cfg.get("webhook_url"):
+        return _send_via_webhook(
+            subject=subject,
+            html_body=html_body,
+            to_clean=to_clean,
+            cc_clean=cc_clean,
+            bcc_clean=bcc_clean,
+            webhook_url=cfg["webhook_url"],
+            webhook_secret=cfg.get("webhook_secret", ""),
+        )
+
+    if transport == "outlook":
+        return _send_via_outlook_com(
+            subject=subject,
+            html_body=html_body,
+            to_clean=to_clean,
+            cc_clean=cc_clean,
+            bcc_clean=bcc_clean,
+        )
+
+    # Standard SMTP path
     envelope_rcpts: list[str] = []
     seen_env = set()
     for addr in to_clean + cc_clean + bcc_clean:
@@ -890,20 +1132,30 @@ def send_branded_email(
     alt.attach(MIMEText(html_body, "html", "utf-8"))
     msg.attach(alt)
 
-    logo_bytes = _prepare_trimmed_logo_bytes()
-    if logo_bytes:
-        img = MIMEImage(logo_bytes, _subtype="png")
-        img.add_header("Content-ID", "<ofa_logo>")
-        img.add_header("Content-Disposition", "inline", filename="OFA_logo.png")
-        msg.attach(img)
+    if "cid:ofa_logo" in html_body:
+        logo_bytes = _prepare_trimmed_logo_bytes()
+        if logo_bytes:
+            img = MIMEImage(logo_bytes, _subtype="png")
+            img.add_header("Content-ID", "<ofa_logo>")
+            img.add_header("Content-Disposition", "inline", filename="OFA_logo.png")
+            msg.attach(img)
 
     try:
         with smtplib.SMTP(cfg["server"], int(cfg["port"]), timeout=30) as server:
             server.starttls()
             server.login(cfg["username"], cfg["password"])
             server.sendmail(cfg["username"], envelope_rcpts, msg.as_string())
-        return True, f"Sent to {', '.join(to_clean)}" + (f" (BCC: {', '.join(bcc_clean)})" if bcc_clean else "")
+        return True, f"Sent via SMTP to {', '.join(to_clean)}" + (f" (BCC: {', '.join(bcc_clean)})" if bcc_clean else "")
     except Exception as exc:
+        err_str = str(exc)
+        if cfg.get("outlook_available") and ("5.7.139" in err_str or "SmtpClientAuthentication" in err_str):
+            return _send_via_outlook_com(
+                subject=subject,
+                html_body=html_body,
+                to_clean=to_clean,
+                cc_clean=cc_clean,
+                bcc_clean=bcc_clean,
+            )
         return False, f"SMTP send failed: {exc}"
 
 
@@ -1070,10 +1322,12 @@ if __name__ == "__main__":
     parser.add_argument("--no-ai", action="store_true", help="Use deterministic summaries without calling Gemini")
     args = parser.parse_args()
 
-    run_all_digests(
+    results = run_all_digests(
         dry_run=args.dry_run,
         subscription_id=args.subscription_id,
         test_to=args.test_to,
         ignore_dedup=args.ignore_dedup,
         use_ai=not args.no_ai,
     )
+    if any(r.get("status") == "failed" for r in results):
+        sys.exit(1)

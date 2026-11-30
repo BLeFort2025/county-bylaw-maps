@@ -278,6 +278,9 @@ class PipelineLogger:
             "PermissionError",
             "WebDriverException",
             "FAILED (",
+            "-> FAILED |",
+            "SMTP send failed",
+            "Outlook send failed",
             "-- no docs found",
             "[AI Error:",
         )

@@ -508,9 +508,16 @@ def summarize_discussion_with_gemini(
 
     import time
     client = genai.Client(api_key=api_key)
-    for attempt_idx, model_id in enumerate(("gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash")):
-        if attempt_idx > 0:
-            time.sleep(2.0)
+    retry_plan = (
+        ("gemini-3.5-flash-lite", 0.0),
+        ("gemini-3.5-flash-lite", 2.5),
+        ("gemini-3.8-flash", 5.0),
+        ("gemini-3.5-flash-lite", 8.0),
+    )
+    last_err = None
+    for model_id, delay_s in retry_plan:
+        if delay_s > 0:
+            time.sleep(delay_s)
         try:
             resp = client.models.generate_content(
                 model=model_id,
@@ -531,9 +538,12 @@ def summarize_discussion_with_gemini(
                     "key_action_or_date": str(parsed.get("key_action_or_date") or "").strip(),
                     "ai_generated": True,
                 }
-        except Exception:
+        except Exception as exc:
+            last_err = exc
             continue
 
+    if last_err is not None:
+        print(f"    [AI Fallback] {muni}: Gemini summary unavailable ({str(last_err)[:140]})", flush=True)
     return _deterministic_summary(item)
 
 
