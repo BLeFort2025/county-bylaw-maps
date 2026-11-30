@@ -573,7 +573,7 @@ if is_bldg_fees:
                 value=100 if bf_bldg_type == "🐄 Livestock Barn" else 55,
                 step=5,
                 key="lt_bf_val_cost",
-                help="Applied ONLY to valuation-only ($/$1,000 CV) municipalities (e.g., Ottawa, French River, Wawa).",
+                help="Applied to valuation-based ($/$1,000 CV) and greater-of area/valuation municipalities (e.g., Ottawa, McKellar, St Joseph).",
             )
         )
     bf_tier_filter = st.sidebar.selectbox(
@@ -711,7 +711,7 @@ if is_bldg_fees:
         }
         _est = evaluate_bldg_fee(_payload, bf_sqft, is_livestock=_is_live, assumed_cost_per_sqft=bf_assumed_cost)
         _est_base = evaluate_bldg_fee(_payload, bf_sqft, is_livestock=_is_live, assumed_cost_per_sqft=None)
-        _is_val_est = (_est is not None and _est_base is None and bf_assumed_cost is not None)
+        _is_val_est = (_est is not None and bf_assumed_cost is not None and (_est_base is None or abs(_est - _est_base) > 0.01))
         _vs = str(_row.get("BF Verification Status", "") or "")
         _hft = str(_row.get("BF Has Farm Tier", "") or "")
         _pm = str(_row.get("BF Pricing Model", "") or "")
@@ -1268,7 +1268,16 @@ if len(detail_row) == 1:
             _sc1, _sc2 = st.sidebar.columns(2)
             _sc1.metric("🐄 Barn", f"${_est_live:,.0f}" if _est_live is not None else "—")
             _sc2.metric("🚜 Shed", f"${_est_shed:,.0f}" if _est_shed is not None else "—")
-            if bf_assumed_cost is not None and evaluate_bldg_fee(_r_pay, bf_sqft, is_livestock=True) is None:
+            _base_live = evaluate_bldg_fee(_r_pay, bf_sqft, is_livestock=True)
+            _base_shed = evaluate_bldg_fee(_r_pay, bf_sqft, is_livestock=False)
+            _val_active = (
+                bf_assumed_cost is not None
+                and (
+                    (_est_live is not None and (_base_live is None or abs(_est_live - _base_live) > 0.01))
+                    or (_est_shed is not None and (_base_shed is None or abs(_est_shed - _base_shed) > 0.01))
+                )
+            )
+            if _val_active:
                 st.sidebar.caption(f"*Valuation estimate using assumed \\${bf_assumed_cost:,.0f}/ft² construction cost.*")
         if st.sidebar.button("📊 Open in Fee Explorer →", key="lt_bf_jump_fe", use_container_width=True):
             st.session_state["fe_jump_view"] = "🏚️ Farm Building Permit Fees"

@@ -391,7 +391,7 @@ if active_view == VIEW_OPTIONS[0]:
             "Estimate Valuation-Based (per $1k CV) schedules",
             value=False,
             key="fe_bf_val_on",
-            help="Off by default so area-based schedules and construction-value schedules are never silently mixed. Turn on to estimate valuation-only municipalities (e.g., Ottawa, French River, Wawa) using an assumed per-sq.-ft. construction cost.",
+            help="Off by default so area-based schedules and construction-value schedules are never silently mixed. Turn on to estimate valuation-based ($/$1,000 CV) and greater-of area/valuation municipalities (e.g., Ottawa, McKellar, St Joseph) using an assumed per-sq.-ft. construction cost.",
         )
         fe_bf_assumed = None
         if fe_bf_val_on:
@@ -417,7 +417,7 @@ if active_view == VIEW_OPTIONS[0]:
     for _, _r in bf_local.iterrows():
         _est = evaluate_bldg_fee(_r, float(fe_bf_sqft), is_livestock=is_live, assumed_cost_per_sqft=fe_bf_assumed)
         _est_base = evaluate_bldg_fee(_r, float(fe_bf_sqft), is_livestock=is_live, assumed_cost_per_sqft=None)
-        _is_val_est = (_est is not None and _est_base is None and fe_bf_assumed is not None)
+        _is_val_est = (_est is not None and fe_bf_assumed is not None and (_est_base is None or abs(_est - _est_base) > 0.01))
         _, _tier = fee_cost_tier_rgba(
             _est, float(fe_bf_sqft),
             _clean_str(_r.get("verification_status"), ""),
@@ -1508,12 +1508,13 @@ else:
             r = _sub.iloc[0]
             _e = evaluate_bldg_fee(r, float(cmp_sqft), is_livestock=cmp_is_live, assumed_cost_per_sqft=cmp_assumed)
             _eb = evaluate_bldg_fee(r, float(cmp_sqft), is_livestock=cmp_is_live, assumed_cost_per_sqft=None)
+            _is_est_b = (_e is not None and cmp_assumed is not None and (_eb is None or abs(_e - _eb) > 0.01))
             _rows_b.append({
                 "Municipality": nm,
                 "County": _clean_str(r.get("geographic_area")),
                 "Fee": _e,
-                "IsEstimate": (_e is not None and _eb is None and cmp_assumed is not None),
-                "Fee Display": f"{_fmt_dollars(_e)}{' (Est.)' if (_e is not None and _eb is None and cmp_assumed) else ''}" if _e is not None else _clean_str(r.get("pricing_model")),
+                "IsEstimate": _is_est_b,
+                "Fee Display": f"{_fmt_dollars(_e)}{' (Est.)' if _is_est_b else ''}" if _e is not None else _clean_str(r.get("pricing_model")),
                 "Eff. $/ft²": f"${_e / cmp_sqft:.2f}/ft²" if _e is not None else "—",
                 "Year": _fmt_year(r.get("fee_year")),
                 "Pricing Model": _clean_str(r.get("pricing_model")),

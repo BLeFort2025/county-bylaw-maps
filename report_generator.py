@@ -1766,7 +1766,7 @@ def generate_fee_comparison_brief(
             r = m_df.iloc[0]
             est = evaluate_bldg_fee(r, float(bldg_sqft), is_livestock=is_livestock, assumed_cost_per_sqft=assumed_cost_per_sqft)
             est_base = evaluate_bldg_fee(r, float(bldg_sqft), is_livestock=is_livestock, assumed_cost_per_sqft=None)
-            is_val_est = (est is not None and est_base is None and assumed_cost_per_sqft is not None)
+            is_val_est = (est is not None and assumed_cost_per_sqft is not None and (est_base is None or abs(est - est_base) > 0.01))
             item = {
                 "name": nm,
                 "area": _clean(r.get("geographic_area")),
@@ -1808,7 +1808,7 @@ def generate_fee_comparison_brief(
             p_assump = doc.add_paragraph()
             p_assump.paragraph_format.space_after = Pt(4)
             ra = p_assump.add_run(
-                f"Note: Rows marked '(Est.)' use a user-selected construction value assumption of ${round(assumed_cost_per_sqft):,}/ft² applied solely to valuation-based ($/$1,000 CV) schedules."
+                f"Note: Rows marked '(Est.)' use a user-selected construction value assumption of ${round(assumed_cost_per_sqft):,}/ft² applied to valuation-based ($/$1,000 CV) or greater-of area/valuation schedules."
             )
             ra.font.name = FONT_NAME
             ra.font.size = Pt(8)

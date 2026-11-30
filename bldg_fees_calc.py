@@ -205,6 +205,32 @@ def _eval_spec(
                 return round(val, 2)
         return None
 
+    if stype == "higher_of_area_or_valuation":
+        # Dual-basis schedule charging max(area_fee, valuation_fee)
+        # e.g., McKellar, St Joseph, Macdonald Meredith et al, Bonfield, Red Lake, Seguin,
+        # and valuation-only floor schedules (Leeds & Thousand Islands, Greater Napanee, Stone Mills).
+        # When `require_valuation_toggle` is True, returns None unless `assumed_cost_per_sqft` is
+        # provided (keeping valuation-only schedules out of area-only benchmarks/medians while
+        # enforcing their legal $/ft² minimum valuation floor once valuation estimation is turned on).
+        req_val = bool(spec.get("require_valuation_toggle", False))
+        if req_val and (assumed_cost_per_sqft is None or assumed_cost_per_sqft <= 0):
+            return None
+        area_sub = spec.get("area")
+        val_sub = spec.get("valuation")
+        area_fee = (
+            _eval_spec(area_sub, row, getter, sqft, is_livestock, assumed_cost_per_sqft)
+            if isinstance(area_sub, dict)
+            else None
+        )
+        val_fee = (
+            _eval_spec(val_sub, row, getter, sqft, is_livestock, assumed_cost_per_sqft)
+            if isinstance(val_sub, dict)
+            else None
+        )
+        if area_fee is not None and val_fee is not None:
+            return round(max(area_fee, val_fee), 2)
+        return val_fee if val_fee is not None else area_fee
+
     return None
 
 
@@ -225,9 +251,10 @@ def evaluate_bldg_fee(
     is_livestock : bool
         True for Livestock Barn; False for Equipment / Drive Shed / Non-Livestock storage.
     assumed_cost_per_sqft : float | None
-        Optional assumed construction cost ($/ft²) used ONLY when a municipality charges
-        exclusively per $1,000 of construction value (`value_rate_per_1000`). If None,
-        valuation-only schedules return None so incompatible scales are never silently mixed.
+        Optional assumed construction cost ($/ft²) used for valuation-only schedules
+        (`value_rate_per_1000`) and the valuation branch of dual-basis `higher_of_area_or_valuation`
+        schedules. If None, valuation-only schedules return None (never silently mixed with area
+        schedules) and dual-basis area-floor schedules return their guaranteed area-rate floor.
     """
     if sqft is None or sqft <= 0:
         return None
