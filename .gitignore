@@ -43,3 +43,6 @@ chromedriver.log
 logs/
 signals/morning_briefing_draft.html
 signals/county_digests/
+
+# Econometric research external bulk data (FIR, Census, StatsCan)
+research_data/
