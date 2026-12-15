@@ -237,8 +237,9 @@ def site_alt_fee_tier_rgba(
 
     if fee is not None and volume_m3 > 0:
         if fee <= 0.0:
-            lbl = "Waiver ($0 App Fee)" if "waiver" in ags else "Farm Exempt ($0)"
-            return [46, 139, 87, 175], lbl
+            if "waiver" in ags or "waiver" in pm:
+                return [224, 114, 42, 190], "Waiver Req. ($0 App + Costs)"
+            return [46, 139, 87, 175], "Farm Exempt ($0)"
         eff = float(fee) / float(volume_m3)
         if eff < 1.00:
             return [72, 128, 148, 175], "Low (< $1.00/m³)"

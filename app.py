@@ -83,6 +83,7 @@ def load_executive_summary():
     scorecard_rows = []
     total_active = 0
     total_yes = 0
+    total_conditional = 0
     total_partial = 0
     total_no = 0
     total_expiring = 0
@@ -90,19 +91,21 @@ def load_executive_summary():
     for cat_label, status_col, name_col, exp_col, desc in categories:
         st_series = df[status_col].fillna("NOT KNOWN").astype(str).str.strip().str.upper()
         yes_count = int((st_series == "YES").sum())
+        cond_count = int((st_series == "CONDITIONAL").sum())
         partial_count = int((st_series == "PARTIAL").sum())
         no_count = int((st_series == "NO").sum())
-        active_count = yes_count + partial_count + no_count
+        active_count = yes_count + cond_count + partial_count + no_count
 
         exp_raw = df[exp_col].fillna("").astype(str).str.strip() if exp_col in df.columns else pd.Series([""] * len(df))
         exp_dt = pd.to_datetime(exp_raw, errors="coerce")
         days = (exp_dt - today).dt.days
-        expiring_count = int(((st_series.isin(["YES", "PARTIAL", "NO"])) & exp_dt.notna() & (days <= 540)).sum())
+        expiring_count = int(((st_series.isin(["YES", "CONDITIONAL", "PARTIAL", "NO"])) & exp_dt.notna() & (days <= 540)).sum())
 
         rate = round((yes_count / active_count * 100), 1) if active_count > 0 else 0.0
 
         total_active += active_count
         total_yes += yes_count
+        total_conditional += cond_count
         total_partial += partial_count
         total_no += no_count
         total_expiring += expiring_count
@@ -113,6 +116,7 @@ def load_executive_summary():
                 "Key Provision": desc,
                 "Active": active_count,
                 "Full (YES)": yes_count,
+                "Conditional": cond_count,
                 "Partial": partial_count,
                 "No Exemp.": no_count,
                 "Expiring": expiring_count,
@@ -124,7 +128,7 @@ def load_executive_summary():
     signal_count = 0
     bf_snap = {"audited": 0, "farm_tiers": 0, "med_10k_barn": None, "med_2500_shed": None}
     dc_snap = {"audited": 0, "active_dc": 0, "charged_barn": 0, "charged_gh": 0, "charged_can": 0, "med_barn": None}
-    sa_snap = {"active_bylaws": 0, "verified": 0, "exempt_zero": 0, "per_m3_cnt": 0, "med_15k": None, "bans": 0}
+    sa_snap = {"active_bylaws": 0, "verified": 0, "exempt_zero": 0, "waiver_zero": 0, "per_m3_cnt": 0, "med_15k": None, "bans": 0}
     try:
         conn = get_connection()
         sig_df = pd.read_sql_query("SELECT COUNT(*) AS cnt FROM scanner_signals", conn.conn)
@@ -182,9 +186,9 @@ def load_executive_summary():
             _sa_active = sa_df[~_sa_vs.str.contains("No Bylaw", case=False, na=False) & _sa_vs.ne("")]
             sa_snap["active_bylaws"] = len(_sa_active)
             sa_snap["verified"] = int(_sa_active["fee_verification_status"].fillna("").astype(str).str.startswith("Verified").sum())
-            sa_snap["exempt_zero"] = int(
-                _sa_active["ag_import_fee_status"].fillna("").astype(str).isin(["Exempt ($0)", "Waiver Available ($0 App Fee)"]).sum()
-            )
+            _sa_ags_s = _sa_active["ag_import_fee_status"].fillna("").astype(str)
+            sa_snap["exempt_zero"] = int((_sa_ags_s == "Exempt ($0)").sum())
+            sa_snap["waiver_zero"] = int((_sa_ags_s == "Waiver Available ($0 App Fee)").sum())
             _m3 = pd.to_numeric(_sa_active["per_m3_rate"], errors="coerce").dropna()
             sa_snap["per_m3_cnt"] = int((_m3 > 0).sum())
             _e15 = pd.to_numeric(_sa_active["est_fee_15000_m3"], errors="coerce").dropna()
@@ -202,6 +206,7 @@ def load_executive_summary():
         "total_records": len(df) * 8,
         "total_active": total_active,
         "total_yes": total_yes,
+        "total_conditional": total_conditional,
         "total_partial": total_partial,
         "total_no": total_no,
         "total_expiring": total_expiring,
@@ -233,8 +238,8 @@ if summary is not None:
         st.metric("Full Exempt (YES)", f"{summary['total_yes']:,}")
         st.caption(f"{overall_pct}% of active bylaws")
     with k4:
-        st.metric("Partial Exempt", f"{summary['total_partial']:,}")
-        st.caption("Statutory minimum only")
+        st.metric("Cond. / Partial", f"{summary['total_conditional'] + summary['total_partial']:,}")
+        st.caption(f"{summary['total_conditional']:,} conditional · {summary['total_partial']:,} partial")
     with k5:
         st.metric("No Exemption (NO)", f"{summary['total_no']:,}")
         st.caption("Advocacy letter targets")
@@ -329,6 +334,7 @@ if summary is not None:
             "Key Provision": st.column_config.TextColumn("Key Provision", width="medium"),
             "Active": st.column_config.NumberColumn("Active", width="small"),
             "Full (YES)": st.column_config.NumberColumn("YES", width="small"),
+            "Conditional": st.column_config.NumberColumn("Cond.", width="small"),
             "Partial": st.column_config.NumberColumn("Partial", width="small"),
             "No Exemp.": st.column_config.NumberColumn("NO", width="small"),
             "Expiring": st.column_config.NumberColumn("Expiring", width="small"),
@@ -415,7 +421,7 @@ if summary is not None:
             st.markdown(
                 _snap_kpi_html([
                     ("Active Bylaws", f"{_sa_s['active_bylaws']}", f"{_sa_s['verified']} verified"),
-                    ("Exempt ($0)", f"{_sa_s['exempt_zero']}", f"{_sa_s['bans']} fill bans"),
+                    ("Exempt ($0)", f"{_sa_s['exempt_zero']}", f"{_sa_s['waiver_zero']} waivers · {_sa_s['bans']} bans"),
                     (
                         "Med. 15k m³",
                         f"${round(_sa_s['med_15k']):,}" if _sa_s["med_15k"] is not None else "—",

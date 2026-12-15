@@ -76,17 +76,19 @@ def canon(x: str) -> str:
     }
     return aliases.get(s, s)
 
-YES_SET     = {"YES","Y","TRUE","T","1","ALLOW","ALLOWED","PERMITTED","PERMIT","EXEMPT","EXEMPTION","EXCEPTION","PRESENT","EXISTS"}
-NO_SET      = {"NO","N","FALSE","F","0","2","NOT ALLOWED","PROHIBITED","ABSENT"}
-PARTIAL_SET = {"PARTIAL","CONDITIONAL"}
-OTHER_SET   = {"OTHER","3"}
-NO_BYLAW    = {"4"}   # Access code: municipality has no bylaw at all
-UNKNOWN_SET = {"UNKNOWN","NOT KNOWN","N/A","NA","NOT APPLICABLE","UNSURE","TBD","", "-", "NULL", "NONE", "NONE (UNKNOWN)", "5"}
+YES_SET         = {"YES","Y","TRUE","T","1","ALLOW","ALLOWED","PERMITTED","PERMIT","EXEMPT","EXEMPTION","EXCEPTION","PRESENT","EXISTS"}
+NO_SET          = {"NO","N","FALSE","F","0","2","NOT ALLOWED","PROHIBITED","ABSENT"}
+CONDITIONAL_SET = {"CONDITIONAL","WAIVER","WAIVER REQUIRED"}
+PARTIAL_SET     = {"PARTIAL"}
+OTHER_SET       = {"OTHER","3"}
+NO_BYLAW        = {"4"}   # Access code: municipality has no bylaw at all
+UNKNOWN_SET     = {"UNKNOWN","NOT KNOWN","N/A","NA","NOT APPLICABLE","UNSURE","TBD","", "-", "NULL", "NONE", "NONE (UNKNOWN)", "5"}
 
 def status_val(v, treat_text_as_yes=False) -> str:
     s = strip_nbsp_and_space(v).upper()
     if s in YES_SET: return "YES"
     if s in NO_SET:  return "NO"
+    if s in CONDITIONAL_SET: return "CONDITIONAL"
     if s in PARTIAL_SET: return "PARTIAL"
     if s in OTHER_SET: return "YES"
     if s in NO_BYLAW: return "N/A"   # No bylaw → not applicable
@@ -161,9 +163,10 @@ def compute_status_columns(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
 
 def agg_status(values: pd.Series) -> str:
     vals = set(v if isinstance(v, str) else str(v) for v in values)
-    if "NO" in vals:      return "NO"
-    if "PARTIAL" in vals: return "PARTIAL"
-    if "YES" in vals:     return "YES"
+    if "NO" in vals:          return "NO"
+    if "CONDITIONAL" in vals: return "CONDITIONAL"
+    if "PARTIAL" in vals:     return "PARTIAL"
+    if "YES" in vals:         return "YES"
     return "NOT KNOWN"
 
 def agg_first_non_empty(values: pd.Series) -> str:
@@ -203,6 +206,7 @@ META_TEXT_COLS = [
     "Bylaw Name Forest Conservation", "Tree Cutting Bylaw Link", "Date Bylaw Enacted 6 (Regional)",
     "Bylaw Name Backyard Chicken", "Backyard Chicken Bylaw Link", "Date Bylaw Enacted 7 (Regional)",
     "Bylaw Name Fence", "Link to Fence Bylaw", "Date Bylaw Enacted 8",
+    "Fence Barbed Wire Rules", "Fence Electric Voltage Spec", "Fence Electric Signage Req",
     "Bylaw Name Building Fees", "Link to Building Fees Bylaw", "Date Bylaw Enacted 9",
 ]
 

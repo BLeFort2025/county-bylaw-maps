@@ -121,10 +121,28 @@ def resolve_welfare_codes(val) -> str:
 
 
 def resolve_yes_no(val):
-    """Resolve an integer/string code to a human-readable Yes/No value."""
-    if val is None:
+    """Resolve an integer/string code to a consistent human-readable Yes/No/Conditional/Partial value."""
+    if val is None or (isinstance(val, float) and pd.isna(val)):
         return "N/A"
-    return YES_NO_LOOKUP.get(val, YES_NO_LOOKUP.get(str(val), str(val)))
+    if val in YES_NO_LOOKUP:
+        return YES_NO_LOOKUP[val]
+    s = str(val).strip()
+    if s in YES_NO_LOOKUP:
+        return YES_NO_LOOKUP[s]
+    upper = s.upper()
+    if upper == "YES":
+        return "Yes"
+    if upper == "NO":
+        return "No"
+    if upper in ("CONDITIONAL", "WAIVER REQUIRED", "WAIVER"):
+        return "Conditional"
+    if upper == "PARTIAL":
+        return "Partial"
+    if upper == "N/A":
+        return "N/A"
+    if upper == "NOT KNOWN":
+        return "NOT KNOWN"
+    return s if s else "N/A"
 
 
 # ── Queries ──
@@ -570,6 +588,9 @@ def export_map_dataframe(conn) -> pd.DataFrame:
             row["Municipality Has Fence Bylaw"]                          = d.get("has_fence_bylaw", "")
             row["Farm Exemption for Security fencing prohibitions"]      = d.get("security_fencing_exemption", "")
             row["Farm Exemption for Electrified fencing prohibitions"]   = d.get("electrified_fencing_exemption", "")
+            row["Fence Barbed Wire Rules"]                               = d.get("barbed_wire_rules", "")
+            row["Fence Electric Voltage Spec"]                           = d.get("electric_fence_voltage_spec", "")
+            row["Fence Electric Signage Req"]                            = d.get("electric_fence_signage_req", "")
             row["Bylaw Name Fence"]                                      = d["bylaw_name"]
             row["Link to Fence Bylaw"]                                   = d["bylaw_link"]
             row["Date Bylaw Enacted 8"]                                  = d["date_enacted"]
@@ -983,7 +1004,7 @@ def get_upcoming_bylaw_renewals(
 ) -> list[dict]:
     """Return all recorded bylaws expiring within the next `months_ahead` months for the given municipalities.
 
-    Covers all 7 bylaw categories across Upper Tier (County/Region), Lower Tier, and Single Tier
+    Covers all 8 bylaw categories across Upper Tier (County/Region), Lower Tier, and Single Tier
     municipalities, resolving integer exemption codes to clean human-readable labels.
     """
     if not municipality_ids:

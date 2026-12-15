@@ -53,6 +53,7 @@ BORDER_GRAY = "D6D1CB"        # Subtle table & callout border
 GREEN_BG = "D4EDDA"
 RED_BG = "F8D7DA"
 AMBER_BG = "FFF3CD"
+CONDITIONAL_BG = "FCE0C8"     # Soft burnt-orange tint (Conditional / Waiver-Gated / Restricted)
 
 PAGE_WIDTH_IN = 7.0           # 8.5" page with 0.75" left/right margins
 
@@ -84,13 +85,13 @@ SHORT_DETAIL_FIELDS = {
         ("fee_calculation", "Fee Summary", 2.90),
     ],
     "SITE_ALT": [
-        ("farm_exemption", "Farm Exempt.", 0.62),
-        ("nfp_exemption_scope", "NFP Scope", 1.25),
-        ("excess_soil_reg_406_19", "O. Reg. 406/19", 0.68),
-        ("fill_captures_ag_materials", "Fill Ag Risk", 0.90),
-        ("ag_import_fee_status", "Ag Import Fee", 1.00),
-        ("per_m3_rate", "$/m³", 0.58),
-        ("est_fee_15000_m3", "15k m³ Est.", 0.72),
+        ("farm_exemption", "Farm Exempt.", 0.78),
+        ("nfp_exemption_scope", "NFP Scope", 1.12),
+        ("excess_soil_reg_406_19", "O. Reg. 406/19", 0.58),
+        ("fill_captures_ag_materials", "Fill Ag Risk", 0.94),
+        ("ag_import_fee_status", "Ag Import Fee", 0.96),
+        ("per_m3_rate", "$/m³", 0.66),
+        ("est_fee_15000_m3", "15k m³ Est.", 0.71),
     ],
     "LGD": [
         ("has_lgd_definition", "LGD Def.", 0.78),
@@ -113,10 +114,10 @@ SHORT_DETAIL_FIELDS = {
         ("has_fence_bylaw", "Has Bylaw", 0.68),
         ("applies_all_lands", "All Lands", 0.68),
         ("replaces_lfa", "Replaces LFA", 0.76),
-        ("security_fencing_exemption", "Security Exempt", 0.82),
-        ("electrified_fencing_exemption", "Electric Exempt", 0.82),
+        ("security_fencing_exemption", "Barbed / Sec.", 0.84),
+        ("electrified_fencing_exemption", "Electric Exempt", 0.84),
         ("equal_apportionment", "Equal Apport.", 0.74),
-        ("apportionment_bylaw", "Cost-Sharing Bylaw", 1.15),
+        ("apportionment_bylaw", "Cost-Sharing Bylaw", 1.11),
     ],
     "BLDG_FEES": [
         ("fee_year", "Year", 0.48),
@@ -198,11 +199,23 @@ LONG_WORDING_FIELDS = {
     ],
 }
 
+# Technical agricultural fencing specification table rendered in Fence Bylaws section
+FENCE_TECH_FIELDS = [
+    ("barbed_wire_rules", "Barbed Wire (Height & Use)", 2.05),
+    ("electric_fence_voltage_spec", "Electric Fence Max Voltage / Limit", 1.95),
+    ("electric_fence_signage_req", "Awareness / Warning Signage", 1.80),
+]
+
 # Fields that appear in BOTH the compact table (when short) and full wording block (when long).
 INLINE_SUMMARY_THRESHOLD = 85
 
 _INVALID_XML_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _GEMINI_TAG_RE = re.compile(r"^\[GEMINI\s+TIER\s*\d+\s*:\s*([^\]]+)\]\s*", re.IGNORECASE)
+_CITATION_BRACKET_RE = re.compile(r"\s*【[^】]*(?:】|$)")
+_TRAILING_DANGLING_WORDS = {
+    "a", "an", "the", "to", "of", "in", "on", "for", "at", "by", "or", "and",
+    "with", "from", "that", "which", "where", "is", "are", "be", "as", "not",
+}
 
 
 # ══════════════════════════════════════════════════════════════
@@ -227,17 +240,41 @@ def _is_empty(val):
     return not s or s.lower() in ("nan", "none")
 
 
-def _clean(val, max_len=None, single_line=False):
-    """Clean a value for display without truncating unless max_len is explicitly passed."""
+def _clean(val, max_len=None, single_line=False, prose=False):
+    """Clean a value for display without truncating unless max_len is explicitly passed.
+
+    When `prose=True`, also strips legacy citation markers (e.g. '【...】') and
+    gracefully terminates legacy 255-character Access Short Text mid-word cutoffs
+    with an explicit notice to consult the linked municipal by-law.
+    """
     if _is_empty(val):
         return "—"
-    s = _sanitize_xml(val)
+    raw = _sanitize_xml(val)
+    raw_len = len(raw)
+    s = raw
     # Replace internal automated-extraction prefix with clean reader-friendly phrasing
     m = _GEMINI_TAG_RE.match(s)
     if m:
         term = m.group(1).strip()
         rest = s[m.end():].strip()
         s = f'Matched term ("{term}"): {rest}' if rest else f'Matched term: "{term}"'
+    if prose:
+        had_broken_bracket = bool(re.search(r"【[^】]*$", s))
+        s = _CITATION_BRACKET_RE.sub("", s).strip()
+        # Strip legacy ChatGPT citation markers (e.g. ':contentReference[oaicite:...]' or truncated ':contentReference')
+        had_broken_cref = bool(re.search(r":contentReference(?:\[[^\]]*)?$", s, flags=re.IGNORECASE))
+        s = re.sub(r"\s*:contentReference(?:\[[^\]]*\])?", "", s, flags=re.IGNORECASE).strip()
+        # Strip bare inline web-source artifacts glued to text/parens (e.g. ')reddit.com', 'by-lawreddit.com')
+        s = re.sub(r"(?<=[\)\w])(?:reddit\.com|escribemeetings\.com)\b", "", s, flags=re.IGNORECASE)
+        # Detect Microsoft Access 255-char Short Text hard cutoff mid-word/mid-sentence
+        # (Allow ';' as valid clause-ending punctuation for verbatim statutory clauses.)
+        if (250 <= raw_len <= 255 or had_broken_bracket or had_broken_cref) and s and s[-1] not in '.!?"\');':
+            if not had_broken_bracket and not had_broken_cref and " " in s:
+                # Drop likely partial final word and any dangling trailing preposition/punctuation
+                s = s.rsplit(" ", 1)[0].rstrip(" ,;:-–—(")
+                while " " in s and s.rsplit(" ", 1)[1].lower() in _TRAILING_DANGLING_WORDS:
+                    s = s.rsplit(" ", 1)[0].rstrip(" ,;:-–—(")
+            s = s.rstrip(" ,;:-–—(") + "… [Legacy note truncated at 255 characters in source import — consult linked municipal by-law for complete text.]"
     if single_line:
         s = re.sub(r"\s*\n+\s*", " — ", s)
     if max_len is not None and len(s) > max_len:
@@ -273,6 +310,8 @@ def _resolve(val):
     upper = str(res).strip().upper()
     if upper == "YES":
         return "Yes"
+    if upper in ("CONDITIONAL", "WAIVER REQUIRED", "WAIVER"):
+        return "Conditional"
     if upper == "PARTIAL":
         return "Partial"
     if upper == "NO":
@@ -282,6 +321,16 @@ def _resolve(val):
     if upper == "NOT KNOWN":
         return "Not Known"
     return str(res).strip() or "—"
+
+
+def _resolve_row_status(row):
+    """Resolve a bylaw row's exemption status, mapping confirmed 'NO BY-LAW IN PLACE' rows to 'N/A'."""
+    status = _resolve(row.get("exemption_status"))
+    if status == "—":
+        prog = _sanitize_xml(row.get("progress_label")).upper()
+        if prog == "NO BY-LAW IN PLACE":
+            return "N/A"
+    return status
 
 
 def _set_cell_shading(cell, hex_color):
@@ -420,6 +469,8 @@ def _status_bg(status):
     s = str(status).strip().upper()
     if s == "YES":
         return GREEN_BG
+    if s in ("CONDITIONAL", "WAIVER REQUIRED", "WAIVER"):
+        return CONDITIONAL_BG
     if s == "NO":
         return RED_BG
     if s in ("PARTIAL", "N/A", "NOT KNOWN", "NO EXPLICIT EXEMPTION FOUND"):
@@ -698,7 +749,7 @@ def _add_cover_page(doc, scope, scope_value, include_full_wordings=True):
 
 
 def _add_executive_summary(doc, data):
-    """Exemption scorecard across all 7 categories."""
+    """Exemption scorecard across all 8 categories."""
     munis = data["municipalities"]
     bylaws = data["bylaws"]
     signals = data["signals"]
@@ -726,28 +777,29 @@ def _add_executive_summary(doc, data):
         _body_para(doc, f"Detailed bylaw analysis for {data['scope_value']}.")
 
     _heading(doc, "Exemption Scorecard", level=2)
-    headers = ["Category", "Yes", "Partial", "No", "N/A", "Unknown", "Total", "Bylaw %", "Full Exempt %"]
+    headers = ["Category", "Yes", "Cond.", "Partial", "No", "N/A", "Unknown", "Total", "Bylaw %", "Full Exempt %"]
     rows = []
 
     for cat in CATEGORY_ORDER:
-        cat_bylaws = bylaws[bylaws["category"] == cat]
+        cat_bylaws = bylaws[bylaws["category"] == cat] if (not bylaws.empty and "category" in bylaws.columns) else pd.DataFrame()
         if cat_bylaws.empty:
-            rows.append([CATEGORY_NAMES[cat], "0", "0", "0", "0", "0", "0", "—", "—"])
+            rows.append([CATEGORY_NAMES[cat], "0", "0", "0", "0", "0", "0", "0", "—", "—"])
             continue
-        statuses = cat_bylaws["exemption_status"].apply(_resolve)
+        statuses = cat_bylaws.apply(_resolve_row_status, axis=1)
         yes = int((statuses == "Yes").sum())
+        cond = int((statuses == "Conditional").sum())
         partial = int((statuses == "Partial").sum())
         no = int((statuses == "No").sum())
         na = int(statuses.isin(["N/A"]).sum())
-        nk = int(len(statuses) - yes - partial - no - na)
+        nk = int(len(statuses) - yes - cond - partial - no - na)
         total = int(len(statuses))
 
-        active_bylaws = yes + partial + no
+        active_bylaws = yes + cond + partial + no
         bylaw_cov = f"{active_bylaws / total * 100:.0f}%" if total > 0 else "—"
         exempt_cov = f"{yes / active_bylaws * 100:.0f}%" if active_bylaws > 0 else "—"
 
         rows.append([
-            CATEGORY_NAMES[cat], str(yes), str(partial), str(no), str(na),
+            CATEGORY_NAMES[cat], str(yes), str(cond), str(partial), str(no), str(na),
             str(nk), str(total), bylaw_cov, exempt_cov,
         ])
 
@@ -755,16 +807,27 @@ def _add_executive_summary(doc, data):
         doc,
         headers,
         rows,
-        col_widths=[1.85, 0.50, 0.58, 0.50, 0.50, 0.72, 0.55, 0.85, 0.95],
-        center_cols=[1, 2, 3, 4, 5, 6, 7, 8],
+        col_widths=[1.68, 0.44, 0.50, 0.52, 0.44, 0.44, 0.66, 0.52, 0.85, 0.95],
+        center_cols=[1, 2, 3, 4, 5, 6, 7, 8, 9],
     )
 
     for i, row_data in enumerate(rows):
-        cov = row_data[8]
+        cov = row_data[9]
         if cov != "—":
             pct = int(cov.replace("%", ""))
             bg = GREEN_BG if pct >= 70 else AMBER_BG if pct >= 40 else RED_BG
-            _set_cell_shading(table.rows[i + 1].cells[8], bg)
+            _set_cell_shading(table.rows[i + 1].cells[9], bg)
+
+    _body_para(
+        doc,
+        "Note: 'Cond.' denotes Conditional exemptions where agricultural use requires a discretionary municipal waiver, "
+        "external board determination, or restrictive technical limits (such as 12-volt electric fence caps or minimum "
+        "barbed-wire height rules). 'Full Exempt %' counts only unconditional 'Yes' exemptions.",
+        space_after=Pt(4),
+        size=Pt(8.5),
+        italic=True,
+        color=MUTED_TEXT,
+    )
 
     doc.add_page_break()
 
@@ -775,7 +838,11 @@ def _add_category_section(doc, data, cat_code, include_full_wordings=True):
     bylaws = data["bylaws"]
     details_df = data["details"].get(cat_code, pd.DataFrame())
     cat_name = CATEGORY_NAMES[cat_code]
-    cat_bylaws = bylaws[bylaws["category"] == cat_code].copy()
+    cat_bylaws = (
+        bylaws[bylaws["category"] == cat_code].copy()
+        if (not bylaws.empty and "category" in bylaws.columns)
+        else pd.DataFrame()
+    )
 
     _heading(doc, cat_name)
 
@@ -784,18 +851,24 @@ def _add_category_section(doc, data, cat_code, include_full_wordings=True):
         doc.add_page_break()
         return
 
-    statuses = cat_bylaws["exemption_status"].apply(_resolve)
+    statuses = cat_bylaws.apply(_resolve_row_status, axis=1)
     yes = int((statuses == "Yes").sum())
+    cond = int((statuses == "Conditional").sum())
     partial = int((statuses == "Partial").sum())
     no = int((statuses == "No").sum())
     na = int(statuses.isin(["N/A"]).sum())
     total = int(len(statuses))
 
-    active_bylaws = yes + partial + no
+    active_bylaws = yes + cond + partial + no
     bylaw_cov = f"{active_bylaws / total * 100:.0f}%" if total > 0 else "0%"
     exempt_cov = f"{yes / active_bylaws * 100:.0f}%" if active_bylaws > 0 else "N/A"
 
     bylaw_word = "active bylaw" if active_bylaws == 1 else "active bylaws"
+    cond_clause = (
+        f", {cond} {'has' if cond == 1 else 'have'} a conditional (waiver-gated or technically restricted) exemption"
+        if cond > 0
+        else ""
+    )
     partial_clause = (
         f", {partial} {'has' if partial == 1 else 'have'} a partial (statutory-only) exemption"
         if partial > 0
@@ -807,9 +880,31 @@ def _add_category_section(doc, data, cat_code, include_full_wordings=True):
     _body_para(
         doc,
         f"Bylaw presence: {bylaw_cov} ({active_bylaws} {bylaw_word} identified out of {total} municipalities). "
-        f"Full farm exemption coverage: {exempt_cov} ({yes} out of {active_bylaws} {bylaw_word}){partial_clause}; "
+        f"Full farm exemption coverage: {exempt_cov} ({yes} out of {active_bylaws} {bylaw_word}){cond_clause}{partial_clause}; "
         f"{no} {no_verb} no exemption, and {na} {na_word} not have this type of bylaw.",
     )
+
+    if cat_code == "FENCES":
+        p_scope = doc.add_paragraph()
+        p_scope.paragraph_format.space_before = Pt(2)
+        p_scope.paragraph_format.space_after = Pt(6)
+        p_scope.paragraph_format.left_indent = Inches(0.08)
+        _set_paragraph_shading_and_border(p_scope, fill_hex=WARM_TINT_BG, left_border_hex=HEADER_BG, left_sz="18")
+        r_lbl = p_scope.add_run("Technical Scope (Barbed Wire & Electric Fencing): ")
+        r_lbl.font.name = FONT_NAME
+        r_lbl.font.size = Pt(8.8)
+        r_lbl.bold = True
+        r_lbl.font.color.rgb = OFA_BLUEWOOD
+        r_body = p_scope.add_run(
+            "In addition to Line Fences Act applicability, this section tracks agricultural rules for barbed wire "
+            "(height and permitted use) and electric fencing (maximum voltage limits and awareness/warning signage). "
+            "Bylaws that cap agricultural fence conductors at '12 volts' conflict with standard CSA C22.2 No. 103 / "
+            "UL 69 agricultural energizers—which may use a 12-volt battery supply but emit safe, pulsed low-amperage "
+            "3,000–10,000 volt shocks needed for livestock containment—and are classified as Conditional."
+        )
+        r_body.font.name = FONT_NAME
+        r_body.font.size = Pt(8.8)
+        r_body.font.color.rgb = DARK_TEXT
 
     if scope == "provincial":
         _add_category_provincial(doc, cat_bylaws)
@@ -824,10 +919,19 @@ def _add_category_provincial(doc, cat_bylaws):
     _heading(doc, "County / Region Summary", level=2)
 
     cat_bylaws = cat_bylaws.copy()
-    cat_bylaws["_status"] = cat_bylaws["exemption_status"].apply(_resolve)
+    cat_bylaws["_status"] = cat_bylaws.apply(_resolve_row_status, axis=1)
+    has_cond = bool((cat_bylaws["_status"] == "Conditional").any())
     has_partial = bool((cat_bylaws["_status"] == "Partial").any())
 
-    if has_partial:
+    if has_cond and has_partial:
+        headers = ["County / Region", "Yes", "Cond.", "Partial", "No", "N/A", "Unknown", "Total", "Bylaw %", "Full Exempt %"]
+        widths = [1.68, 0.44, 0.50, 0.52, 0.44, 0.44, 0.66, 0.52, 0.85, 0.95]
+        center_cols = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    elif has_cond:
+        headers = ["County / Region", "Yes", "Cond.", "No", "N/A", "Unknown", "Total", "Bylaw %", "Full Exempt %"]
+        widths = [1.85, 0.50, 0.58, 0.50, 0.50, 0.72, 0.55, 0.85, 0.95]
+        center_cols = [1, 2, 3, 4, 5, 6, 7, 8]
+    elif has_partial:
         headers = ["County / Region", "Yes", "Partial", "No", "N/A", "Unknown", "Total", "Bylaw %", "Full Exempt %"]
         widths = [1.85, 0.50, 0.58, 0.50, 0.50, 0.72, 0.55, 0.85, 0.95]
         center_cols = [1, 2, 3, 4, 5, 6, 7, 8]
@@ -842,17 +946,22 @@ def _add_category_provincial(doc, cat_bylaws):
         county = county if county and str(county).strip() else "Unassigned"
         s = group["_status"]
         yes = int((s == "Yes").sum())
+        cond = int((s == "Conditional").sum())
         partial = int((s == "Partial").sum())
         no = int((s == "No").sum())
         na = int(s.isin(["N/A"]).sum())
-        nk = int(len(s) - yes - partial - no - na)
+        nk = int(len(s) - yes - cond - partial - no - na)
         total = int(len(s))
 
-        active_bylaws = yes + partial + no
+        active_bylaws = yes + cond + partial + no
         bylaw_cov = f"{active_bylaws / total * 100:.0f}%" if total > 0 else "—"
         exempt_cov = f"{yes / active_bylaws * 100:.0f}%" if active_bylaws > 0 else "—"
 
-        if has_partial:
+        if has_cond and has_partial:
+            rows.append([county, str(yes), str(cond), str(partial), str(no), str(na), str(nk), str(total), bylaw_cov, exempt_cov])
+        elif has_cond:
+            rows.append([county, str(yes), str(cond), str(no), str(na), str(nk), str(total), bylaw_cov, exempt_cov])
+        elif has_partial:
             rows.append([county, str(yes), str(partial), str(no), str(na), str(nk), str(total), bylaw_cov, exempt_cov])
         else:
             rows.append([county, str(yes), str(no), str(na), str(nk), str(total), bylaw_cov, exempt_cov])
@@ -898,7 +1007,7 @@ def _add_category_detail(doc, cat_code, cat_bylaws, details_df, include_full_wor
     headers = ["Municipality", "Exemption", "Bylaw Name", "Enacted", "Expiry"]
     rows = []
     for _, b in cat_bylaws.iterrows():
-        status = _resolve(b["exemption_status"])
+        status = _resolve_row_status(b)
         rows.append([
             _clean(b.get("municipality_name")),
             status,
@@ -911,7 +1020,7 @@ def _add_category_detail(doc, cat_code, cat_bylaws, details_df, include_full_wor
         doc,
         headers,
         rows,
-        col_widths=[1.45, 0.85, 2.90, 0.90, 0.90],
+        col_widths=[1.45, 0.98, 2.77, 0.90, 0.90],
         center_cols=[1, 3, 4],
     )
     for i, row_data in enumerate(rows):
@@ -963,12 +1072,28 @@ def _add_category_detail(doc, cat_code, cat_bylaws, details_df, include_full_wor
             center_cols = [idx + 1 for idx, (f, _, _) in enumerate(short_fields) if f not in left_fields]
 
             d_rows = []
+            has_waiver_zero_note = False
             for _, row in short_df.iterrows():
                 d_row = [_clean(row.get("municipality_name"))]
+                is_waiver_row = (
+                    "waiver" in _sanitize_xml(row.get("ag_import_fee_status")).lower()
+                    or "waiver" in _sanitize_xml(row.get("fee_pricing_model")).lower()
+                )
                 for field, _, _ in short_fields:
                     raw_val = row.get(field)
                     if field == "welfare_requirements":
                         val = _clean(resolve_welfare_codes(raw_val)) if not _is_empty(raw_val) else "—"
+                    elif field == "fill_captures_ag_materials":
+                        cleaned_fill = _clean(raw_val, single_line=True)
+                        # Insert spaces around slash so 'Compost / Manure' wraps cleanly at word boundaries
+                        val = cleaned_fill.replace("Compost/Manure", "Compost / Manure")
+                    elif field == "ag_import_fee_status":
+                        cleaned_ags = _clean(raw_val, single_line=True)
+                        if "waiver" in cleaned_ags.lower():
+                            val = "Waiver Req. ($0 App + Costs)"
+                            has_waiver_zero_note = True
+                        else:
+                            val = cleaned_ags
                     elif field == "fee_year":
                         if _is_empty(raw_val):
                             val = "—"
@@ -1002,7 +1127,12 @@ def _add_category_detail(doc, cat_code, cat_bylaws, details_df, include_full_wor
                             val = "—"
                         else:
                             try:
-                                val = f"${float(raw_val):,.0f}"
+                                fnum = float(raw_val)
+                                if field in ("est_fee_500_m3", "est_fee_5000_m3", "est_fee_15000_m3") and fnum <= 0 and is_waiver_row:
+                                    val = "$0 App*"
+                                    has_waiver_zero_note = True
+                                else:
+                                    val = f"${fnum:,.0f}"
                             except Exception:
                                 val = _clean(raw_val, single_line=True)
                     elif field == "fees_bylaw_name":
@@ -1022,14 +1152,97 @@ def _add_category_detail(doc, cat_code, cat_bylaws, details_df, include_full_wor
                             val = cleaned
                     else:
                         s_raw = _sanitize_xml(raw_val) if not _is_empty(raw_val) else ""
-                        if s_raw in ("1", "2", "3", "4", "5") or s_raw.upper() in ("YES", "PARTIAL", "NO", "N/A", "NOT KNOWN"):
+                        if s_raw in ("1", "2", "3", "4", "5") or s_raw.upper() in ("YES", "CONDITIONAL", "PARTIAL", "NO", "N/A", "NOT KNOWN"):
                             val = _resolve(s_raw)
                         else:
                             val = _clean(raw_val, single_line=True)
                     d_row.append(val)
                 d_rows.append(d_row)
 
-            _add_table(doc, d_headers, d_rows, col_widths=d_widths, center_cols=center_cols)
+            d_table = _add_table(doc, d_headers, d_rows, col_widths=d_widths, center_cols=center_cols)
+
+            # Apply semantic status shading on key exemption columns inside Detailed Comparison
+            shaded_detail_fields = {"farm_exemption", "security_fencing_exemption", "electrified_fencing_exemption"}
+            for f_idx, (field, _, _) in enumerate(short_fields):
+                if field in shaded_detail_fields:
+                    c_idx = f_idx + 1
+                    for r_idx, row_vals in enumerate(d_rows):
+                        bg = _status_bg(row_vals[c_idx])
+                        if bg:
+                            _set_cell_shading(d_table.rows[r_idx + 1].cells[c_idx], bg)
+
+            if cat_code == "SITE_ALT" and has_waiver_zero_note:
+                _body_para(
+                    doc,
+                    "* '$0 App*' reflects only the municipal waiver application fee. Discretionary agricultural waivers "
+                    "are not guaranteed and typically require owner-paid Qualified Person justification reports, "
+                    "O. Reg. 406/19 lab soil sampling, financial security deposits, haul route agreements, and full "
+                    "third-party external review cost recovery (see Full Bylaw Wordings & Notes below).",
+                    space_after=Pt(4),
+                    size=Pt(8.2),
+                    italic=True,
+                    color=MUTED_TEXT,
+                )
+
+    # ── 2b. Agricultural Barbed Wire & Electric Fencing Technical Specifications Table ──
+    if cat_code == "FENCES" and not merged.empty:
+        tech_rows = []
+        has_any_unaudited = False
+        for _, row in merged.iterrows():
+            has_bl = _resolve(row.get("has_fence_bylaw"))
+            row_st = _resolve_row_status(row)
+            bw = _clean(row.get("barbed_wire_rules"), single_line=True)
+            vs = _clean(row.get("electric_fence_voltage_spec"), single_line=True)
+            sg = _clean(row.get("electric_fence_signage_req"), single_line=True)
+            if has_bl in ("No", "N/A") or row_st == "N/A":
+                bw = bw if bw != "—" else "No general fence by-law"
+                vs = vs if vs != "—" else "No general fence by-law"
+                sg = sg if sg != "—" else "No general fence by-law"
+            else:
+                if bw == "—":
+                    bw = "Not yet audited — verify by-law"
+                    has_any_unaudited = True
+                if vs == "—":
+                    vs = "Not yet audited — verify by-law"
+                    has_any_unaudited = True
+                if sg == "—":
+                    sg = "Not yet audited — verify by-law"
+                    has_any_unaudited = True
+            tech_rows.append([_clean(row.get("municipality_name")), bw, vs, sg])
+
+        if tech_rows:
+            doc.add_paragraph("")
+            _heading(doc, "Agricultural Barbed Wire & Electric Fencing Specifications", level=2)
+            t_headers = ["Municipality"] + [lbl for _, lbl, _ in FENCE_TECH_FIELDS]
+            t_widths = [1.20] + [w for _, _, w in FENCE_TECH_FIELDS]
+            t_tbl = _add_table(doc, t_headers, tech_rows, col_widths=t_widths, center_cols=[])
+            for r_idx, t_row in enumerate(tech_rows):
+                bw_low = t_row[1].lower()
+                vs_low = t_row[2].lower()
+                sg_low = t_row[3].lower()
+                if any(k in vs_low for k in ("12 volt", "12-volt", "conflict", "max ")) or (
+                    ("prohibited" in vs_low or "not permitted" in vs_low) and "pool" not in vs_low
+                ):
+                    _set_cell_shading(t_tbl.rows[r_idx + 1].cells[2], CONDITIONAL_BG)
+                if any(k in bw_low for k in ("conflict", "1.8 m")) or (
+                    ("prohibited" in bw_low or "not permitted" in bw_low)
+                    and "residential" not in bw_low
+                    and "pool" not in bw_low
+                ):
+                    _set_cell_shading(t_tbl.rows[r_idx + 1].cells[1], CONDITIONAL_BG)
+                _no_sign = any(k in sg_low for k in ("none", "no signage", "not required", "no general", "n/a", "not yet"))
+                if (not _no_sign) and any(k in sg_low for k in ("12.0 m", "sign", "warning", "interval")):
+                    _set_cell_shading(t_tbl.rows[r_idx + 1].cells[3], AMBER_BG)
+            if has_any_unaudited:
+                _body_para(
+                    doc,
+                    "Note: Municipalities marked 'Not yet audited — verify by-law' have not yet undergone line-by-line "
+                    "technical verification for barbed wire height, maximum electric fence voltage, or warning signage.",
+                    space_after=Pt(4),
+                    size=Pt(8.2),
+                    italic=True,
+                    color=MUTED_TEXT,
+                )
 
     # ── 3. Full-Width Verbatim Bylaw Wordings & Notes (Zero Truncation) ──
     if include_full_wordings:
@@ -1052,7 +1265,7 @@ def _add_category_wordings(doc, cat_code, merged_df):
             raw_val = row.get(field)
             if _is_empty(raw_val):
                 continue
-            text = _clean(raw_val)
+            text = _clean(raw_val, prose=True)
             if text == "—":
                 continue
 
@@ -1076,7 +1289,7 @@ def _add_category_wordings(doc, cat_code, merged_df):
         if entries:
             muni_blocks.append({
                 "municipality": _clean(row.get("municipality_name")),
-                "status": _resolve(row.get("exemption_status")),
+                "status": _resolve_row_status(row),
                 "bylaw_name": _clean(row.get("bylaw_name"), single_line=True),
                 "bylaw_link": _valid_url(row.get("bylaw_link")),
                 "bylaw_name_2": _clean(row.get("bylaw_name_2"), single_line=True),
@@ -1263,7 +1476,7 @@ def _add_municipality_profiles(doc, data):
             headers = ["Category", "Exemption", "Bylaw", "Expiry"]
             rows = []
             for _, b in muni_bylaws.iterrows():
-                status = _resolve(b["exemption_status"])
+                status = _resolve_row_status(b)
                 rows.append([
                     CATEGORY_NAMES.get(b["category"], b["category"]),
                     status,
@@ -1274,7 +1487,7 @@ def _add_municipality_profiles(doc, data):
                 doc,
                 headers,
                 rows,
-                col_widths=[1.85, 0.90, 3.30, 0.95],
+                col_widths=[1.82, 0.98, 3.25, 0.95],
                 center_cols=[1, 3],
                 keep_header_with_first_row=True,
             )
@@ -1354,7 +1567,7 @@ def _add_intelligence_section(doc, data):
 
 
 def _add_advocacy_matrix(doc, data):
-    """Priority ranking with auto-generated recommended actions."""
+    """Priority ranking with comprehensive auto-generated recommended actions."""
     bylaws = data["bylaws"]
     signals = data["signals"]
     munis = data["municipalities"]
@@ -1364,9 +1577,10 @@ def _add_advocacy_matrix(doc, data):
     _body_para(
         doc,
         "Municipalities ranked by advocacy urgency. Scoring: missing exemptions (3 pts), "
+        "conditional / waiver-gated or technically restricted exemptions (3 pts), "
         "partial / statutory-only exemptions (2 pts), expired bylaws (5 pts), "
         "expiring within 18 months (3 pts), scanner signals (2 pts), "
-        "unknown status (1 pt). Recommended actions are auto-generated.",
+        "unknown status (1 pt). Recommended actions synthesize all identified priority items.",
     )
 
     today = datetime.date.today()
@@ -1379,14 +1593,17 @@ def _add_advocacy_matrix(doc, data):
         ms = signals[signals["municipality_id"] == muni_id] if not signals.empty else pd.DataFrame()
 
         score = 0
-        no_cats, partial_cats, expired_cats, expiring_cats, unknown_cats = [], [], [], [], []
+        no_cats, cond_cats, partial_cats, expired_cats, expiring_cats, unknown_cats = [], [], [], [], [], []
 
         for _, b in mb.iterrows():
-            status = _resolve(b["exemption_status"])
+            status = _resolve_row_status(b)
             cat_label = CATEGORY_NAMES.get(b["category"], b["category"])
 
             if status == "No":
                 no_cats.append(cat_label)
+                score += 3
+            elif status == "Conditional":
+                cond_cats.append(cat_label)
                 score += 3
             elif status == "Partial":
                 partial_cats.append(cat_label)
@@ -1414,26 +1631,29 @@ def _add_advocacy_matrix(doc, data):
         if score == 0:
             continue
 
+        action_parts = []
         if expired_cats:
-            action = f"Monitor renewal — request exemption ({', '.join(expired_cats)})"
-        elif no_cats:
-            action = f"Send template letter ({', '.join(no_cats)})"
-        elif expiring_cats:
-            action = f"Engage before renewal ({', '.join(expiring_cats)})"
-        elif partial_cats:
-            action = f"Request full NFP exemption ({', '.join(partial_cats)})"
-        elif not ms.empty:
+            action_parts.append(f"Monitor renewal & request exemption ({', '.join(expired_cats)})")
+        if no_cats:
+            action_parts.append(f"Request exemption ({', '.join(no_cats)})")
+        if cond_cats:
+            action_parts.append(f"Reform waiver/technical restrictions ({', '.join(cond_cats)})")
+        if expiring_cats:
+            action_parts.append(f"Engage before renewal ({', '.join(expiring_cats)})")
+        if partial_cats:
+            action_parts.append(f"Expand to full NFP exemption ({', '.join(partial_cats)})")
+        if not ms.empty:
             kw = _clean(ms.iloc[0].get("trigger_keyword", "activity"))
-            action = f"Review council activity — '{kw}'"
-        elif unknown_cats:
-            action = f"Research needed ({', '.join(unknown_cats)})"
-        else:
-            action = "Monitor"
+            action_parts.append(f"Review council activity ('{kw}')")
+        if unknown_cats and not action_parts:
+            action_parts.append(f"Research needed ({', '.join(unknown_cats)})")
+        action = "; ".join(action_parts) if action_parts else "Monitor"
 
         scored.append({
             "name": muni_name,
             "score": score,
             "no": len(no_cats),
+            "cond_part": len(cond_cats) + len(partial_cats),
             "expired": len(expired_cats),
             "expiring": len(expiring_cats),
             "signals": len(ms),
@@ -1444,13 +1664,13 @@ def _add_advocacy_matrix(doc, data):
         _body_para(doc, "No advocacy priorities identified.")
         return
 
-    scored.sort(key=lambda x: x["score"], reverse=True)
+    scored.sort(key=lambda x: (-x["score"], x["name"]))
 
     if scope == "provincial":
         scored = scored[:30]
         _body_para(doc, "Showing top 30 priority municipalities.")
 
-    headers = ["Municipality", "Priority", "No Exempt.", "Expired", "Expiring", "Signals", "Recommended Action"]
+    headers = ["Municipality", "Priority", "No Exempt.", "Cond. / Part.", "Expired", "Expiring", "Signals", "Recommended Action"]
     rows = []
     for s in scored:
         pri = "Critical" if s["score"] >= 10 else "High" if s["score"] >= 5 else "Monitor"
@@ -1458,6 +1678,7 @@ def _add_advocacy_matrix(doc, data):
             s["name"],
             pri,
             str(s["no"]) if s["no"] else "—",
+            str(s["cond_part"]) if s["cond_part"] else "—",
             str(s["expired"]) if s["expired"] else "—",
             str(s["expiring"]) if s["expiring"] else "—",
             str(s["signals"]) if s["signals"] else "—",
@@ -1468,8 +1689,8 @@ def _add_advocacy_matrix(doc, data):
         doc,
         headers,
         rows,
-        col_widths=[1.30, 0.72, 0.70, 0.62, 0.64, 0.60, 2.42],
-        center_cols=[1, 2, 3, 4, 5],
+        col_widths=[1.14, 0.64, 0.60, 0.68, 0.58, 0.64, 0.60, 2.12],
+        center_cols=[1, 2, 3, 4, 5, 6],
     )
 
     for i, s in enumerate(scored):
@@ -1516,8 +1737,9 @@ def _add_methodology(doc, data, include_full_wordings=True):
 
     _heading(doc, "Exemption Status Definitions", level=2)
     for status, desc in [
-        ("Yes", "An explicit, full farm or normal farm practice exemption exists in the bylaw."),
-        ("Partial", "Statutory minimum or narrow carve-out only (e.g. Site Alteration bylaws that exempt only Drainage Act works and incidental topsoil removal under Municipal Act s. 142(5)–(6), meaning farm fill placement and grading may still require a permit)."),
+        ("Yes", "An explicit, automatic farm or normal farm practice exemption exists in the bylaw with no discretionary waiver gate or unworkable technical cap."),
+        ("Conditional", "An agricultural allowance exists on paper, but farmers face discretionary municipal waivers, external board determinations (e.g. Normal Farm Practices Protection Board), or restrictive technical caps—such as Site Alteration waivers requiring Qualified Person reports, O. Reg. 406/19 lab testing, financial security, and third-party review cost recovery with no guarantee of approval, or Fence Bylaws imposing literal 12-volt caps, frequent warning signage, or minimum height rules on agricultural barbed wire."),
+        ("Partial", "Statutory minimum or narrow automatic carve-out only (e.g. Site Alteration bylaws that exempt only Drainage Act works and incidental topsoil removal under Municipal Act s. 142(5)–(6), or a low volume cap such as ≤200 m³, meaning routine farm fill placement and grading above the carve-out still require a permit)."),
         ("No", "The bylaw applies to farms with no exemption provision."),
         ("N/A", "The municipality does not have this type of bylaw."),
         ("NOT KNOWN", "Research has not yet confirmed the exemption status."),
@@ -1534,9 +1756,21 @@ def _add_methodology(doc, data, include_full_wordings=True):
         r_d.font.size = Pt(9.5)
         r_d.font.color.rgb = DARK_TEXT
 
+    _heading(doc, "Fence Bylaw Technical Scope", level=2)
+    _body_para(
+        doc,
+        "Fence bylaw records track Line Fences Act applicability, cost-sharing provisions, and—where primary-source "
+        "technical audits have been completed—barbed wire rules (permitted use and height minimums), electric fence "
+        "maximum voltage or energizer standards, and awareness/warning signage intervals. Legacy records awaiting "
+        "line-by-line technical audit are explicitly labelled 'Not yet audited — verify by-law' rather than left blank.",
+        space_after=Pt(4),
+        size=Pt(9.5),
+    )
+
     _heading(doc, "Priority Scoring", level=2)
     for item in [
         "Missing exemption (No): 3 points per category",
+        "Conditional / waiver-gated or technically restricted exemption (Conditional): 3 points per category",
         "Partial / statutory-only exemption (Partial): 2 points per category",
         "Expired bylaw: 5 points per category",
         "Expiring within 18 months: 3 points per category",
@@ -2065,6 +2299,7 @@ def generate_fee_comparison_brief(
         sub_sa = sa_all[sa_all["name"].isin(target_munis)].copy()
         sa_rows = []
         sa_focus = None
+        any_waiver_sa = False
         for nm in target_munis:
             m_df = sub_sa[sub_sa["name"] == nm]
             if m_df.empty:
@@ -2073,18 +2308,26 @@ def generate_fee_comparison_brief(
             est = evaluate_site_alt_fee(r, float(sa_volume_m3))
             pm = _clean(r.get("fee_pricing_model"), single_line=True)
             fvs = _clean(r.get("fee_verification_status"), single_line=True)
+            ags_raw = _clean(r.get("ag_import_fee_status"), single_line=True)
+            is_waiver_sa = ("waiver" in pm.lower()) or ("waiver" in ags_raw.lower())
+            if is_waiver_sa:
+                any_waiver_sa = True
             if est is not None:
-                est_disp = "$0 (Exempt)" if est <= 0 else _fmt_d(est)
+                if est <= 0:
+                    est_disp = "$0 App* (+ Costs)" if is_waiver_sa else "$0 (Exempt)"
+                else:
+                    est_disp = _fmt_d(est)
             elif "hectare" in pm.lower():
                 est_disp = "Per Hectare"
             elif "no bylaw" in fvs.lower():
                 est_disp = "No Bylaw ($0)"
             else:
                 est_disp = fvs if fvs != "—" else "—"
+            ag_fee_disp = "Waiver Req. ($0 App + Costs)" if is_waiver_sa else _clean(r.get("ag_import_fee_status"), max_len=24, single_line=True)
             item = {
                 "name": nm,
-                "exempt": _resolve(r.get("exemption_status")),
-                "ag_fee": _clean(r.get("ag_import_fee_status"), max_len=24, single_line=True),
+                "exempt": _resolve_row_status(r),
+                "ag_fee": ag_fee_disp,
                 "est": est,
                 "est_disp": est_disp,
                 "ban": _clean(r.get("out_of_muni_fill_ban"), single_line=True),
@@ -2109,7 +2352,7 @@ def generate_fee_comparison_brief(
                 border_hex=VALENCIA_HEX,
             )
 
-        widths = [1.30, 0.62, 1.15, 0.88, 1.45, 1.60]
+        widths = [1.22, 0.78, 1.16, 0.92, 1.42, 1.50]
         tbl = doc.add_table(rows=1 + len(sa_rows), cols=6)
         tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
         _set_table_fixed_width(tbl, widths)
@@ -2143,6 +2386,19 @@ def generate_fee_comparison_brief(
                     color=(OFA_CRIMSON if (is_f and ci in (0, 3)) else DARK_TEXT),
                     align=(WD_ALIGN_PARAGRAPH.RIGHT if ci == 3 else None),
                 )
+
+        if any_waiver_sa:
+            _body_para(
+                doc,
+                "* '$0 App* (+ Costs)' reflects only the municipal waiver application fee. Discretionary agricultural "
+                "waivers are not guaranteed and typically require owner-paid Qualified Person justification reports, "
+                "O. Reg. 406/19 lab soil sampling, financial security deposits, haul route agreements, and full "
+                "third-party external review cost recovery.",
+                space_after=Pt(4),
+                size=Pt(7.8),
+                italic=True,
+                color=MUTED_TEXT,
+            )
 
         _add_callout(
             "Policy Context (Normal Farm Practice & O. Reg. 406/19)",

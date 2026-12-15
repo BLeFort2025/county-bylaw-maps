@@ -28,6 +28,8 @@ OFA_BLUEWOOD = "#334B58"
 OFA_GOLD = "#ECA842"
 OFA_CHAMPAGNE = "#EDE6DE"
 OFA_SAGE = "#2E8B57"
+OFA_WAIVER_ORANGE = "#E0722A"
+OFA_WAIVER_INK = "#9C3D00"
 PEER_GRAY = "#CBD5E1"
 PEER_UPPER_SLATE = "#7C93A0"
 TEXT_DARK = "#1E293B"
@@ -73,12 +75,16 @@ def build_peer_bar_chart(
         if str(row["Municipality"]) == str(focus_muni):
             return "Selected"
         if exempt_zero_highlight and float(row["Fee"]) <= 0.0:
+            if bool(row.get("IsWaiver", False)):
+                return "Waiver"
             return "Exempt"
         return "Peer"
 
     def _bar_label(row) -> str:
         val = float(row["Fee"])
         if exempt_zero_highlight and val <= 0.0:
+            if bool(row.get("IsWaiver", False)):
+                return "$0 App* (Waiver)"
             return "$0 (Exempt)"
         est_tag = " (Est.)" if bool(row.get("IsEstimate", False)) else ""
         return f"${round(val):,}{est_tag}"
@@ -97,8 +103,8 @@ def build_peer_bar_chart(
     chart_h = height if height is not None else max(230, min(720, len(plot_df) * 36 + 76))
 
     color_scale = alt.Scale(
-        domain=["Selected", "Exempt", "Peer"],
-        range=[OFA_CRIMSON, OFA_SAGE, PEER_GRAY],
+        domain=["Selected", "Exempt", "Waiver", "Peer"],
+        range=[OFA_CRIMSON, OFA_SAGE, OFA_WAIVER_ORANGE, PEER_GRAY],
     )
 
     bars = (
@@ -144,8 +150,8 @@ def build_peer_bar_chart(
     )
 
     label_color_scale = alt.Scale(
-        domain=["Selected", "Exempt", "Peer"],
-        range=[OFA_CRIMSON, OFA_SAGE, TEXT_DARK],
+        domain=["Selected", "Exempt", "Waiver", "Peer"],
+        range=[OFA_CRIMSON, OFA_SAGE, OFA_WAIVER_INK, TEXT_DARK],
     )
 
     labels_halo = (
@@ -707,8 +713,8 @@ def build_dc_stacked_peer_chart(
     )
 
     label_color_scale = alt.Scale(
-        domain=["Selected", "Exempt", "Peer"],
-        range=[OFA_CRIMSON, OFA_SAGE, TEXT_DARK],
+        domain=["Selected", "Exempt", "Waiver", "Peer"],
+        range=[OFA_CRIMSON, OFA_SAGE, OFA_WAIVER_INK, TEXT_DARK],
     )
 
     labels_halo = (

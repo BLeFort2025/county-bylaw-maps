@@ -75,10 +75,12 @@ def pick_name_field(df: pd.DataFrame) -> str:
 
 
 def status_color(s: str) -> list[int]:
-    """Map a YES/PARTIAL/NO/N/A style status string to an RGBA colour."""
+    """Map a YES/CONDITIONAL/PARTIAL/NO/N/A style status string to an RGBA colour."""
     s = (s or "").strip().upper()
     if s == "YES":
         return [0, 128, 0, 160]  # green
+    if s == "CONDITIONAL":
+        return [224, 114, 42, 195]  # burnt orange (discretionary waiver / restrictive technical cap)
     if s == "PARTIAL":
         return [236, 168, 66, 180]  # OFA Tulip Tree amber (statutory-only / partial)
     if s == "NO":
@@ -466,6 +468,10 @@ selected_col = label_to_col[selected_label]
 is_bldg_fees = (selected_label == "Farm Building Permit Fees")
 is_site_alt = (selected_label == "Farm Exemption for SA")
 is_stormwater = (selected_label == "Farm Exemption for Stormwater Charges")
+is_fence = selected_label in (
+    "Farm Exemption for Security fencing prohibitions",
+    "Farm Exemption for Electrified fencing prohibitions",
+)
 
 # Stormwater Charges: Opt-in Annual Fee Tier View & Farm Benchmark Estimator
 swm_map_mode = "Policy Exemption (Default)"
@@ -548,7 +554,7 @@ if is_site_alt:
         ["Policy Exemption (Default)", "Excess Soil Fee Tier ($)"],
         index=0,
         key="lt_sa_map_mode",
-        help="Default preserves standard YES / PARTIAL / NO exemption colours. Switch to 'Excess Soil Fee Tier ($)' to shade municipalities by estimated farm import permit cost.",
+        help="Default preserves standard YES / CONDITIONAL / PARTIAL / NO exemption colours. Switch to 'Excess Soil Fee Tier ($)' to shade municipalities by estimated farm import permit cost.",
     )
     sa_fee_mode = (sa_map_mode == "Excess Soil Fee Tier ($)")
     _sa_preset = st.sidebar.radio(
@@ -581,7 +587,7 @@ if is_site_alt:
             [
                 "All",
                 "Farm Exempt ($0)",
-                "Waiver ($0 App Fee)",
+                "Waiver Req. ($0 App + Costs)",
                 "Low (< $1.00/m³)",
                 "Moderate ($1.00–$1.99/m³)",
                 "High (≥ $2.00/m³)",
@@ -669,7 +675,7 @@ elif sa_fee_mode or swm_fee_mode:
     signal_filter = "All"
 else:
     # Split filters: Status vs Expiry alerts (signals)
-    status_filter = st.sidebar.selectbox("Status", ["All", "YES", "PARTIAL", "NO", "N/A"], index=0)
+    status_filter = st.sidebar.selectbox("Status", ["All", "YES", "CONDITIONAL", "PARTIAL", "NO", "N/A"], index=0)
     signal_filter = st.sidebar.selectbox(
         "Expiry alert",
         ["All", "Expiring soon", "Expired", "Expiry unknown"],
@@ -827,8 +833,12 @@ if is_site_alt:
         _sa_est_nums.append(_sa_val)
         _sa_tiers.append(_sa_tier)
         _sa_colors.append(_sa_rgba)
+        _is_sa_waiver = ("waiver" in _sa_ags.lower()) or ("waiver" in _sa_pm.lower())
         if _sa_val is not None:
-            _sa_est_disp.append(f"${_sa_val:,.0f}")
+            if _sa_val <= 0 and _is_sa_waiver:
+                _sa_est_disp.append("$0 App* (+ Costs)")
+            else:
+                _sa_est_disp.append(f"${_sa_val:,.0f}")
         elif "hectare" in _sa_pm.lower():
             _sa_est_disp.append("Area-Based ($/ha)")
         elif "cost recovery" in _sa_pm.lower():
@@ -841,7 +851,7 @@ if is_site_alt:
             _sa_est_disp.append(_sa_fvs)
         else:
             _sa_est_disp.append("Pending Fee Audit")
-        _sa_ag_status_disp.append(_sa_ags or "—")
+        _sa_ag_status_disp.append("Waiver Req. ($0 App + Costs)" if _is_sa_waiver else (_sa_ags or "—"))
     gdf_all["__SA_FEE_NUM__"] = _sa_est_nums
     gdf_all["__SA_FEE_DISPLAY__"] = _sa_est_disp
     gdf_all["__SA_AG_FEE_STATUS__"] = _sa_ag_status_disp
@@ -1083,7 +1093,8 @@ if is_bldg_fees:
     )
 elif sa_fee_mode:
     _sa_active = gdf_match[gdf_match["__SA_FEE_TIER__"] != "No Site Alt. By-law"]
-    _sa_exempt = int(_sa_active["__SA_FEE_TIER__"].isin(["Farm Exempt ($0)", "Waiver ($0 App Fee)"]).sum())
+    _sa_exempt = int(_sa_active["__SA_FEE_TIER__"].eq("Farm Exempt ($0)").sum())
+    _sa_waiver = int(_sa_active["__SA_FEE_TIER__"].eq("Waiver Req. ($0 App + Costs)").sum())
     _sa_paid = _sa_active[_sa_active["__SA_FEE_NUM__"].notna() & (_sa_active["__SA_FEE_NUM__"] > 0)]
     _sa_area = int(_sa_active["__SA_FEE_TIER__"].isin(["Area-Based ($/ha)", "Cost Recovery Only"]).sum())
     _sa_offline = int(_sa_active["__SA_FEE_TIER__"].eq("Not Published Online").sum())
@@ -1098,7 +1109,7 @@ elif sa_fee_mode:
         st.caption("Regulated municipalities")
     with c2:
         st.metric("Farm Exempt ($0)", f"{_sa_exempt}")
-        st.caption("Exempt or $0 waiver")
+        st.caption(f"{_sa_waiver} waiver req. ($0 app*)")
     with c3:
         st.metric("Paid Schedules", f"{len(_sa_paid)}")
         st.caption(f"at {sa_volume_m3:,} m³")
@@ -1113,7 +1124,7 @@ elif sa_fee_mode:
         st.caption("Yes or Restricted")
     st.caption(
         f"Showing **{sa_volume_m3:,} m³ (~{sa_volume_m3 // 10:,} tri-axle loads)** Excess Soil fee tiers ({len(gdf_match)} of {len(gdf_all)} municipalities).  "
-        r"Fee tier legend: 🟩 Farm Exempt (\$0) / Waiver • 🟦 Low (< \$1/m³) • 🟨 Moderate (\$1–\$1.99/m³) • "
+        r"Fee tier legend: 🟩 Farm Exempt (\$0) • 🟧 Waiver Req. (\$0 App + Costs) • 🟦 Low (< \$1/m³) • 🟨 Moderate (\$1–\$1.99/m³) • "
         r"🟥 High (≥ \$2/m³) • ⬛ Area-Based (\$/ha) / Cost Recovery • 🟫 Not Published • ⬜ No SA By-law"
     )
 elif swm_fee_mode:
@@ -1136,6 +1147,7 @@ elif swm_fee_mode:
 else:
     counts = gdf_match["__STATUS__"].value_counts()
     yes = int(counts.get("YES", 0))
+    conditional = int(counts.get("CONDITIONAL", 0))
     partial = int(counts.get("PARTIAL", 0))
     no = int(counts.get("NO", 0))
     na = int(counts.get("N/A", 0))
@@ -1145,9 +1157,10 @@ else:
     expired = int(sig_counts.get("Expired", 0))
     unknown = int(sig_counts.get("Expiry unknown", 0))
 
-    if partial > 0 or selected_label == "Farm Exemption for SA":
-        c1, cp, c2, c3, c4, c5, c6 = st.columns(7)
+    if conditional > 0 or partial > 0 or selected_label == "Farm Exemption for SA":
+        c1, cc, cp, c2, c3, c4, c5, c6 = st.columns(8)
         c1.metric("YES (Full)", f"{yes}")
+        cc.metric("CONDITIONAL", f"{conditional}")
         cp.metric("PARTIAL", f"{partial}")
         c2.metric("NO", f"{no}")
         c3.metric("N/A", f"{na}")
@@ -1164,8 +1177,8 @@ else:
         c6.metric("Expiry unknown", f"{unknown}")
 
     fill_legend = (
-        "Fill legend: 🟩 YES (Full NFP) • 🟨 PARTIAL (Statutory Topsoil/Drainage Only) • 🟥 NO • ⬜ N/A  •  "
-        if (partial > 0 or selected_label == "Farm Exemption for SA")
+        "Fill legend: 🟩 YES (Full) • 🟧 CONDITIONAL (Waiver / Restricted) • 🟨 PARTIAL (Statutory Only) • 🟥 NO • ⬜ N/A  •  "
+        if (conditional > 0 or partial > 0 or selected_label == "Farm Exemption for SA")
         else ""
     )
     st.caption(
@@ -1263,6 +1276,31 @@ elif is_site_alt:
         "__LINE_WIDTH__",
         geom_col,
     ]
+elif is_fence:
+    def _fence_tip_val(series_name: str, fallback: str = "Not yet audited") -> pd.Series:
+        if series_name in gdf_view.columns:
+            s = gdf_view[series_name].fillna("").astype(str).str.strip()
+        else:
+            s = pd.Series("", index=gdf_view.index)
+        no_bl = gdf_view["__STATUS__"].eq("N/A")
+        return s.where(s.ne(""), fallback).where(~(no_bl & s.eq("")), "No general fence by-law")
+
+    gdf_view["__FENCE_BW__"] = _fence_tip_val("Fence Barbed Wire Rules")
+    gdf_view["__FENCE_VOLT__"] = _fence_tip_val("Fence Electric Voltage Spec")
+    gdf_view["__FENCE_SIGN__"] = _fence_tip_val("Fence Electric Signage Req")
+    prop_cols = [
+        name_field,
+        "__STATUS__",
+        "__FENCE_BW__",
+        "__FENCE_VOLT__",
+        "__FENCE_SIGN__",
+        "__COLOR__",
+        "__BYLAW_NAME__",
+        "__BYLAW_LINK__",
+        "__BORDER_COLOR__",
+        "__LINE_WIDTH__",
+        geom_col,
+    ]
 props_df = gdf_view[prop_cols].copy()
 
 # Create GeoJSON from the VIEW
@@ -1344,6 +1382,15 @@ _tooltip_text = (
         "Bylaw: {__BYLAW_NAME__}"
     )
     if is_stormwater
+    else (
+        f"{{{name_field}}}\n"
+        "Status: {__STATUS__}\n"
+        "Barbed Wire: {__FENCE_BW__}\n"
+        "Electric Voltage: {__FENCE_VOLT__}\n"
+        "Warning Signage: {__FENCE_SIGN__}\n"
+        "Bylaw: {__BYLAW_NAME__}"
+    )
+    if is_fence
     else (
         f"{{{name_field}}}\n"
         "Status: {__STATUS__}\n"
@@ -1458,6 +1505,8 @@ if len(detail_row) == 1:
         if is_site_alt:
             _sa_fvs = str(r.get("SA Fee Verification Status", "") or "").strip()
             _sa_fy = str(r.get("SA Fee Year", "") or "").strip().split(".")[0]
+            _sa_nfp = str(r.get("SA NFP Exemption Scope", "") or "").strip()
+            _sa_fill_ag = str(r.get("SA Fill Captures Ag Materials", "") or "").strip()
             _sa_ags = str(r.get("SA Ag Import Fee Status", "") or "").strip()
             _sa_pm = str(r.get("SA Fee Pricing Model", "") or "").strip()
             _sa_rate = str(r.get("SA Per m3 Rate", "") or "").strip()
@@ -1468,11 +1517,16 @@ if len(detail_row) == 1:
             _sa_sec = str(r.get("SA Security Deposit Terms", "") or "").strip()
             _sa_peer = str(r.get("SA Peer Review Recovery", "") or "").strip()
             _sa_fn = str(r.get("SA Fee Formula Notes", "") or "").strip()
+            if _sa_nfp and _sa_nfp.lower() != "nan":
+                st.sidebar.markdown(f"**NFP Exemption Scope:** {_md_safe(_sa_nfp)}")
+            if _sa_fill_ag and _sa_fill_ag.lower() not in ("", "nan", "none flagged"):
+                st.sidebar.markdown(f"**Fill Captures Ag Materials:** {_md_safe(_sa_fill_ag)}")
             if _sa_fvs and _sa_fvs != "N/A (No Bylaw)":
                 st.sidebar.markdown("---")
                 st.sidebar.markdown(f"**💰 Excess Soil / Fill Fees** ({_sa_fvs}{f' · {_sa_fy}' if _sa_fy and _sa_fy.lower() != 'nan' else ''})")
                 if _sa_ags:
-                    st.sidebar.markdown(f"**Ag Import Fee Status:** {_md_safe(_sa_ags)}")
+                    _ags_lbl = "Waiver Req. ($0 App + Costs)" if "waiver" in _sa_ags.lower() else _sa_ags
+                    st.sidebar.markdown(f"**Ag Import Fee Status:** {_md_safe(_ags_lbl)}")
                 st.sidebar.metric(f"Est. Permit Fee ({sa_volume_m3:,} m³)", str(r.get("__SA_FEE_DISPLAY__", "—")))
                 if _sa_pm:
                     st.sidebar.markdown(f"**Fee Pricing Model:** {_md_safe(_sa_pm)}")
@@ -1500,6 +1554,16 @@ if len(detail_row) == 1:
                     st.session_state["fe_jump_view"] = "🚧 Site Alteration & Excess Soil Fees"
                     st.session_state["fe_jump_muni"] = str(selected_muni)
                     st.switch_page("pages/7_🧮_Fee_Explorer.py")
+        elif is_fence:
+            _f_bw = str(r.get("Fence Barbed Wire Rules", "") or "").strip()
+            _f_volt = str(r.get("Fence Electric Voltage Spec", "") or "").strip()
+            _f_sign = str(r.get("Fence Electric Signage Req", "") or "").strip()
+            _f_fallback = "No general fence by-law" if str(r.get("__STATUS__", "")).strip().upper() == "N/A" else "Not yet audited — verify by-law"
+            st.sidebar.markdown("---")
+            st.sidebar.markdown("**⚡ Agricultural Fencing Technical Specs**")
+            st.sidebar.markdown(f"**Barbed Wire (Height & Use):** {_md_safe(_f_bw) if _f_bw else _f_fallback}")
+            st.sidebar.markdown(f"**Electric Voltage Limit:** {_md_safe(_f_volt) if _f_volt else _f_fallback}")
+            st.sidebar.markdown(f"**Warning Signage:** {_md_safe(_f_sign) if _f_sign else _f_fallback}")
         elif is_stormwater:
             _swm_fvs = str(r.get("SWM Fee Verification Status", "") or "").strip()
             _swm_fy = str(r.get("SWM Fee Year", "") or "").strip().split(".")[0]
@@ -1618,8 +1682,16 @@ if content is not None:
                     f"✅ **{selected_muni}** already has a farm exemption for this bylaw. "
                     "No advocacy letter needed!"
                 )
-            elif muni_status in ("NO", "PARTIAL", "NOT KNOWN", ""):
-                if muni_status == "PARTIAL":
+            elif muni_status in ("NO", "CONDITIONAL", "PARTIAL", "NOT KNOWN", ""):
+                if muni_status == "CONDITIONAL":
+                    st.warning(
+                        f"🟧 **{selected_muni}** has a **Conditional** agricultural exemption — "
+                        "farmers must navigate discretionary municipal waivers, external board determinations, "
+                        "or restrictive technical caps (e.g. Qualified Person reports / cost recovery on Site Alteration, "
+                        "or literal 12-volt electric fence / barbed wire height caps). "
+                        "You can send an advocacy letter below requesting a clear, automatic Normal Farm Practice exemption."
+                    )
+                elif muni_status == "PARTIAL":
                     st.warning(
                         f"⚠️ **{selected_muni}** currently provides only a **Partial** exemption "
                         "(e.g. mandatory *Municipal Act* topsoil removal / Drainage Act carve-outs only — "
@@ -1878,7 +1950,8 @@ with st.expander("Legend", expanded=False):
         )
     elif sa_fee_mode:
         st.markdown(
-            "- **Sage Green** = Farm Exempt (`$0`) or `$0` Waiver  \n"
+            "- **Sage Green** = Farm Exempt (`$0` automatic exemption)  \n"
+            "- **Burnt Orange** = Discretionary Waiver Required (`$0` municipal app fee + QP/lab/review costs)  \n"
             "- **Bluewood-Teal** = Low (`< $1.00/m³` eff.)  \n"
             "- **OFA Gold** = Moderate (`$1.00–$1.99/m³` eff.)  \n"
             "- **OFA Crimson** = High (`≥ $2.00/m³` eff.)  \n"
@@ -1890,6 +1963,7 @@ with st.expander("Legend", expanded=False):
     else:
         st.markdown(
             "- **YES** = green  \n"
+            "- **CONDITIONAL** = burnt orange (discretionary waiver, board ruling, or restrictive technical cap e.g. 12 V fence cap)  \n"
             "- **PARTIAL** = amber (statutory minimum only, e.g. Site Alteration)  \n"
             "- **NO** = red  \n"
             "- **N/A** = gray  \n"
@@ -1960,6 +2034,24 @@ with st.expander("Results (filtered) – table + export", expanded=False):
                 "SA Fees Bylaw Link": "Fees Bylaw Link",
                 "__BYLAW_NAME__": "Site Alt. Bylaw",
                 "__BYLAW_LINK__": "Site Alt. Link",
+            }
+        )
+    elif is_fence:
+        _f_cols = [
+            name_field, "__STATUS__",
+            "Fence Barbed Wire Rules", "Fence Electric Voltage Spec", "Fence Electric Signage Req",
+            "__BYLAW_NAME__", "__BYLAW_LINK__",
+        ]
+        _avail = [c for c in _f_cols if c in gdf_match.columns]
+        table = gdf_match[_avail].copy().rename(
+            columns={
+                name_field: "Municipality",
+                "__STATUS__": "Status",
+                "Fence Barbed Wire Rules": "Barbed Wire (Height & Use)",
+                "Fence Electric Voltage Spec": "Electric Voltage Limit",
+                "Fence Electric Signage Req": "Warning Signage",
+                "__BYLAW_NAME__": "Bylaw",
+                "__BYLAW_LINK__": "Bylaw link",
             }
         )
     else:

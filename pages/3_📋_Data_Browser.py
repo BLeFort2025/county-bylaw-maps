@@ -97,6 +97,8 @@ if selected_cat == "SITE_ALT":
         [
             "All",
             "Full NFP / Fill & Grading",
+            "Waiver Required (Discretionary)",
+            "Waiver / NFPPB Determination Required",
             "Statutory Topsoil & Drainage Only",
             "Topsoil Removal Only",
             "Drainage Only",
@@ -110,7 +112,7 @@ if selected_cat == "SITE_ALT":
             "All",
             "✅ Drainage Act Exempt",
             "📋 References O. Reg. 406/19",
-            "⚠️ Fill Captures Sod / Compost / Manure",
+            "⚠️ Fill Captures Sod / Compost / Manure / Aggregate",
             "🔴 Fill Captures Compost or Manure",
         ],
         index=0,
@@ -121,7 +123,8 @@ if selected_cat == "SITE_ALT":
             "All",
             "✅ Verified Fee Schedules Only",
             "💵 Charges Per-m³ Volumetric Rate",
-            "🟢 Farm Exempt ($0) / Waiver",
+            "🟢 Farm Exempt ($0)",
+            "🟧 Waiver Req. ($0 App + Costs)",
             "⚖️ Volume-Capped or Reduced Farm Tier",
             "🚫 Out-of-Municipality Fill Ban",
         ],
@@ -160,7 +163,7 @@ selected_area = st.sidebar.selectbox("🗺️ Geographic Area", ["All"] + areas,
 
 # Exemption status filter
 status_filter = st.sidebar.selectbox(
-    "🏷️ Exemption Status", ["All", "Yes", "Partial", "No", "N/A", "NOT KNOWN"], index=0
+    "🏷️ Exemption Status", ["All", "Yes", "Conditional", "Partial", "No", "N/A", "NOT KNOWN"], index=0
 )
 
 
@@ -243,10 +246,10 @@ if selected_cat == "SITE_ALT":
             df = df[df["drainage_act_exempt"].fillna("").str.strip().str.upper().isin(["YES", "1", "TRUE"])]
         elif sa_policy_filter == "📋 References O. Reg. 406/19" and "excess_soil_reg_406_19" in df.columns:
             df = df[df["excess_soil_reg_406_19"].fillna("").str.strip().str.upper().isin(["YES", "1", "TRUE"])]
-        elif sa_policy_filter == "⚠️ Fill Captures Sod / Compost / Manure" and "fill_captures_ag_materials" in df.columns:
-            df = df[df["fill_captures_ag_materials"].fillna("").isin(["Sod", "Compost or Manure", "Sod + Compost/Manure"])]
+        elif sa_policy_filter == "⚠️ Fill Captures Sod / Compost / Manure / Aggregate" and "fill_captures_ag_materials" in df.columns:
+            df = df[df["fill_captures_ag_materials"].fillna("").str.contains("Sod|Compost|Manure|Aggregate", case=False, regex=True)]
         elif sa_policy_filter == "🔴 Fill Captures Compost or Manure" and "fill_captures_ag_materials" in df.columns:
-            df = df[df["fill_captures_ag_materials"].fillna("").isin(["Compost or Manure", "Sod + Compost/Manure"])]
+            df = df[df["fill_captures_ag_materials"].fillna("").str.contains("Compost|Manure", case=False, regex=True)]
     if sa_fee_filter != "All":
         _fvs = df["fee_verification_status"].fillna("").astype(str) if "fee_verification_status" in df.columns else pd.Series("", index=df.index)
         _ags = df["ag_import_fee_status"].fillna("").astype(str) if "ag_import_fee_status" in df.columns else pd.Series("", index=df.index)
@@ -255,8 +258,10 @@ if selected_cat == "SITE_ALT":
         elif sa_fee_filter == "💵 Charges Per-m³ Volumetric Rate" and "per_m3_rate" in df.columns:
             _pm3 = pd.to_numeric(df["per_m3_rate"], errors="coerce")
             df = df[_pm3.notna() & _pm3.gt(0)]
-        elif sa_fee_filter == "🟢 Farm Exempt ($0) / Waiver":
-            df = df[_ags.isin(["Exempt ($0)", "Waiver Available ($0 App Fee)"])]
+        elif sa_fee_filter == "🟢 Farm Exempt ($0)":
+            df = df[_ags == "Exempt ($0)"]
+        elif sa_fee_filter == "🟧 Waiver Req. ($0 App + Costs)":
+            df = df[_ags == "Waiver Available ($0 App Fee)"]
         elif sa_fee_filter == "⚖️ Volume-Capped or Reduced Farm Tier":
             df = df[_ags.isin(["Exempt up to Volume Cap", "Reduced Farm Tier"])]
         elif sa_fee_filter == "🚫 Out-of-Municipality Fill Ban" and "out_of_muni_fill_ban" in df.columns:
@@ -303,6 +308,7 @@ has_bylaw_count = int(df.apply(lambda r: _has_bylaw(r.get('bylaw_name'), r.get('
 
 
 # Category-specific metric labels and counts
+conditional_count = int((df["exemption_status"] == "Conditional").sum()) if "exemption_status" in df.columns else 0
 partial_count = int((df["exemption_status"] == "Partial").sum()) if "exemption_status" in df.columns else 0
 if selected_cat == "LGD":
     yes_label, no_label = "✅ Defines Farm Dogs", "❌ No Definition"
@@ -334,11 +340,12 @@ if selected_cat == "BLDG_FEES":
     c4.metric("🚜 Median 10k Shed", f"${_est_10k_s.median():,.0f}" if len(_est_10k_s) else "—")
     c5.metric("🔧 Median 2.5k Shed", f"${_est_2500.median():,.0f}" if len(_est_2500) else "—")
     c6.metric("🏙️ Urban / No Farm Tier", _urban_ici)
-elif selected_cat == "SITE_ALT" or partial_count > 0:
-    col1, col1a, col2, colp, col3, col4, col5 = st.columns(7)
+elif selected_cat == "SITE_ALT" or conditional_count > 0 or partial_count > 0:
+    col1, col1a, col2, colc, colp, col3, col4, col5 = st.columns(8)
     col1.metric("Total Shown", total)
     col1a.metric("🏛️ Has Bylaw", has_bylaw_count)
     col2.metric(yes_label, yes_count)
+    colc.metric("🟧 Conditional", conditional_count)
     colp.metric("⚠️ Partial (Statutory)", partial_count)
     col3.metric(no_label, no_count)
     col4.metric("❓ N/A / Unknown", na_count)
@@ -381,8 +388,11 @@ CATEGORY_DETAIL_COLS = {
         "has_fence_bylaw":              "Has Fence Bylaw",
         "applies_all_lands":            "Applies to All Lands",
         "replaces_lfa":                 "Replaces Line Fences Act",
-        "security_fencing_exemption":   "Security Fencing Exemption",
+        "security_fencing_exemption":   "Barbed / Security Exemption",
         "electrified_fencing_exemption":"Electrified Fencing Exemption",
+        "barbed_wire_rules":            "Barbed Wire (Height & Use)",
+        "electric_fence_voltage_spec":  "Electric Fence Voltage / Limit",
+        "electric_fence_signage_req":   "Electric Fence Warning Signage",
         "equal_apportionment":          "Equal Apportionment",
         "fence_notes":                  "Notes",
     },
@@ -488,6 +498,8 @@ def _resolve_detail_value(val):
     s = str(val).strip().upper()
     if s in ("1", "YES", "Y", "TRUE"):
         return "Yes"
+    if s in ("CONDITIONAL", "WAIVER", "WAIVER REQUIRED"):
+        return "Conditional"
     if s in ("PARTIAL",):
         return "Partial"
     if s in ("2", "NO", "N", "FALSE"):
@@ -591,9 +603,11 @@ def highlight_status(val):
     v = str(val).strip()
     if v in ("Yes", "✅ Explicitly Exempt", "Full NFP / Fill & Grading", "None Flagged", "Exempt ($0)"):
         return "background-color: #d4edda; color: #155724"
-    elif v in ("No", "❌ Explicitly Excluded", "No Farm Exemption", "No NFP Exemption", "Sod + Compost/Manure", "Compost or Manure", "Standard Commercial Rate"):
+    elif v in ("Conditional", "Waiver Required (Discretionary)", "Waiver / NFPPB Determination Required", "Waiver Available ($0 App Fee)"):
+        return "background-color: #fce0c8; color: #9c3d00"
+    elif v in ("No", "❌ Explicitly Excluded", "No Farm Exemption", "No NFP Exemption", "Sod + Compost/Manure", "Sod + Compost/Manure + Aggregate", "Compost or Manure", "Standard Commercial Rate"):
         return "background-color: #f8d7da; color: #721c24"
-    elif v in ("Partial", "N/A", "NOT KNOWN", "⚠️ Silent (Standard Non-Res)", "Statutory Topsoil & Drainage Only", "Topsoil Removal Only", "Drainage Only", "Sod", "Exempt up to Volume Cap", "Reduced Farm Tier", "Waiver Available ($0 App Fee)", "Restricted"):
+    elif v in ("Partial", "N/A", "NOT KNOWN", "⚠️ Silent (Standard Non-Res)", "Statutory Topsoil & Drainage Only", "Topsoil Removal Only", "Drainage Only", "Sod", "Exempt up to Volume Cap", "Reduced Farm Tier", "Restricted"):
         return "background-color: #fff3cd; color: #856404"
     return ""
 
@@ -687,6 +701,8 @@ if muni_names:
             # Status badge
             if status == "Yes":
                 badge = "✅"
+            elif status == "Conditional":
+                badge = "🟧"
             elif status == "Partial":
                 badge = "⚠️"
             elif status == "No":

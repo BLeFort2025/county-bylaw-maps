@@ -161,7 +161,7 @@ Includes full municipality-level tables with all detail sub-fields, individual m
 profiles with contact information, and a complete advocacy priority matrix.
 Best for: County federation meetings, council delegations, member communications.
 
-**📍 Municipality** — A deep dive into a single municipality's bylaw status across all 7 
+**📍 Municipality** — A deep dive into a single municipality's bylaw status across all 8 
 categories. Shows every available detail field and any scanner intelligence.
 Best for: Pre-meeting research, targeted advocacy, clerk communications.
 
@@ -169,7 +169,7 @@ Best for: Pre-meeting research, targeted advocacy, clerk communications.
 
 | Section | Description |
 |---|---|
-| **Executive Summary** | Overview stats and 7-category exemption scorecard |
+| **Executive Summary** | Overview stats and 8-category exemption scorecard (Yes / Conditional / Partial / No / N/A) |
 | **Category Sections** | Per-category tables with exemption status, bylaw names, dates, and detail sub-fields |
 | **Municipality Profiles** | Individual profiles with contacts and bylaw status (county scope) |
 | **Intelligence Alerts** | Recent scanner hits from council agendas and minutes |

@@ -619,6 +619,12 @@ def render_county_digest_html(
                 f'border:1px solid #B7DFC2; font-size:11px; font-weight:bold; padding:2px 8px; '
                 f'border-radius:3px; white-space:nowrap;">Yes</span>'
             )
+        if s_low == "conditional":
+            return (
+                f'<span style="display:inline-block; background-color:#FCE0C8; color:#9C3D00; '
+                f'border:1px solid #E0722A; font-size:11px; font-weight:bold; padding:2px 8px; '
+                f'border-radius:3px; white-space:nowrap;">Conditional</span>'
+            )
         if s_low == "partial":
             return (
                 f'<span style="display:inline-block; background-color:#FFF3CD; color:#856404; '

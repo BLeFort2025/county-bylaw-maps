@@ -1605,10 +1605,12 @@ elif active_view == VIEW_OPTIONS[2]:
         _ags = _clean_str(_r.get("ag_import_fee_status"), "")
         _pm = _clean_str(_r.get("fee_pricing_model"), "")
         _, _tier = site_alt_fee_tier_rgba(_v, float(fe_sa_vol), _fvs, _ags, _pm)
+        _is_waiver = ("waiver" in _ags.lower()) or ("waiver" in _pm.lower())
         _sa_eval_rows.append({
             "Municipality": str(_r["name"]),
             "County": _clean_str(_r.get("geographic_area")),
             "Fee": _v,
+            "IsWaiver": _is_waiver,
             "Tier": _tier,
             "Exemption": _clean_str(_r.get("exemption_status")),
             "NFPScope": _clean_str(_r.get("nfp_exemption_scope")),
@@ -1635,7 +1637,14 @@ elif active_view == VIEW_OPTIONS[2]:
     _ban_phrase = f" <b>Restricts/bans out-of-municipality fill ({html.escape(sa_focus_ev['OutBan'])})</b>." if _ban_flag else ""
     if pd.notna(sa_focus_ev["Fee"]):
         _sv = float(sa_focus_ev["Fee"])
-        if _sv <= 0:
+        if _sv <= 0 and bool(sa_focus_ev.get("IsWaiver", False)):
+            _render_bottom_line(
+                f"<b>{html.escape(fe_sa_muni)}</b> ({html.escape(sa_focus_county)}) requires a <b>discretionary waiver "
+                f"($0 municipal application fee only — approval not guaranteed, plus owner-paid external review, Qualified Person "
+                f"&amp; lab testing costs)</b> for {fe_sa_vol:,} m³ (~{fe_sa_vol // 10:,} loads) of fill (Exemption: "
+                f"<b>{html.escape(sa_focus_ev['Exemption'])}</b>).{_ban_phrase}"
+            )
+        elif _sv <= 0:
             _render_bottom_line(
                 f"<b>{html.escape(fe_sa_muni)}</b> ({html.escape(sa_focus_county)}) charges <b>$0</b> ({html.escape(sa_focus_ev['AgFeeStatus'])}) "
                 f"for {fe_sa_vol:,} m³ (~{fe_sa_vol // 10:,} loads) of clean farm topsoil import (Exemption: <b>{html.escape(sa_focus_ev['Exemption'])}</b>).{_ban_phrase}"
@@ -1656,7 +1665,7 @@ elif active_view == VIEW_OPTIONS[2]:
     _ag_short_map = {
         "Standard Commercial Rate": "Commercial Rate",
         "Exempt up to Volume Cap": "Volume-Capped",
-        "Waiver Available ($0 App Fee)": "$0 App Waiver",
+        "Waiver Available ($0 App Fee)": "Waiver Req. ($0 App)",
     }
     _ag_display = _ag_short_map.get(sa_focus_ev["AgFeeStatus"], sa_focus_ev["AgFeeStatus"])
     b1, b2, b3, b4 = st.columns([1.15, 1.25, 1.0, 1.0])
@@ -1689,7 +1698,14 @@ elif active_view == VIEW_OPTIONS[2]:
             )
             if pd.notna(sa_focus_ev["Fee"]):
                 _sv = float(sa_focus_ev["Fee"])
-                if _sv <= 0:
+                if _sv <= 0 and bool(sa_focus_ev.get("IsWaiver", False)):
+                    st.warning(
+                        f"**\\$0 App\\* (+ Costs)** — Discretionary waiver required at {fe_sa_vol:,} m³. "
+                        "Municipal application fee is \\$0, but approval is not guaranteed and owners bear "
+                        "Qualified Person reports, O. Reg. 406/19 lab testing, financial security, and "
+                        "third-party external review cost recovery (see Stack B)."
+                    )
+                elif _sv <= 0:
                     st.success(f"**\\$0** — {_md_safe(sa_focus_ev['AgFeeStatus'])} at {fe_sa_vol:,} m³.")
                 else:
                     _eff_m3 = _sv / float(fe_sa_vol)
@@ -1759,17 +1775,23 @@ elif active_view == VIEW_OPTIONS[2]:
     else:
         _sa_ref_val, _sa_ref_lbl = ont_med_sa_paid, "Ontario Paid Median"
 
+    _has_waiver_peer = bool(not sa_chart_df.empty and sa_chart_df.get("IsWaiver", pd.Series(False)).any())
     if pd.notna(sa_focus_ev["Fee"]):
-        _sa_title = f"{fe_sa_muni} estimates {'$0 (Exempt)' if float(sa_focus_ev['Fee']) <= 0 else _fmt_dollars(sa_focus_ev['Fee'])} for {fe_sa_vol:,} m³ clean topsoil import"
+        if float(sa_focus_ev["Fee"]) <= 0:
+            _sa_val_lbl = "$0 App* (Waiver Required)" if bool(sa_focus_ev.get("IsWaiver", False)) else "$0 (Exempt)"
+        else:
+            _sa_val_lbl = _fmt_dollars(sa_focus_ev["Fee"])
+        _sa_title = f"{fe_sa_muni} estimates {_sa_val_lbl} for {fe_sa_vol:,} m³ clean topsoil import"
     else:
         _sa_title = f"Excess Soil Permit Fees ({fe_sa_vol:,} m³ / ~{fe_sa_vol // 10:,} loads) — {sa_scope_lbl}"
 
+    _sa_sub_tail = "Green = $0 Farm Exempt · Orange = $0 App* Waiver (+ Costs)" if _has_waiver_peer else "Green = $0 Farm Exempt"
     st.altair_chart(
         build_peer_bar_chart(
             sa_chart_df,
             focus_muni=fe_sa_muni,
             title=_sa_title,
-            subtitle=f"Non-refundable permit fee only across {len(sa_chart_df)} comparable peers ({sa_scope_lbl}) · Green = $0 Farm Exempt",
+            subtitle=f"Non-refundable permit fee only across {len(sa_chart_df)} comparable peers ({sa_scope_lbl}) · {_sa_sub_tail}",
             median_val=_sa_ref_val,
             median_label=_sa_ref_lbl,
             exempt_zero_highlight=True,
@@ -2326,8 +2348,10 @@ else:
                 _any_vol = True
             _fvs = _clean_str(r.get("fee_verification_status"))
             _pm = _clean_str(r.get("fee_pricing_model"))
+            _ags = _clean_str(r.get("ag_import_fee_status"))
+            _is_waiver = ("waiver" in _ags.lower()) or ("waiver" in _pm.lower())
             _disp = (
-                ("$0 (Exempt)" if _v <= 0 else _fmt_dollars(_v))
+                (("$0 App* (+ Costs)" if _is_waiver else "$0 (Exempt)") if _v <= 0 else _fmt_dollars(_v))
                 if _v is not None
                 else ("Area-Based ($/ha)" if "hectare" in _pm.lower() else ("No Bylaw ($0)" if "no bylaw" in _fvs.lower() else _fvs))
             )
@@ -2335,23 +2359,29 @@ else:
                 "Municipality": nm,
                 "County": _clean_str(r.get("geographic_area")),
                 "Fee": _v,
+                "IsWaiver": _is_waiver,
                 "Exemption": _clean_str(r.get("exemption_status")),
-                "Ag Import Fee Status": _clean_str(r.get("ag_import_fee_status")),
+                "Ag Import Fee Status": "Waiver Req. ($0 App + Costs)" if _is_waiver else _ags,
                 f"Est. ({cmp_vol:,} m³)": _disp,
                 "Out-of-Muni Ban": _clean_str(r.get("out_of_muni_fill_ban")),
                 "Refundable Security": _clean_str(r.get("security_deposit_terms")),
                 "Bylaw Link": _valid_url(r.get("fees_bylaw_link")) or _valid_url(r.get("bylaw_link")) or "",
-                "Detail": f"{_clean_str(r.get('ag_import_fee_status'))} · {_pm}",
+                "Detail": f"{'Waiver Req. ($0 App + Costs)' if _is_waiver else _ags} · {_pm}",
             })
         df_cmp_s = pd.DataFrame(_rows_s)
         _ref_v = ont_med_sa_vol_c if (_any_vol and ont_med_sa_vol_c is not None) else ont_med_sa_paid_c
         _ref_l = "Ontario Volumetric Median" if (_any_vol and ont_med_sa_vol_c is not None) else "Ontario Paid Median"
+        _cmp_has_waiver = bool(not df_cmp_s.empty and df_cmp_s["IsWaiver"].any())
         st.altair_chart(
             build_peer_bar_chart(
                 df_cmp_s[df_cmp_s["Fee"].notna()],
                 focus_muni=cmp_home,
                 title=f"Excess Soil Permit Fee Comparison — {cmp_vol:,} m³ (~{cmp_vol // 10:,} Loads)",
-                subtitle="Non-refundable permit fee only across comparable municipalities · Green = $0 Farm Exempt",
+                subtitle=(
+                    "Non-refundable permit fee only across comparable municipalities · Green = $0 Farm Exempt · Orange = $0 App* Waiver (+ Costs)"
+                    if _cmp_has_waiver
+                    else "Non-refundable permit fee only across comparable municipalities · Green = $0 Farm Exempt"
+                ),
                 median_val=_ref_v,
                 median_label=_ref_l,
                 exempt_zero_highlight=True,
@@ -2364,7 +2394,7 @@ else:
             hide_index=True,
             column_config={"Bylaw Link": st.column_config.LinkColumn("Source PDF", display_text="Open PDF ↗")},
         )
-        export_frames.append(df_cmp_s.drop(columns=["Fee", "Detail"]))
+        export_frames.append(df_cmp_s.drop(columns=["Fee", "IsWaiver", "Detail"]))
 
     if cmp_topic in ("stormwater", "all"):
         _bm_swm_c = STANDARD_SWM_BENCHMARKS[cmp_swm_bkey]

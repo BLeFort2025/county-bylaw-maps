@@ -289,7 +289,7 @@ if admin_mode == "✏️ Edit Municipality":
                     st.error(f"❌ Save failed: {e}")
 
     # --- Tabs 1-7: Bylaw categories ---
-    EXEMPTION_OPTIONS = ["Yes", "Partial", "No", "NOT KNOWN", "N/A",
+    EXEMPTION_OPTIONS = ["Yes", "Conditional", "Partial", "No", "NOT KNOWN", "N/A",
                          "No explicit exemption found", ""]
 
     for i, (cat_code, cat_label) in enumerate(BYLAW_CATEGORIES):
@@ -318,10 +318,11 @@ if admin_mode == "✏️ Edit Municipality":
                 with col2:
                     # Exemption status
                     current_status = resolve_yes_no(brow["exemption_status"])
-                    try:
-                        status_idx = EXEMPTION_OPTIONS.index(current_status)
-                    except ValueError:
-                        status_idx = len(EXEMPTION_OPTIONS) - 1
+                    status_idx = len(EXEMPTION_OPTIONS) - 1
+                    for _si, _so in enumerate(EXEMPTION_OPTIONS):
+                        if _so.lower() == str(current_status or "").strip().lower():
+                            status_idx = _si
+                            break
                     new_exemption = st.selectbox(
                         "Farm Exemption Status", EXEMPTION_OPTIONS,
                         index=status_idx, key=f"es_{cat_code}_{muni_id}"
@@ -365,8 +366,9 @@ if admin_mode == "✏️ Edit Municipality":
                     r = resolve_yes_no(s)
                     if r in opts:
                         return opts.index(r)
-                    if r.upper() in opts:
-                        return opts.index(r.upper())
+                    for idx, o in enumerate(opts):
+                        if o.lower() == str(r).strip().lower():
+                            return idx
                     return 0
 
                 if cat_code == "DC" and not detail_df.empty:
@@ -394,10 +396,12 @@ if admin_mode == "✏️ Edit Municipality":
                     drow = detail_df.iloc[0]
                     sa1, sa2 = st.columns(2)
                     _fe_opts = ["", "Yes", "No", "NOT KNOWN"]
-                    _sa_fe_opts = ["", "Yes", "Partial", "No", "NOT KNOWN"]
+                    _sa_fe_opts = ["", "Yes", "Conditional", "Partial", "No", "NOT KNOWN"]
                     _nfp_opts = [
                         "",
                         "Full NFP / Fill & Grading",
+                        "Waiver Required (Discretionary)",
+                        "Waiver / NFPPB Determination Required",
                         "Statutory Topsoil & Drainage Only",
                         "Topsoil Removal Only",
                         "Drainage Only",
@@ -409,6 +413,7 @@ if admin_mode == "✏️ Edit Municipality":
                         "Sod",
                         "Compost or Manure",
                         "Sod + Compost/Manure",
+                        "Sod + Compost/Manure + Aggregate",
                     ]
                     with sa1:
                         _fe_val = resolve_yes_no(drow["farm_exemption"])
@@ -595,16 +600,24 @@ if admin_mode == "✏️ Edit Municipality":
 
                 elif cat_code == "FENCES" and not detail_df.empty:
                     drow = detail_df.iloc[0]
-                    yn_opts = ["", "YES", "NO", "N/A"]
+                    def _ftxt(col_name):
+                        v = drow.get(col_name)
+                        return "" if (v is None or (isinstance(v, float) and pd.isna(v))) else str(v)
+                    yn_opts = ["", "Yes", "No", "N/A"]
+                    fence_ex_opts = ["", "Yes", "Conditional", "Partial", "No", "N/A"]
                     f1, f2 = st.columns(2)
                     with f1:
                         detail_updates["has_fence_bylaw"] = st.selectbox("Has Fence Bylaw?", yn_opts, index=_opt_idx(yn_opts, drow["has_fence_bylaw"]), key=f"hfb_{cat_code}_{muni_id}")
                         detail_updates["applies_all_lands"] = st.selectbox("Applies to All Lands?", yn_opts, index=_opt_idx(yn_opts, drow["applies_all_lands"]), key=f"aal_{cat_code}_{muni_id}")
                         detail_updates["replaces_lfa"] = st.selectbox("Replaces Line Fences Act?", yn_opts, index=_opt_idx(yn_opts, drow["replaces_lfa"]), key=f"rlf_{cat_code}_{muni_id}")
+                        detail_updates["barbed_wire_rules"] = st.text_area("Barbed Wire Rules (Height & Use)", value=_ftxt("barbed_wire_rules"), height=75, key=f"bwr_{cat_code}_{muni_id}")
                     with f2:
-                        detail_updates["security_fencing_exemption"] = st.selectbox("Security Fencing Exemption?", yn_opts, index=_opt_idx(yn_opts, drow["security_fencing_exemption"]), key=f"sfe2_{cat_code}_{muni_id}")
-                        detail_updates["electrified_fencing_exemption"] = st.selectbox("Electrified Fencing Exemption?", yn_opts, index=_opt_idx(yn_opts, drow["electrified_fencing_exemption"]), key=f"efe_{cat_code}_{muni_id}")
+                        detail_updates["security_fencing_exemption"] = st.selectbox("Barbed / Security Fencing Exemption?", fence_ex_opts, index=_opt_idx(fence_ex_opts, drow["security_fencing_exemption"]), key=f"sfe2_{cat_code}_{muni_id}")
+                        detail_updates["electrified_fencing_exemption"] = st.selectbox("Electrified Fencing Exemption?", fence_ex_opts, index=_opt_idx(fence_ex_opts, drow["electrified_fencing_exemption"]), key=f"efe_{cat_code}_{muni_id}")
                         detail_updates["equal_apportionment"] = st.selectbox("Equal Apportionment?", yn_opts, index=_opt_idx(yn_opts, drow["equal_apportionment"]), key=f"ea_{cat_code}_{muni_id}")
+                        detail_updates["electric_fence_voltage_spec"] = st.text_area("Electric Fence Voltage / Energizer Limit", value=_ftxt("electric_fence_voltage_spec"), height=75, key=f"efv_{cat_code}_{muni_id}")
+                    detail_updates["electric_fence_signage_req"] = st.text_input("Electric Fence Awareness / Warning Signage", value=_ftxt("electric_fence_signage_req"), key=f"efs_{cat_code}_{muni_id}")
+                    detail_updates["fence_notes"] = st.text_area("Fence Bylaw Provisions & Notes", value=_ftxt("fence_notes"), height=95, key=f"fn_{cat_code}_{muni_id}")
 
                 elif cat_code == "BLDG_FEES" and not detail_df.empty:
                     drow = detail_df.iloc[0]

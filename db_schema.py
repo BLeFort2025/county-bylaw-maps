@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS bylaws (
 CREATE TABLE IF NOT EXISTS bylaw_exemptions (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     bylaw_id        INTEGER NOT NULL REFERENCES bylaws(id),
-    exemption_status TEXT,                   -- YES / NO / N/A / NOT KNOWN
+    exemption_status TEXT,                   -- Yes / Conditional / Partial / No / N/A / NOT KNOWN
     exemption_wording TEXT,
     UNIQUE(bylaw_id)
 );
@@ -159,14 +159,14 @@ CREATE TABLE IF NOT EXISTS details_stormwater (
 CREATE TABLE IF NOT EXISTS details_site_alt (
     id                      INTEGER PRIMARY KEY AUTOINCREMENT,
     bylaw_id                INTEGER NOT NULL REFERENCES bylaws(id) UNIQUE,
-    farm_exemption          TEXT,            -- Yes / Partial / No / NOT KNOWN
+    farm_exemption          TEXT,            -- Yes / Conditional / Partial / No / NOT KNOWN
     special_provision       TEXT,            -- Yes / No
     guidelines_wording      TEXT,
     exception_wording       TEXT,
-    nfp_exemption_scope     TEXT,            -- Full NFP / Fill & Grading | Statutory Topsoil & Drainage Only | Topsoil Removal Only | Drainage Only | No NFP Exemption
+    nfp_exemption_scope     TEXT,            -- Full NFP / Fill & Grading | Waiver Required (Discretionary) | Waiver / NFPPB Determination Required | Statutory Topsoil & Drainage Only | Topsoil Removal Only | Drainage Only | No NFP Exemption
     drainage_act_exempt     TEXT,            -- Yes / No / NOT KNOWN
     excess_soil_reg_406_19  TEXT,            -- Yes / No / NOT KNOWN
-    fill_captures_ag_materials TEXT,         -- None Flagged | Sod | Compost or Manure | Sod + Compost/Manure
+    fill_captures_ag_materials TEXT,         -- None Flagged | Sod | Compost or Manure | Sod + Compost/Manure | Sod + Compost/Manure + Aggregate
     -- Structured Excess Soil & Site Alteration Permit Fee fields
     fee_verification_status TEXT,            -- Verified | Verified (Ag Exempt - $0) | Verified (Ag Tier) | Verified (Scanned PDF) | Not Published Online | Pending | N/A (No Bylaw)
     fee_year                INTEGER,         -- Effective fee schedule year (e.g. 2025, 2026)
@@ -236,6 +236,9 @@ CREATE TABLE IF NOT EXISTS details_fences (
     electrified_fencing_exemption TEXT,
     equal_apportionment TEXT,
     apportionment_bylaw TEXT,
+    barbed_wire_rules TEXT,             -- Height, use & agricultural exemption/restrictions
+    electric_fence_voltage_spec TEXT,   -- Maximum voltage / current / CSA or UL energizer standard
+    electric_fence_signage_req TEXT,    -- Awareness / warning signage requirements & intervals
     fence_notes     TEXT
 );
 
