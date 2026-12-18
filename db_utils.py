@@ -403,10 +403,10 @@ def get_report_data(conn, scope='provincial', scope_value=None):
         else:
             details[cat] = pd.DataFrame()
 
-    # 4. Contacts
+    # 4. Contacts (deterministic ordering so Postgres & SQLite agree)
     contacts = _read_sql(
         conn,
-        f"SELECT * FROM contacts WHERE municipality_id IN ({ph}) ORDER BY municipality_id",
+        f"SELECT * FROM contacts WHERE municipality_id IN ({ph}) ORDER BY municipality_id, id",
         params=tuple(muni_ids))
 
     # 5. Scanner signals

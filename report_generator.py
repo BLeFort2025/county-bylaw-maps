@@ -1402,6 +1402,142 @@ def _add_category_wordings(doc, cat_code, merged_df):
                 r_ext.font.color.rgb = DARK_TEXT
 
 
+_JUNIOR_CLERK_RE = re.compile(
+    r"\b(accounting|tax|finance|treasury|payroll|utility|utilities|water|billing|accounts|"
+    r"records|court|building|planning|bylaw|by-law|operations|public works|engineering|"
+    r"recreation|library|parks|fire|police|office|administrative|reception|general|licensing|"
+    r"committee|council|junior|senior|relief|typist)\s+clerk\b|\bclerk[\s\-]+typist\b",
+    re.I,
+)
+
+
+def _score_contact_priority(row):
+    """Score a contacts row so reports pick Clerk -> Deputy Clerk -> CAO -> By-law/CBO/Planner.
+
+    Returns a sortable tuple where lower values rank higher; returns tier 99 for
+    individual councillors, solicitors, finance managers, fire chiefs, etc., so they
+    are never picked automatically as a municipality's bylaw contact.
+    """
+    dept_raw = str(row.get("department") or "").strip()
+    title_raw = str(row.get("title") or "").strip()
+    dept_tokens = [t.strip().lower() for t in dept_raw.split(",") if t.strip()]
+    tl = title_raw.lower()
+    email = str(row.get("email") or "").strip()
+    has_email = 0 if (email and email.lower() != "nan") else 1
+
+    is_clerk_dept = "clerk" in dept_tokens
+    is_deputy_clerk_dept = any("deputy clerk" in t or "assistant clerk" in t for t in dept_tokens)
+    is_junior_clerk = bool(_JUNIOR_CLERK_RE.search(tl))
+    is_deputy_title = bool(re.search(r"\b(deputy|assistant|associate)\b", tl))
+
+    if is_clerk_dept and not is_junior_clerk and not (
+        is_deputy_title and "deputy treasurer" not in tl and "deputy cao" not in tl
+    ):
+        pure = 0 if dept_tokens == ["clerk"] else 1
+        return (1, has_email, pure)
+    if (
+        re.search(r"\b(municipal|city|town|township|county|regional|acting)?\s*clerk\b", tl)
+        and not is_deputy_title
+        and not is_junior_clerk
+    ):
+        return (1, has_email, 2)
+    if is_deputy_clerk_dept or re.search(
+        r"\b(deputy|assistant)\s+(municipal|city|town|township|county|regional)?\s*clerk\b", tl
+    ):
+        return (2, has_email, 0)
+    if "chief administrative officer" in dept_tokens or re.search(
+        r"\b(chief administrative officer|cao)\b", tl
+    ):
+        if not re.search(r"\bdeputy\s+(cao|chief administrative)\b", tl):
+            return (3, has_email, 0)
+        return (4, has_email, 0)
+    if (
+        "by-law enforcement" in dept_tokens
+        or "chief building official" in dept_tokens
+        or "planner" in dept_tokens
+    ):
+        return (5, has_email, 0)
+    return (99, has_email, 0)
+
+
+def _select_primary_contact(muni_contacts, muni):
+    """Select the single best municipal bylaw contact with role label.
+
+    Priority: Municipal Clerk -> Deputy Clerk -> CAO -> Deputy CAO ->
+    By-law/Building/Planning staff -> municipalities table fallback ->
+    general municipal office email/phone (never an individual councillor).
+    Returns a list of formatted display strings (Contact, Email, Phone).
+    """
+    def _clean_field(v):
+        if v is None or pd.isna(v):
+            return ""
+        s = str(v).strip()
+        return "" if s.lower() in ("nan", "none", "n/a") else s
+
+    if not muni_contacts.empty:
+        scored = [
+            (_score_contact_priority(r), idx, r)
+            for idx, r in muni_contacts.iterrows()
+        ]
+        scored.sort(key=lambda x: (x[0], x[1]))
+        best_score, _, c = scored[0]
+        if best_score[0] < 99:
+            parts = []
+            name = f"{_clean_field(c.get('first_name'))} {_clean_field(c.get('last_name'))}".strip()
+            title = _clean_field(c.get("title")) or _clean_field(c.get("department"))
+            if name and title:
+                parts.append(f"Contact: {name} ({title})")
+            elif name:
+                parts.append(f"Contact: {name}")
+            elif title:
+                parts.append(f"Contact: {title}")
+            email = _clean_field(c.get("email")) or _clean_field(c.get("municipal_email"))
+            phone = _clean_field(c.get("phone")) or _clean_field(c.get("municipal_phone"))
+            if email:
+                parts.append(f"Email: {email}")
+            if phone:
+                parts.append(f"Phone: {phone}")
+            if parts:
+                return parts
+
+    # Fallback to curated municipalities table fields
+    parts = []
+    m_name = _clean_field(muni.get("contact_name"))
+    m_pos = _clean_field(muni.get("contact_position"))
+    m_email = _clean_field(muni.get("clerk_email"))
+    m_phone = _clean_field(muni.get("clerk_phone"))
+    if m_name and m_pos:
+        parts.append(f"Contact: {m_name} ({m_pos})")
+    elif m_name:
+        parts.append(f"Contact: {m_name}")
+    elif m_pos:
+        parts.append(f"Contact: {m_pos}")
+    if m_email:
+        parts.append(f"Email: {m_email}")
+    if m_phone:
+        parts.append(f"Phone: {m_phone}")
+    if parts:
+        return parts
+
+    # Final fallback: general municipal office email/phone from contacts (never a councillor)
+    if not muni_contacts.empty:
+        gen_emails = [
+            _clean_field(v) for v in muni_contacts["municipal_email"].tolist()
+            if _clean_field(v)
+        ] if "municipal_email" in muni_contacts.columns else []
+        gen_phones = [
+            _clean_field(v) for v in muni_contacts["municipal_phone"].tolist()
+            if _clean_field(v)
+        ] if "municipal_phone" in muni_contacts.columns else []
+        if gen_emails or gen_phones:
+            parts.append("Contact: Municipal Office")
+            if gen_emails:
+                parts.append(f"Email: {gen_emails[0]}")
+            if gen_phones:
+                parts.append(f"Phone: {gen_phones[0]}")
+    return parts
+
+
 def _add_municipality_profiles(doc, data):
     """Individual profiles for each municipality (county scope)."""
     munis = data["municipalities"]
@@ -1447,25 +1583,9 @@ def _add_municipality_profiles(doc, data):
             r.font.size = Pt(9.5)
             r.font.color.rgb = DARK_TEXT
 
-        # Contact info
-        contact_parts = []
+        # Contact info (deterministic role priority: Clerk -> Deputy Clerk -> CAO -> By-law/CBO/Planner)
         muni_contacts = contacts[contacts["municipality_id"] == muni_id]
-        if not muni_contacts.empty:
-            c = muni_contacts.iloc[0]
-            name = f"{c.get('first_name', '') or ''} {c.get('last_name', '') or ''}".strip()
-            if name:
-                contact_parts.append(f"Contact: {name}")
-            if c.get("email"):
-                contact_parts.append(f"Email: {c['email']}")
-            if c.get("phone"):
-                contact_parts.append(f"Phone: {c['phone']}")
-        else:
-            if muni.get("contact_name"):
-                contact_parts.append(f"Contact: {muni['contact_name']}")
-            if muni.get("clerk_email"):
-                contact_parts.append(f"Email: {muni['clerk_email']}")
-            if muni.get("clerk_phone"):
-                contact_parts.append(f"Phone: {muni['clerk_phone']}")
+        contact_parts = _select_primary_contact(muni_contacts, muni)
         if contact_parts:
             c_p = _body_para(doc, "  |  ".join(contact_parts), space_after=Pt(5), size=Pt(9.5))
             c_p.paragraph_format.keep_with_next = True
@@ -1763,6 +1883,16 @@ def _add_methodology(doc, data, include_full_wordings=True):
         "technical audits have been completed—barbed wire rules (permitted use and height minimums), electric fence "
         "maximum voltage or energizer standards, and awareness/warning signage intervals. Legacy records awaiting "
         "line-by-line technical audit are explicitly labelled 'Not yet audited — verify by-law' rather than left blank.",
+        space_after=Pt(4),
+        size=Pt(9.5),
+    )
+
+    _heading(doc, "Municipal Contact Selection", level=2)
+    _body_para(
+        doc,
+        "Municipality profile cards automatically prioritize the Municipal Clerk (falling back to Deputy Clerk, "
+        "Chief Administrative Officer, By-law/Building/Planning staff, or the general municipal office email where "
+        "a Clerk is not listed) and display each contact's role alongside their name.",
         space_after=Pt(4),
         size=Pt(9.5),
     )
